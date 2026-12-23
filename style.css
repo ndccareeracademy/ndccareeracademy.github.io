@@ -260,3 +260,62 @@
 @media(max-width:900px){.interview011 .wrap{width:calc(100% - 44px)}.iv011-hero-grid{gap:25px}.iv011-studio{grid-template-columns:230px minmax(0,1fr)}.iv011-panel{padding:23px 21px}}
 @media(max-width:700px){.interview011 .wrap{width:calc(100% - 36px)}.iv011-hero{padding:25px 0}.iv011-hero-grid,.iv011-studio{grid-template-columns:1fr;gap:21px}.iv011-hero .crumb{margin-bottom:15px}.iv011-hero h1{font-size:clamp(38px,9vw,53px)}.iv011-hero-figure img{aspect-ratio:1.85}.interview011 .section{padding:37px 0}.iv011-heading{display:block}.iv011-preview-note{margin-top:10px;text-align:left}.iv011-studio{gap:0}.iv011-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px}.iv011-host img{aspect-ratio:1.7}.iv011-host>div{padding:8px}.iv011-host strong{font-size:11px}.iv011-session{gap:5px}.iv011-session>div{padding-bottom:4px}.iv011-session strong{font-size:11px}.iv011-session-guide{grid-column:1/-1;display:none}.iv011-panel{padding:22px 16px}.iv011-type,.iv011-fields{grid-template-columns:1fr;gap:9px}.iv011-actions .btn{flex:1 1 auto}.iv011-answer-meta{flex-wrap:wrap;gap:4px}.iv011-star{grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:360px){.iv011-sidebar{grid-template-columns:1fr}.iv011-session{grid-template-columns:1fr 1fr}.iv011-summary-stats{gap:6px}.iv011-actions .btn{flex-basis:100%}}
+
+
+/* NDC Career Academy — approved navy, blue and white brand. */
+.brand .monogram{width:54px;height:54px;flex:0 0 54px;border:0;border-radius:50%;background:transparent url('./ndc-logo.png') center/111% no-repeat;color:transparent;font-size:0;letter-spacing:0;overflow:hidden;box-shadow:none}
+.top{background:#08182ff7;border-bottom-color:#5d8cb431}
+.top .brand-name small,.site-footer .brand-name small{color:#b6cbe4}
+.top .navlinks>a:hover,.top .navlinks>a.active,.top .dropdown-toggle:hover,.top .dropdown-toggle.active{color:#88c9ff}
+.top .navlinks>a.active{border-bottom-color:#65aeef}
+.top .dropdown-panel{background:#142c4a;border-color:#476a8e}
+.top .dropdown-panel a:hover,.top .dropdown-panel a.active{background:#234568;color:#9bd1ff}
+.top .nav-cta.primary{color:white;background:linear-gradient(125deg,#1764bb,#247fca);box-shadow:0 5px 16px #0b4fa146;border-color:#5d9ed3}
+.top .nav-cta.primary:hover{background:#175da8}
+.preview-label{background:#142c4a;color:#cfdded}
+.preview-label strong{color:#a9d8ff}
+.site-footer{background:#061326;border-top-color:#3d638751;color:#b5c9df}
+.site-footer .footer-links a:hover{color:#88c9ff}
+.site-footer .footer-bottom{border-top-color:#4261834f}
+@media(max-width:760px){.brand .monogram{width:46px;height:46px;flex-basis:46px}.top .navlinks{background:#102541;border-bottom-color:#426183}}
+/* Homepage only: dark educational visual theme; readers and internal content stay readable. */
+.home-v09{--navy:#08182f;--navy2:#142c4a;--navy3:#1c3a5d;--gold:#65aeef;--goldlight:#a9d8ff;--ink:#f1f6fc;--ivory:#102541;background:#08182f;color:#f4f7fb}
+.home-v09 .hero09{background:radial-gradient(ellipse at 82% 24%,#1d416a 0%,#122b4a 37%,#08182f 79%)}
+.home-v09 .hero09-kicker{color:#a9d8ff}
+.home-v09 .hero09-kicker span{background:#65aeef}
+.home-v09 .hero09 h1{color:#f4f7fb}
+.home-v09 .hero09 h1 em{color:#86c8ff}
+.home-v09 .hero09-content>p{color:#c0d3e8}
+.home-v09 .primary{color:#fff;background:linear-gradient(125deg,#1764bb,#247fca);border-color:#5d9ed3;box-shadow:0 7px 24px #06428645}
+.home-v09 .primary:hover{background:#175da8}
+.home-v09 .secondary,.home-v09 .light .secondary{color:#f4f7fb;background:#142c4a5c;border-color:#5e83aa}
+.home-v09 .secondary:hover,.home-v09 .light .secondary:hover{border-color:#88c9ff;background:#24466b}
+.home-v09 .hero09-image{border-color:#6597c582;background:#0b203b;box-shadow:0 24px 55px #020b1590}
+.home-v09 .hero09-figure figcaption span:first-child{color:#a9d8ff}
+.home-v09 .human-capital-strip{border-top-color:#6a9bc94f}
+.home-v09 .capital-pillar{color:#a9d8ff}
+.home-v09 .capital-pillar+.capital-pillar{border-left-color:#6a9bc94f}
+.home-v09 .capital-pillar small{color:#bcd0e5}
+.home-v09 .light{background:#102541;color:#f4f7fb}
+.home-v09 .light .lead{color:#bfd0e4}
+.home-v09 .light .eyebrow,.home-v09 .eyebrow{color:#88c9ff}
+.home-v09 .ecosystem09{background:linear-gradient(150deg,#102541,#0c2039)}
+.home-v09 .ecosystem09 .product-grid>.product-card{background:#172f4e;color:#f3f7fb;border-color:#4676a553;box-shadow:0 8px 20px #020f2440}
+.home-v09 .ecosystem09 .product-grid>.product-card:hover{border-color:#74b8f5;box-shadow:0 12px 24px #020f2470}
+.home-v09 .ecosystem09 .product-card h3{color:#f4f7fb}
+.home-v09 .ecosystem09 .product-card .product-body p{color:#c1d2e5}
+.home-v09 .ecosystem09 .product-card .text-link{color:#92ccff;border-top-color:#5a81ab55}
+.home-v09 .ecosystem09 .product-card .text-link:hover{color:#e2f2ff}
+.home-v09 .collab09{background:radial-gradient(ellipse at 85% 35%,#1e426b,#142c4a 46%,#091b32 80%)}
+.home-v09 .collab-title strong{color:#88c9ff}
+.home-v09 .collab09-method{border-color:#6a9bc96b}
+.home-v09 .collab09 .method09-mark{color:#a9d8ff;border-color:#729cc8}
+.home-v09 .method09 h3{color:#f4f7fb}
+.home-v09 .method09 p,.home-v09 .collab09 .lead{color:#bfd0e4}
+.home-v09 .journey09{background:#102541}
+.home-v09 .journey09 .journey-item{border-color:#6284a7}
+.home-v09 .journey09 .journey-item h3{color:#f4f7fb}
+.home-v09 .journey09 .journey-item p,.home-v09 .journey09-end p{color:#bfd0e4}
+.home-v09 .journey09-heading{color:#88c9ff}
+.home-v09 .journey09-end{border-top-color:#6284a75c}
+@media(max-width:760px){.home-v09 .capital-pillar:nth-child(n+3){border-top-color:#6a9bc94f}.home-v09 .capital-pillar:nth-child(3){border-left:0}}
