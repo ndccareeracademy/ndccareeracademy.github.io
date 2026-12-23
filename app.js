@@ -1,4 +1,15 @@
 (() => {
+  // Align shared navigation and homepage with the topic-based catalog.
+  document.querySelectorAll('[data-nav="ai-consultant"]').forEach(a=>{
+    [...a.childNodes].filter(n=>n.nodeType===3).forEach(n=>{n.nodeValue=n.nodeValue.replace('NDC AI Engineer & Consultant','NDC AI Engineer')});
+    const sub=a.querySelector('span');if(sub&&sub.textContent==='Virtual Specialist Network')sub.textContent='Katalog materi interaktif';
+  });
+  document.querySelectorAll('.product-body').forEach(card=>{
+    const title=card.querySelector('h3');if(title?.textContent.trim()!=='NDC AI Engineer & Consultant')return;
+    title.textContent='NDC AI Engineer';
+    const p=card.querySelector('p');if(p)p.textContent='Pilih materi teknik dan industri bersama satu instruktur virtual NDC.';
+    const link=card.querySelector('a[href="./ai-consultant.html"]');if(link){[...link.childNodes].filter(n=>n.nodeType===3).forEach(n=>{n.nodeValue=n.nodeValue.replace('Jelajahi spesialis','Jelajahi materi')})}
+  });
   const nav=document.getElementById('navlinks'), menu=document.getElementById('menuToggle');
   const dropdown=document.getElementById('productDropdown'), toggle=document.getElementById('productToggle');
   function shutDropdown(){dropdown?.classList.remove('open');toggle?.setAttribute('aria-expanded','false')}
