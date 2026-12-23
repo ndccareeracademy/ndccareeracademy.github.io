@@ -1,4 +1,10 @@
 (() => {
+  // NDC AI Consultant: add the sixth product menu without duplicating static links.
+  for(const panel of document.querySelectorAll('#productPanel,.footer-links')){
+    if(!panel.querySelector('a[href="./ai-consultant.html"]')||panel.querySelector('a[href="./career-consultant.html"]'))continue;
+    const a=document.createElement('a');a.href='./career-consultant.html';a.dataset.nav='career-consultant';a.textContent='NDC AI Consultant';
+    if(panel.id==='productPanel'){const s=document.createElement('span');s.textContent='Konsultasi dan perencanaan karier';a.append(s)}panel.append(a);
+  }
   // Align shared navigation and homepage with the topic-based catalog.
   document.querySelectorAll('[data-nav="ai-consultant"]').forEach(a=>{
     [...a.childNodes].filter(n=>n.nodeType===3).forEach(n=>{n.nodeValue=n.nodeValue.replace('NDC AI Engineer & Consultant','NDC AI Engineer')});
