@@ -1,0 +1,48 @@
+name: VC-02.1 layout QA (branch only)
+on:
+  push:
+    branches: [vc-02-1-layout-qa]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test 48 slides at five viewport sizes
+        run: |
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const b=await chromium.launch({headless:true}); const fails=[];
+            for(const [width,height] of [[1920,1080],[1366,768],[1280,720],[1024,600],[390,844]]){
+              const page=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});
+              page.on('pageerror',e=>fails.push(width+' pageerror '+e.message));
+              await page.goto('file://'+process.cwd()+'/upstream-classroom.html');
+              await page.waitForFunction(()=>document.querySelectorAll('.slide').length===48);
+              await page.evaluate(()=>document.fonts.ready);
+              let canvases=0,details=0;
+              for(let i=0;i<48;i++){
+                await page.evaluate(i=>{go(i)},i);
+                await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+                const v=await page.evaluate(()=>{const s=document.querySelector('.slide.on'),t=s.querySelector('.txt'),a=s.querySelector('.area'),d=s.querySelector('.vc-detail-button');return {n:s.dataset.lesson,title:s.getAttribute('aria-label'),canvas:!!s.querySelector('canvas:not(.bloom)'),horizontal:document.documentElement.scrollWidth>innerWidth+2,slideOverflow:s.scrollHeight>s.clientHeight+3,txtOverflow:!!t&&t.scrollHeight>t.clientHeight+3,detail:!!d&&!d.hidden,area:a?.clientHeight||0,transcript:document.querySelector('#transcriptText').textContent.length,summary:document.querySelector('#keyTakeaway').textContent.length,cardOverflow:[...s.querySelectorAll('.card')].some(c=>c.scrollHeight>c.clientHeight+3),bodyOverflow:!!s.querySelector('.body')&&s.querySelector('.body').scrollHeight>s.querySelector('.body').clientHeight+3}});
+                if(v.canvas)canvases++;if(v.detail)details++;
+                if(+v.n!==i+1||!v.transcript||!v.summary||v.horizontal||v.slideOverflow||v.txtOverflow||v.cardOverflow||v.bodyOverflow||(v.canvas&&i>0&&v.area<72))fails.push(width+'x'+height+' '+JSON.stringify(v));
+                if(v.detail){await page.locator('.slide.on .vc-detail-button').click();if(!await page.locator('#lessonPanel').isVisible())fails.push('details not visible');await page.locator('#lessonPanel .vc-close').click();}
+              }
+              if(canvases!==46)console.log('Canvas count (includes cover):',canvases);
+              console.log(width+'x'+height+' 48 slides; '+canvases+' canvases; '+details+' expandable detail slides');
+              await page.evaluate(()=>go(35));
+              const slider=page.locator('.slide.on input[type=range]').first();const before=await slider.inputValue();await slider.press('ArrowRight');if(await slider.inputValue()===before)fails.push(width+' slider not responsive');
+              await page.locator('#subtitleToggle').click();if(!await page.locator('#caption').isVisible())fails.push(width+' subtitle failed');await page.locator('#subtitleToggle').click();
+              await page.close();
+            }
+            await b.close();console.log(JSON.stringify(fails,null,2));if(fails.length)process.exit(1);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
