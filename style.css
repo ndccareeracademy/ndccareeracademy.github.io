@@ -319,3 +319,33 @@
 .home-v09 .journey09-heading{color:#88c9ff}
 .home-v09 .journey09-end{border-top-color:#6284a75c}
 @media(max-width:760px){.home-v09 .capital-pillar:nth-child(n+3){border-top-color:#6a9bc94f}.home-v09 .capital-pillar:nth-child(3){border-left:0}}
+
+/* NDC V0.30 — compact three-dimensional navigation */
+.top .navlinks{gap:9px}
+.top .navlinks>a,.top .navlinks>.dropdown>.dropdown-toggle,.top .menu-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 13px;
+ border:1px solid #416283;border-radius:7px;color:#cbd9e9;line-height:1.25;font-size:13px;font-weight:600;
+ background:linear-gradient(160deg,#243d59 0%,#142a44 52%,#10243d 100%);
+ box-shadow:inset 0 1px 0 #a6d4ff1a,0 3px 0 #061526,0 5px 10px #020b174a;
+ transition:transform .22s ease,background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease;
+}
+.top .navlinks>a.active,.top .navlinks>a[aria-current="page"],.top .navlinks>.dropdown>.dropdown-toggle.active,.top .navlinks>.dropdown.open>.dropdown-toggle{
+ color:#f3f9ff;border-color:#83bef6;background:linear-gradient(150deg,#376a9f,#23476e 58%,#1b3757);
+ box-shadow:inset 0 1px 0 #c2e2ff40,0 3px 0 #102841,0 0 13px #63b7ff24;
+}
+.top .navlinks>a:hover,.top .navlinks>.dropdown>.dropdown-toggle:hover,.top .menu-toggle:hover{
+ color:#fff;border-color:#87c6ff;background:linear-gradient(150deg,#305b88,#1b395b);
+ transform:translateY(-2px);box-shadow:inset 0 1px 0 #b8e1ff45,0 5px 0 #091b2e,0 8px 18px #52a5ef24;
+}
+.top .navlinks>a:active,.top .navlinks>.dropdown>.dropdown-toggle:active,.top .menu-toggle:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #020b1840,0 1px 0 #071a30}
+.top .navlinks .caret{width:7px;height:7px}
+.top .dropdown-panel{top:calc(100% + 12px);padding:7px;background:linear-gradient(155deg,#1b3553f5,#10243dfb);border:1px solid #608cba99;box-shadow:inset 0 1px 0 #a6d4ff26,0 14px 38px #02091698;backdrop-filter:blur(18px);border-radius:11px}
+.top .dropdown.open .dropdown-panel{animation:ndc-nav-panel .24s cubic-bezier(.2,.7,.3,1) both}
+@keyframes ndc-nav-panel{from{opacity:0;transform:translate(-50%,-7px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.top .dropdown-panel a{border:1px solid transparent;transition:background .22s,border-color .22s,transform .22s;padding:10px 12px}
+.top .dropdown-panel a:hover,.top .dropdown-panel a.active{background:linear-gradient(145deg,#2d5076,#193956);border-color:#679dd075;color:#eef7ff;transform:translateX(2px)}
+.top .dropdown-panel a span{color:#b8cde2}
+.top .menu-toggle{display:none}
+@media(min-width:761px) and (max-width:1050px){.top .navlinks{gap:7px}.top .navlinks>a,.top .navlinks>.dropdown>.dropdown-toggle{padding:8px 10px;font-size:12px}}
+@media(max-width:760px){.top .menu-toggle{display:inline-flex}.top .navlinks{gap:8px;padding:16px 20px 20px;background:#102541f8}.top .navlinks>a,.top .navlinks>.dropdown>.dropdown-toggle{width:100%;justify-content:space-between;padding:11px 13px!important;min-height:42px}.top .navlinks>.dropdown.open .dropdown-panel{animation:none;transform:none}.top .dropdown-panel{top:auto;position:static;border-color:#41678a;box-shadow:none;backdrop-filter:none}.top .navlinks>a:hover,.top .navlinks>.dropdown>.dropdown-toggle:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.top .navlinks>a,.top .navlinks>.dropdown>.dropdown-toggle,.top .menu-toggle,.top .dropdown-panel a{transition:none;transform:none}.top .dropdown.open .dropdown-panel{animation:none}}
