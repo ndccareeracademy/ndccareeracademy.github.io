@@ -1,7 +1,8 @@
-name: VC-02.1 layout QA (branch only)
+name: VC-02.3 studio and continuous narration QA
 on:
   push:
     branches: [vc-02-1-layout-qa]
+    paths: ['upstream-classroom.html']
 permissions:
   contents: read
 jobs:
@@ -40,9 +41,50 @@ jobs:
               console.log(width+'x'+height+' 48 slides; '+canvases+' canvases; '+details+' expandable detail slides');
               await page.evaluate(()=>go(35));
               const slider=page.locator('.slide.on input[type=range]').first();const before=await slider.inputValue();await slider.press('ArrowRight');if(await slider.inputValue()===before)fails.push(width+' slider not responsive');
-              await page.locator('#subtitleToggle').click();if(!await page.locator('#caption').isVisible())fails.push(width+' subtitle failed');await page.locator('#subtitleToggle').click();
+              const layout=await page.evaluate(()=>{const r=document.querySelector('#stage').getBoundingClientRect(),p=document.querySelector('#instructor').getBoundingClientRect(),btn=document.querySelector('#speak').getBoundingClientRect();return {stageBottom:r.bottom,railBottom:p.bottom,controlBottom:btn.bottom,inRail:document.querySelector('#instructor').contains(document.querySelector('#speak')),horizontal:document.documentElement.scrollWidth>innerWidth+2,avatar:document.querySelector('.holo-portrait').naturalWidth,scroll:document.querySelector('#instructor').scrollHeight-document.querySelector('#instructor').clientHeight}});
+              if(!layout.inRail||layout.horizontal||!layout.avatar||(width>=980&&height>=500&&layout.stageBottom<height-22))fails.push(width+' studio layout '+JSON.stringify(layout));
+              console.log('Studio:',width,height,JSON.stringify(layout));
+              await page.locator('#voiceSettings').click();if(!await page.locator('#subtitleToggle').isVisible())fails.push(width+' accessibility settings not visible');
+              await page.locator('#subtitleToggle').click();if(!await page.locator('#caption').isVisible())fails.push(width+' subtitle failed');await page.locator('#subtitleToggle').click();await page.locator('#voicePanel .vc-close').click();
+              if(await page.locator('#subtitleToggle').isVisible())fails.push(width+' optional subtitle in main view');
               await page.close();
             }
+            // Deterministic speech lifecycle test — mock device speech, never emits audio.
+            const p=await b.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'});
+            p.on('pageerror',e=>fails.push('speech pageerror '+e.message));
+            await p.addInitScript(()=>{
+              let seq=0;
+              const voice={name:'Microsoft Ardi',lang:'id-ID',voiceURI:'mock-ardi',localService:true};
+              window.__ndcTest={utterances:[],noVoice:false,error:false};
+              Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>window.__ndcTest.noVoice?[]:[voice],addEventListener(){},cancel(){seq++},speak(u){const t=++seq;window.__ndcTest.utterances.push(u.text);setTimeout(()=>{if(t!==seq)return;if(window.__ndcTest.error){u.onerror?.({error:'mock'});return}u.onstart?.();setTimeout(()=>{if(t===seq)u.onend?.()},120)},10)}}});
+              Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text}}});
+            });
+            await p.goto('file://'+process.cwd()+'/upstream-classroom.html#s1');
+            await p.waitForFunction(()=>document.querySelectorAll('.slide').length===48);
+            if(await p.locator('#speak').getAttribute('aria-label')!=='Mulai kelas')fails.push('initial class label');
+            if(await p.evaluate(()=>__ndcTest.utterances.length)!==0)fails.push('unexpected playback before click');
+            await p.locator('#speak').click();
+            await p.waitForFunction(()=>document.querySelector('#instructor').classList.contains('holo-speaking'));
+            await p.waitForFunction(()=>document.querySelector('#cnt').textContent==='2 / 48',{},{timeout:15000});
+            await p.locator('#speak').click();
+            const paused=await p.locator('#cnt').innerText();
+            await p.waitForTimeout(1300);
+            if(await p.locator('#cnt').innerText()!==paused||await p.locator('#speak').getAttribute('aria-label')!=='Lanjutkan kelas')fails.push('pause did not stop advancement');
+            await p.locator('#speak').click();
+            await p.waitForFunction(()=>document.querySelector('#instructor').classList.contains('holo-speaking'));
+            await p.locator('#bNext').click();
+            await p.waitForFunction(()=>document.querySelector('#cnt').textContent==='3 / 48');
+            if(await p.locator('#speak').getAttribute('aria-label')!=='Jeda kelas')fails.push('manual navigation stopped class');
+            await p.locator('#speak').click();
+            await p.evaluate(()=>go(47));
+            await p.locator('#speak').click();
+            await p.waitForFunction(()=>document.querySelector('#speak').getAttribute('aria-label')==='Ulangi kelas',{},{timeout:15000});
+            await p.evaluate(()=>{__ndcTest.noVoice=true;go(0)});
+            await p.locator('#speak').click();
+            if(!await p.locator('#voicePanel').isVisible()||await p.locator('#speak').getAttribute('aria-label')==='Jeda kelas')fails.push('missing voice fallback');
+            console.log('Speech lifecycle: start, continuous advance, pause/resume, manual navigation, final slide and no-voice fallback checked');
+            await p.close();
             await b.close();console.log(JSON.stringify(fails,null,2));if(fails.length)process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
+
