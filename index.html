@@ -65,6 +65,34 @@
 @media(max-width:800px){.home-v09 .ndc-synergy{padding:40px 0}.home-v09 .ndc-synergy .synergy-layout{grid-template-columns:1fr;gap:25px}.synergy-visual{width:100%;max-width:650px;margin:auto}.home-v09 .ndc-synergy .collab-title{font-size:clamp(29px,5.8vw,44px)}}
 @media(max-width:380px){.synergy-label p{display:none}.synergy-visual{aspect-ratio:1.26}.synergy-toggle{width:30px;height:30px;right:7px;bottom:7px}}
 @media(prefers-reduced-motion:reduce){.synergy-toggle{display:none}}
+
+/* NDC Career Evolution Journey — homepage only */
+.home-v09 #ndc-career-journey{position:relative;isolation:isolate;padding:54px 0 38px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#183a5a 0%,#10253e 44%,#0b1a2e 82%);color:#eaf4ff;scroll-margin-top:95px}
+#ndc-career-journey .evolution-head{text-align:center;max-width:710px;margin:0 auto 25px}
+#ndc-career-journey .evolution-head .eyebrow{justify-content:center;color:#9cd8ff}
+#ndc-career-journey .evolution-head h2{color:#f2f8ff;font-size:clamp(29px,3.5vw,45px);line-height:1.12;margin:8px 0 9px;letter-spacing:-.8px;text-shadow:0 2px 0 #193958,0 7px 22px #0005}
+#ndc-career-journey .evolution-head p{color:#bfd2e6;font-size:clamp(13px,1.4vw,15px);line-height:1.6;margin:0 auto;max-width:560px}
+.evolution-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;isolation:isolate;padding:0 0 3px}
+.evolution-grid:before{content:"";position:absolute;z-index:1;pointer-events:none;top:136px;left:16%;right:16%;height:2px;background:linear-gradient(90deg,#43c6ff15,#8ce7ff,#4cc5ff35,#7bcfff,#eac77a);box-shadow:0 0 12px #69cfff88}
+.evolution-grid:after{content:"";position:absolute;z-index:2;pointer-events:none;top:132px;left:16%;width:10px;height:10px;border-radius:50%;background:#e3fcff;box-shadow:0 0 6px #fff,0 0 18px 6px #4acfff9e;animation:ndcJourneyFlow 6s linear infinite}
+@keyframes ndcJourneyFlow{0%{left:16%;opacity:0}7%,93%{opacity:1}100%{left:83%;opacity:0;background:#ffe6a8;box-shadow:0 0 6px #fff,0 0 20px 6px #eaca7599}}
+.evolution-stage{position:relative;z-index:0;text-align:center;min-width:0;border:1px solid #87c6ff30;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#20446180,#101e34b8 75%);box-shadow:inset 0 1px 0 #bcdeff17,0 9px 23px #0003;padding:0 16px 20px;transition:border-color .25s,transform .25s,box-shadow .25s;--journey-accent:#9de5ff}
+.evolution-stage:last-child{--journey-accent:#f3d495;background:radial-gradient(ellipse at 50% 40%,#605b3327,#101e34b8 75%);border-color:#d6c08045}
+@media(hover:hover){.evolution-stage:hover{transform:translateY(-4px);border-color:#9bdfff9a;box-shadow:0 12px 30px #0006,0 0 24px #55c9ff15}}
+.evolution-stage canvas{display:block;width:100%;height:188px;max-width:340px;margin:0 auto;position:relative;z-index:3}
+.evolution-stage h3{font-size:clamp(26px,2.7vw,35px);line-height:1.1;color:var(--journey-accent);margin:0 0 6px;text-shadow:0 1px #5a8d9c,0 3px 0 #173955,0 0 24px #80caff68}
+.evolution-stage p{margin:0;color:#b9cde2;font-size:13px;line-height:1.55}
+.evolution-stage .evolution-sub{color:#e6f3ff;font-weight:600;font-size:14px;margin:0 0 7px;letter-spacing:.1px}
+.evolution-actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;border-top:1px solid #88b9e22b;padding-top:18px}
+.evolution-actions p{margin:0;color:#b9cde2;font-size:14px}
+.evolution-actions .evolution-links{display:flex;gap:10px;align-items:center}
+.evolution-toggle{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid #8edcff85;background:#0e2c49cc;color:#d8f5ff;cursor:pointer}
+.evolution-toggle[hidden]{display:none}.evolution-toggle span{width:10px;height:12px;border-inline:3px solid currentColor}
+.evolution-toggle[aria-pressed=true] span{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;transform:translateX(4px)}
+.evolution-toggle:focus-visible{outline:2px solid #a7ecff;outline-offset:3px}
+#ndc-career-journey.is-paused .evolution-grid:after{animation-play-state:paused}
+@media(max-width:650px){.home-v09 #ndc-career-journey{padding:38px 0 28px}.evolution-grid{grid-template-columns:1fr;gap:11px}.evolution-grid:before,.evolution-grid:after{display:none}.evolution-stage{display:grid;grid-template-columns:minmax(114px,42%) minmax(0,1fr);align-items:center;gap:7px;text-align:left;padding:3px 12px 3px 0}.evolution-stage canvas{height:145px;max-width:200px}.evolution-stage h3{font-size:26px}.evolution-stage .evolution-sub{font-size:12px}.evolution-stage p{font-size:12px}.evolution-actions{flex-wrap:wrap}.evolution-actions .evolution-links{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.evolution-grid:after,.evolution-toggle{display:none}.evolution-stage{transition:none}}
 </style></head><body class="home-v09"><a class="skip" href="#main" data-local="main">Lewati ke konten</a><div class="preview-label"><strong>Preview internal V0.12</strong> · Belum menerima transaksi</div><header class="top"><div class="wrap nav"><a class="brand" href="./index.html" aria-label="NDC Career Academy Home"><span class="monogram">NDC</span><span class="brand-name">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><nav class="navlinks" id="navlinks" aria-label="Navigasi utama"><a data-nav="home" class="active" aria-current="page" href="./index.html">Home</a><a data-nav="about" href="./about.html">Tentang Kami</a><div class="dropdown" id="productDropdown"><button type="button" id="productToggle" class="dropdown-toggle" data-nav="products" aria-expanded="false" aria-controls="productPanel">Produk <span class="caret" aria-hidden="true"></span></button><div class="dropdown-panel" id="productPanel"><a href="./library.html">NDC Digital Library<span>Katalog dan pembaca interaktif</span></a><a data-nav="interview" href="./interview.html">NDC Interview Practice<span>Latihan wawancara berbasis AI</span></a><a data-nav="ai-consultant" href="./ai-consultant.html">NDC AI Engineer<span>Katalog materi interaktif</span></a><a data-nav="career-consultant" href="./career-consultant.html">NDC AI Consultant<span>Konsultasi dan perencanaan karier</span></a><a data-nav="training" href="./training-center.html">NDC Training Center<span>Pelatihan bersama instruktur manusia</span></a></div></div><a data-nav="contact" href="./contact.html">Kontak Kami</a></nav><a class="btn primary nav-cta" href="./library.html">Mulai belajar →</a></div></header><main id="main" tabindex="-1">
 <section class="hero09">
  <div class="wrap hero09-layout">
@@ -120,10 +148,15 @@
   </div>
  </div>
 </section>
-<section class="section light journey09">
- <div class="wrap"><div class="title-row"><div><div class="eyebrow">Learning Experience</div><h2 class="section-title">Belajar dengan tujuan.</h2></div><p class="lead">Untuk mahasiswa, pencari kerja, dan profesional yang terus bertumbuh.</p></div>
-  <div class="journey-grid"><article class="journey-item"><div class="journey09-heading"><span class="hr-icon hr-book" aria-hidden="true"><i></i><i></i><i></i></span><h3>Learn.</h3></div><p>Perkuat dasar pengetahuan dengan materi terstruktur.</p></article><article class="journey-item"><div class="journey09-heading"><span class="hr-icon hr-target" aria-hidden="true"><i></i><i></i><i></i></span><h3>Prepare.</h3></div><p>Latih keterampilan dan kesiapan menghadapi kesempatan.</p></article><article class="journey-item"><div class="journey09-heading"><span class="hr-icon hr-growth" aria-hidden="true"><i></i><i></i><i></i></span><h3>Succeed.</h3></div><p>Ambil langkah karier berikutnya dengan kesiapan lebih baik.</p></article></div>
-  <div class="journey09-end"><p>Ingin mengetahui lebih lanjut tentang NDC?</p><a href="./contact.html" class="btn secondary">Hubungi kami <span aria-hidden="true">↗</span></a></div>
+<section class="section dark" id="ndc-career-journey" aria-labelledby="evolution-title">
+ <div class="wrap">
+  <header class="evolution-head"><div class="eyebrow">The NDC Learning Experience</div><h2 id="evolution-title">Your Journey. Your Future.</h2><p>Setiap pengetahuan adalah awal. Setiap persiapan adalah langkah. Setiap pencapaian adalah perjalanan menuju masa depan.</p></header>
+  <div class="evolution-grid">
+   <article class="evolution-stage"><canvas data-evolution="book" aria-hidden="true"></canvas><div><h3>Learn.</h3><p class="evolution-sub">Discover Your Potential</p><p>Perkuat dasar pengetahuan dengan materi terstruktur.</p></div></article>
+   <article class="evolution-stage"><canvas data-evolution="target" aria-hidden="true"></canvas><div><h3>Prepare.</h3><p class="evolution-sub">Build Your Readiness</p><p>Latih keterampilan dan kesiapan menghadapi kesempatan.</p></div></article>
+   <article class="evolution-stage"><canvas data-evolution="growth" aria-hidden="true"></canvas><div><h3>Succeed.</h3><p class="evolution-sub">Shape Your Future</p><p>Ambil langkah karier berikutnya dengan kesiapan lebih baik.</p></div></article>
+  </div>
+  <div class="evolution-actions"><p>Ingin mengetahui lebih lanjut tentang NDC?</p><div class="evolution-links"><a href="./contact.html" class="btn secondary">Hubungi kami <span aria-hidden="true">↗</span></a><button type="button" class="evolution-toggle" aria-pressed="false" aria-label="Jeda animasi perjalanan karier" title="Jeda animasi perjalanan karier"><span aria-hidden="true"></span></button></div></div>
  </div>
 </section>
 </main><footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="./index.html" aria-label="NDC Career Academy Home"><span class="monogram">NDC</span><span class="brand-name">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a><p>Platform pembelajaran dan pengembangan karier berbasis teknologi AI.</p></div><div><strong>Produk</strong><div class="footer-links"><a href="./library.html">NDC Digital Library</a><a data-nav="interview" href="./interview.html">NDC Interview Practice</a><a data-nav="ai-consultant" href="./ai-consultant.html">NDC AI Engineer</a><a data-nav="career-consultant" href="./career-consultant.html">NDC AI Consultant</a><a data-nav="training" href="./training-center.html">NDC Training Center</a></div></div><div><strong>NDC Career Academy</strong><div class="footer-links"><a data-nav="home" href="./index.html">Home</a><a data-nav="about" href="./about.html">Tentang Kami</a><a data-nav="contact" href="./contact.html">Kontak Kami</a></div></div></div><div class="footer-bottom"><span>© 2027 NDC Career Academy</span><span>Preview internal · NCA 03.3 V0.12</span></div></div></footer><script src="./app.js?v=014" defer></script><script>(()=>{const root=document.querySelector('.ndc-living');const button=root.querySelector('.ndc-living-toggle');const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=false;function sync(){button.hidden=reduced.matches;root.classList.toggle('is-paused',paused);button.setAttribute('aria-pressed',String(paused));button.title=paused?'Lanjutkan animasi pilar':'Jeda animasi pilar';button.setAttribute('aria-label',button.title)}button.addEventListener('click',()=>{paused=!paused;sync()});if(reduced.addEventListener)reduced.addEventListener('change',sync);sync()})();</script><script>
@@ -169,6 +202,41 @@ btn.addEventListener('click',()=>{paused=!paused;sync()});if(m.addEventListener)
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(root);else window.addEventListener('resize',resize);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(root);resize();sync();
 })();
+</script><script>
+(()=>{const root=document.getElementById('ndc-career-journey');if(!root)return;const stages=[...root.querySelectorAll('canvas')].map(c=>({c,ctx:c.getContext('2d'),kind:c.dataset.evolution,p:0,q:0})).filter(a=>a.ctx),b=root.querySelector('.evolution-toggle'),motion=matchMedia('(prefers-reduced-motion: reduce)');let paused=false,visible=true,raf=0,t=0,last=0;
+function rnd(n){let a=Math.sin(n*91.17+41.9)*43758.5453;return a-Math.floor(a)}
+function resize(){for(const a of stages){const r=a.c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);a.c.width=Math.max(1,Math.round(r.width*d));a.c.height=Math.max(1,Math.round(r.height*d));draw(a,t)}}
+function draw(a,t){let {ctx,c,kind}=a;let scale=Math.min(c.width/300,c.height/188);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.setTransform(scale,0,0,scale,(c.width-300*scale)/2,(c.height-188*scale)/2);let gold=kind==='growth',rgb=gold?'243,209,135':'112,219,255',col=(n)=>'rgba('+rgb+','+n+')',yaw=(kind==='book'?-.18:kind==='target'?-.24:-.35)+.21*Math.sin(t*.82)+a.p*.14,elev=.30+a.q*.06,co=Math.cos(yaw),si=Math.sin(yaw),float=5*Math.sin(t*1.25+(gold?2:kind==='target'?1:0));
+function P(v,base=false){let [x,y,z]=v;let zz=-x*si+z*co;return[150+x*co+z*si,137-y*Math.cos(elev)+zz*Math.sin(elev)-(base?0:float)]}
+function stroke(points,color=col(.78),w=1,close=false,fill=null,base=false){if(!points.length)return;ctx.beginPath();points.forEach((p,i)=>{let q=P(p,base);i?ctx.lineTo(...q):ctx.moveTo(...q)});if(close)ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function glow(x,y,r,alpha){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col(alpha));g.addColorStop(1,col(0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function circle(r,y,phase,alpha,base=true){let pts=[];for(let i=0;i<=72;i++){let n=i/72*Math.PI*2+phase;pts.push([r*Math.cos(n),y,r*Math.sin(n)])}stroke(pts,col(alpha),1,false,null,base)}
+glow(150,119,91,.13);glow(150,143,58,.18);for(let r of [47,65,82])circle(r,0,0,.4,true);
+for(let n=0;n<36;n++){let p=n*Math.PI/18+t*.17;stroke([[73*Math.cos(p),0,73*Math.sin(p)],[80*Math.cos(p),0,80*Math.sin(p)]],col(n%3===0?.68:.24),1,false,null,true)}
+stroke([[0,0,0],[0,22,0]],col(.18),1,false,null,true);
+for(let i=0;i<27;i++){let phase=rnd(i+33)*6.28+t*.36,rad=32+rnd(i+10)*78,y=7+((rnd(i+100)*103+t*6)%103);let p=P([rad*Math.cos(phase),y,rad*Math.sin(phase)],true),alpha=.16+.45*(.5+.5*Math.sin(t*1.4+i));ctx.fillStyle=col(alpha);ctx.beginPath();ctx.arc(...p,i%7===0?1.5:.8,0,6.283);ctx.fill()}
+ctx.shadowColor=col(.6);ctx.shadowBlur=7;
+if(kind==='book'){
+ const surface=(x,z,dy=0)=>[x,40+Math.abs(x)*.26+4*Math.sin(Math.abs(x)*Math.PI/62)+dy,z];
+ for(let side of [-1,1]){for(let n=0;n<5;n++){let d=-n*1.6,pts=[];for(let k=0;k<=12;k++)pts.push(surface(side*k*5,-39,d));for(let k=12;k>=0;k--)pts.push(surface(side*k*5,39,d));stroke(pts,col(n===0?.93:.42),n===0?1.4:.8,true,col(n===0?.18:.06))}
+ for(let z=-29;z<=29;z+=9){let pts=[];for(let k=1;k<=10;k++)pts.push(surface(side*k*5,z,.7));stroke(pts,col(.65),.9)}}
+ stroke([[0,34,-40],[0,40,-39],[0,40,39],[0,34,40]],col(.95),1.5);stroke([surface(-61,-39,-8),surface(-61,39,-8),surface(0,39,-8),surface(61,39,-8),surface(61,-39,-8)],col(.55),1.2);
+}else if(kind==='target'){
+ for(let z of [-6,0,6]){for(let r of [14,28,42,50]){let pts=[];for(let i=0;i<=54;i++){let n=i/54*6.283;pts.push([r*Math.cos(n),61+r*Math.sin(n),z])}stroke(pts,col(z===6?.92:.32),z===6?1.65:1,false,z===6&&r===50?col(.10):null)}}
+ for(let n=0;n<16;n++){let q=n*Math.PI/8+t*.07;stroke([[53*Math.cos(q),61+53*Math.sin(q),6],[58*Math.cos(q),61+58*Math.sin(q),6]],col(.48),1)}
+ stroke([[0,61,7],[62,124,30]],col(.99),2.7);stroke([[41,123,30],[62,124,30],[61,103,30]],col(.99),2.4);stroke([[55,117,28],[47,127,22],[62,124,30],[68,109,35]],col(.85),1.1,true,col(.26));
+}else{
+ for(let i=0;i<4;i++){let x=-62+i*31,w=28,h=28+i*19,z=16;let f=[[x,8,z],[x+w,8,z],[x+w,h,z],[x,h,z]],top=[[x,h,z],[x+w,h,z],[x+w,h,-z],[x,h,-z]],side=[[x+w,8,z],[x+w,8,-z],[x+w,h,-z],[x+w,h,z]];stroke(f,col(.88),1.2,true,col(.16));stroke(top,col(.95),1.1,true,col(.28));stroke(side,col(.55),.9,true,col(.12));for(let y=19;y<h-4;y+=10)stroke([[x+4,y,z+.2],[x+w-4,y,z+.2]],col(.28),.7)}
+ stroke([[-62,54,22],[-28,85,22],[-5,79,22],[54,139,22]],col(1),2.7);stroke([[29,139,22],[54,139,22],[54,114,22]],col(1),2.7)
+}
+ctx.shadowBlur=0;for(let i=0;i<4;i++){let angle=t*.9+i*Math.PI/2;let p=P([65*Math.cos(angle),0,65*Math.sin(angle)],true);glow(p[0],p[1],8,.55);ctx.fillStyle=col(.95);ctx.beginPath();ctx.arc(...p,1.8,0,6.283);ctx.fill()}
+}
+function tick(ts){if(!last)last=ts;t+=Math.min(.05,(ts-last)/1000);last=ts;for(const a of stages)draw(a,t);raf=requestAnimationFrame(tick)}
+function sync(){root.classList.toggle('is-paused',paused||!visible||document.hidden||motion.matches);b.hidden=motion.matches;b.setAttribute('aria-pressed',String(paused));b.title=paused?'Lanjutkan animasi perjalanan karier':'Jeda animasi perjalanan karier';b.setAttribute('aria-label',b.title);if(raf)cancelAnimationFrame(raf);raf=0;last=0;for(const a of stages)draw(a,t);if(visible&&!document.hidden&&!paused&&!motion.matches)raf=requestAnimationFrame(tick)}
+b.addEventListener('click',()=>{paused=!paused;sync()});motion.addEventListener?.('change',sync);document.addEventListener('visibilitychange',sync);
+for(const a of stages){const e=a.c.parentElement;e.addEventListener('pointermove',ev=>{if(paused||motion.matches)return;let r=e.getBoundingClientRect();a.p=(ev.clientX-r.left)/r.width-.5;a.q=(ev.clientY-r.top)/r.height-.5});e.addEventListener('pointerleave',()=>{a.p=a.q=0})}
+if('ResizeObserver'in window){let ro=new ResizeObserver(resize);for(const a of stages)ro.observe(a.c)}else window.addEventListener('resize',resize);
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(root);resize();sync()})();
 </script></body></html>
 
 
