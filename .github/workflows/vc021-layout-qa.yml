@@ -1,4 +1,4 @@
-name: VC-02.3 studio and continuous narration QA
+name: VC-03.1 classroom and voice recognition QA
 on:
   push:
     branches: [vc-02-1-layout-qa]
@@ -88,3 +88,46 @@ jobs:
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
 
+
+      - name: Test voice recognition lifecycle and fallback
+        run: |
+          node <<'NODE'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{
+           const b=await chromium.launch({headless:true});
+           for(const supported of [true,false]){
+            const p=await b.newPage({viewport:{width:supported?1366:390,height:supported?768:844},reducedMotion:'reduce'});
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.addInitScript(supported=>{
+             let seq=0;window.utterances=[];
+             Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{name:'Microsoft Ardi',lang:'id-ID',voiceURI:'test',localService:true}],addEventListener(){},cancel(){seq++},speak(u){const t=++seq;utterances.push(u.text);setTimeout(()=>{if(t===seq)u.onstart?.()},10)}}});
+             Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(t){this.text=t}}});
+             const R=class{constructor(){window.rec=this}start(){this.started=true;this.onstart?.()}stop(){this.onend?.()}abort(){this.aborted=true}};
+             Object.defineProperty(window,'SpeechRecognition',{value:supported?R:undefined});Object.defineProperty(window,'webkitSpeechRecognition',{value:undefined});
+            },supported);
+            await p.goto('file://'+process.cwd()+'/upstream-classroom.html#s8');
+            await p.locator('#speak').click();await p.waitForFunction(()=>document.querySelector('#instructor').classList.contains('holo-speaking'));
+            await p.locator('#mic').click();assert.equal(await p.locator('#cnt').innerText(),'8 / 48');assert.equal(await p.locator('#speak').getAttribute('aria-label'),'Lanjutkan kelas');
+            assert.equal(await p.locator('#voiceQuestionPanel').isVisible(),true);
+            if(supported){
+             await p.locator('#questionListen').click();assert.equal(await p.evaluate(()=>rec.lang),'id-ID');assert.equal(await p.locator('#mic').getAttribute('aria-pressed'),'true');
+             assert.equal(await p.locator('#questionSave').isDisabled(),true);
+             await p.evaluate(()=>{let a=[{transcript:'Apa bubble point?'}];a.isFinal=true;rec.onresult({results:[a]})});
+             await p.locator('#questionStop').click();
+             assert.equal(await p.locator('#questionText').inputValue(),'Apa bubble point?');assert.equal(await p.locator('#mic').getAttribute('aria-pressed'),'false');
+             await p.locator('#questionSave').click();let ctx=await p.evaluate(()=>ndcQuestionContext());assert.equal(ctx.question,'Apa bubble point?');assert.equal(ctx.context.slide,8);assert.equal(ctx.source,'voice');assert.ok(ctx.context.narration);assert.ok(ctx.context.parameters.length);
+             await p.locator('#questionListen').click();await p.evaluate(()=>rec.onerror({error:'not-allowed'}));assert.match(await p.locator('#questionStatus').innerText(),/ditolak/);
+             await p.locator('#questionListen').click();await p.evaluate(()=>rec.onerror({error:'no-speech'}));assert.match(await p.locator('#questionStatus').innerText(),/Tidak ada ucapan/);
+             await p.locator('#questionListen').click();await p.locator('#mods button').nth(2).click();assert.equal(await p.evaluate(()=>rec.aborted),true);assert.equal(await p.locator('#voiceQuestionPanel').isVisible(),false);assert.equal(await p.locator('#cnt').innerText(),'9 / 48');
+             await p.locator('#mic').click();await p.locator('#questionListen').click();await p.locator('#questionClose').click();assert.equal(await p.evaluate(()=>rec.aborted),true);
+             await p.locator('#mic').click();
+            }else{assert.equal(await p.locator('#questionListen').isVisible(),false);assert.match(await p.locator('#questionStatus').innerText(),/tidak tersedia/)}
+            await p.locator('#questionText').fill('Apa fungsi separator?');await p.locator('#questionSave').click();assert.equal(await p.evaluate(()=>ndcQuestionContext().source),'text');assert.match(await p.locator('#questionStatus').innerText(),/Jawaban AI belum tersedia/);
+            await p.locator('#questionResume').click();assert.equal(await p.locator('#voiceQuestionPanel').isVisible(),false);await p.waitForFunction(()=>document.querySelector('#instructor').classList.contains('holo-speaking'));assert.equal(await p.locator('#speak').getAttribute('aria-label'),'Jeda kelas');
+            assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+            console.log(supported?'Voice mock: id-ID, pause, final, context, denied, no speech, navigation abort, close abort, resume PASS':'Unsupported mobile: text fallback, context, resume PASS');
+            await p.close();
+           }
+           await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
