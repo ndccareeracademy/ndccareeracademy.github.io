@@ -180,11 +180,11 @@ nav.nav{display:flex;align-items:center;gap:12px;padding-block:8px;padding-botto
       <button class="ctl" id="bFs" type="button" aria-label="Layar penuh">⤢</button>
     </div>
   </header>
-  <div class="vc-room" id="room"><div class="wrapstage" id="wrapstage"><div id="stage" role="region" aria-roledescription="presentasi" aria-label="Introduction to Upstream Oil and Gas Industry"><div id="slides"></div></div></div><aside class="instructor" id="instructor"><div class="instructor-photo"><img src="./ndc-ai-engineer-avatar.jpg" alt="Karakter NDC AI Engineer"><span class="indicator" id="speakerState">Siap</span></div><div class="instructor-info"><strong>NDC AI Engineer</strong><small>Instruktur virtual · narasi materi</small><div class="instructor-controls"><button id="move" type="button">Pindah posisi ↔</button></div><div class="meter" aria-label="Level mikrofon lokal"><i id="micLevel"></i></div></div></aside></div>
+  <div class="vc-room" id="room"><div class="wrapstage" id="wrapstage"><div id="stage" role="region" aria-roledescription="presentasi" aria-label="Introduction to Upstream Oil and Gas Industry"><div id="slides"></div></div></div><aside class="instructor" id="instructor"><div class="instructor-photo"><img src="./ndc-ai-engineer-avatar.jpg" alt="Karakter NDC AI Engineer"><span class="indicator" id="speakerState">Siap</span></div><div class="instructor-info"><strong>NDC AI Engineer</strong><small>Instruktur virtual · narasi materi</small><div class="instructor-controls"><button id="move" type="button">Pindah posisi ↔</button></div><div class="meter" aria-label="Level mikrofon lokal"><i id="micLevel"></i></div></div><section class="vc-summary"><h3>Inti materi</h3><p id="keyTakeaway"></p></section></aside></div>
   <nav class="nav" aria-label="Navigasi slide">
     <button class="nbtn" id="bPrev" type="button" aria-label="Slide sebelumnya">←</button>
-    <div class="caption" id="caption"><div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p id="capText" aria-live="polite">Gunakan tombol panah atau Putar otomatis untuk mengikuti presentasi.</p></div>
-    <span class="counter" id="cnt">1 / 48</span>
+    <div class="caption" id="caption" hidden><div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p id="capText" aria-live="polite">Gunakan tombol panah atau Putar otomatis untuk mengikuti presentasi.</p></div>
+    <button class="ctl" id="subtitleToggle" type="button" aria-pressed="false" aria-controls="caption">CC Subtitle</button><span class="counter" id="cnt">1 / 48</span>
     <button class="auto" id="auto" type="button" aria-pressed="false">▶ Putar otomatis</button>
     <button class="nbtn" id="bNext" type="button" aria-label="Slide berikutnya">→</button>
   </nav>
@@ -357,6 +357,129 @@ body.phone .vc-room .body{display:flex;flex-direction:column;gap:14px}
 @media(max-width:760px){body{overflow:auto}.app{height:auto;min-height:100dvh}.vc-room{flex:none;flex-direction:column;align-items:stretch;padding:8px;gap:8px}.vc-room .wrapstage{width:100%;flex:none;height:clamp(490px,68dvh,760px)}.instructor{width:100%;max-width:none;min-width:0;display:grid;grid-template-columns:96px 1fr;align-items:center}.instructor-info{padding:8px 10px}.instructor-controls button{width:auto}.vc-room.left .instructor{order:0}.instructor-photo{aspect-ratio:4/3}.vc-panel{bottom:16px;max-height:78dvh}.vc-control{min-width:64px;padding:7px 8px}.vc-notice{font-size:10px}.vc-reference p{position:static;transform:none;width:auto}.vc-room .slide h2{font-size:clamp(23px,6vw,32px)}.vc-room .slide{padding:12px}.vc-room .cover .ct{padding:18px 15px}.vc-room .cover h1{font-size:clamp(32px,7vw,52px)}}
 @media(prefers-reduced-motion:reduce){.speaking{transition:none}}
 </style>
+<style id="vc021-layout">
+
+/* VC-02.1 — Immersive classroom. Presentation always fits the available stage on desktop. */
+:root{--lesson-font:17px;--lesson-gap:10px;--lesson-pad:12px}
+.app{background:linear-gradient(145deg,#08182b,#0b2138);height:100dvh}
+header.bar{gap:10px;padding:8px 14px;flex:none;min-height:52px}
+.brand b{font-size:20px}.brand span{font-size:11px}
+header.bar .mods{gap:4px}.mods button{width:26px;height:26px}
+.vc-room{gap:12px;padding:8px 12px 4px;min-height:0}
+.vc-room .wrapstage{background:radial-gradient(ellipse at 75% 15%,#183553,#0b2138 55%,#091a2e);border-color:#38536e;box-shadow:0 12px 36px #0003}
+.instructor{width:17%;min-width:142px;max-width:220px;background:linear-gradient(160deg,#152f48,#0c2137);border-color:#36536a}
+.instructor-photo{aspect-ratio:4/3}.instructor-info{padding:10px}
+.instructor-info strong{font-size:14px}.instructor-info small{font-size:11px}
+.vc-summary{padding:11px 10px;border-top:1px solid #34506a}
+.vc-summary h3{font-size:10px;letter-spacing:.12em;font-weight:600;color:#93d8ed;margin:0 0 6px;text-transform:uppercase}
+.vc-summary p{font-size:13px;line-height:1.42;color:#dae7f3;margin:0;overflow-wrap:anywhere}
+.vc-room .slide{padding:clamp(12px,2vh,22px) clamp(14px,2vw,28px);gap:clamp(8px,1.3vh,14px);overflow:hidden;scrollbar-width:none}
+.vc-room .slide h2{font-size:clamp(25px,2.15vw + .5vh,45px);line-height:1.07;gap:10px;text-shadow:none}
+.vc-room .sym{width:36px;height:36px;box-shadow:none}
+.vc-room .sym i{display:none}
+.vc-room .top{font-size:11px;letter-spacing:.12em;flex:none;color:#9bd9e8;line-height:1.3}
+.vc-room .body{grid-template-columns:minmax(245px,35%) minmax(0,1fr);gap:clamp(12px,1.4vw,22px);min-height:0}
+.vc-room .body.wide{grid-template-columns:1fr}
+.vc-room .txt{font-size:var(--lesson-font);line-height:1.4;gap:var(--lesson-gap);padding:0;overflow:hidden;min-height:0;color:#c9d8e7}
+.vc-room .txt .lead{font-size:calc(var(--lesson-font) + 1px);font-weight:500;line-height:1.36;color:#f1f6fc}
+.vc-room .txt ul{gap:calc(var(--lesson-gap)*.65)}
+.vc-room .txt li{padding-left:17px;line-height:1.38}.vc-room .txt li::before{width:6px;height:6px;border-width:1.5px;top:.5em}
+.vc-room .eq{font-size:calc(var(--lesson-font) - 1px);padding:calc(var(--lesson-pad)*.65) var(--lesson-pad);line-height:1.35;border-radius:8px}
+.vc-room .eq .v{font-size:calc(var(--lesson-font) - 2px);line-height:1.35}
+.vc-room .tag,.vc-room .eq small{font-size:11px;line-height:1.3}
+.vc-room .txt table{font-size:calc(var(--lesson-font) - 1px)!important;line-height:1.3}
+.vc-room .sim{background:#0a1c30;border-radius:10px;box-shadow:0 7px 18px #0003}
+.vc-room .sim::before,.vc-room .card::before{animation:none;opacity:.28}
+.vc-room .slide .wm{display:none}
+.vc-room .area{border-radius:10px 10px 0 0;min-height:72px}
+.vc-room .ctrl{flex:none;gap:6px 12px;padding:8px 10px 9px;background:#10263d}
+.vc-room .sl{min-width:135px;column-gap:6px;row-gap:3px}
+.vc-room .sl label,.vc-room .sl output{font-size:12px;line-height:1.2}.vc-room .sl input{height:20px}
+.vc-room .tabs{gap:5px}.vc-room .tab,.vc-room .btn{font-size:12px;padding:7px 11px}
+.vc-room .ro{font-size:12px;line-height:1.38;color:#e1ebf5}
+.vc-room .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px;align-content:stretch!important;grid-auto-rows:1fr}
+.vc-room .card{padding:var(--lesson-pad);gap:7px;font-size:var(--lesson-font);line-height:1.38;border-radius:10px;background:#122a43;min-width:0;min-height:0}
+.vc-room .card h3{font-size:calc(var(--lesson-font) + 4px);line-height:1.14}
+.vc-room .card .k{font-size:10px;letter-spacing:.1em}
+.vc-room .slide[data-lesson="48"] .body>div{gap:20px!important;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)!important}
+.vc-room .slide[data-lesson="48"] .closing-logo{width:clamp(70px,13vh,140px);height:clamp(70px,13vh,140px)}
+.vc-room .slide[data-lesson="48"] .motto{font-size:clamp(24px,3.7vh,42px)}
+.vc-room .cover{padding:0;overflow:hidden}
+.vc-room .cover .bg{overflow:hidden}
+.vc-room .cover .bg canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
+.vc-room .cover .ct{max-width:85%;padding:clamp(26px,6vh,68px) clamp(22px,5vw,72px);gap:16px}
+.vc-room .cover h1{font-size:clamp(38px,5vw + 1vh,86px);line-height:1.02}
+.vc-room .cover .sub{font-size:clamp(16px,1.35vw + .4vh,25px);max-width:680px}
+.vc-room .cover .chip{font-size:12px}
+.vc-detail-button{align-self:flex-start;margin-top:2px;flex:none;padding:8px 11px;border:1px solid #41627f;border-radius:7px;background:#173853;color:#e4f4ff;font-size:12px;font-weight:600}
+.vc-detail-button:hover{border-color:#86d5f3;background:#224661}
+.vc-detail-panel .txt{font-size:16px;line-height:1.55;overflow:visible;gap:12px}
+.vc-detail-panel .txt .lead{font-size:17px}.vc-detail-panel .grid{display:grid;grid-template-columns:1fr!important}
+.vc-detail-panel .card{padding:12px;border-radius:8px}.vc-detail-panel .eq{font-size:15px}
+.vc-detail-panel .closing-logo{width:90px;height:90px}
+nav.nav{gap:7px;padding:4px 12px;justify-content:center;flex-wrap:wrap;border:0;background:#0b2035}
+nav.nav .nbtn{width:34px;height:34px;border-radius:8px}
+nav.nav .counter{display:block;min-width:64px;font-size:13px}
+nav.nav .auto{font-size:12px;padding:7px 12px;border-radius:8px}
+nav.nav .caption{order:-1;flex-basis:100%;min-height:0;padding:7px 10px;border-color:#38536e}
+nav.nav #capText{font-size:13px;line-height:1.4;-webkit-line-clamp:3}
+.vc-controls{padding:5px 8px;gap:6px;background:#0a1d30}
+.vc-control{min-width:80px;flex-direction:row;gap:6px;padding:7px 9px;font-size:12px;border-radius:8px}
+.vc-control .ico{font-size:13px}.vc-notice{min-height:17px;padding:1px 12px 3px;line-height:1.25}
+.vc-reference{padding:0 12px 3px;background:#0a1d30}
+.vc-panel{bottom:84px}
+.slide.on .sym,.slide.on .txt > *,.slide.on .txt li,.slide.on .card{animation:none}
+.slide,.slide.on{transition:opacity .22s ease;transform:none}
+@media(min-width:980px) and (min-height:500px){
+ body{overflow:hidden}
+ .app{min-height:0}
+ .vc-room .slide .body{flex:1}
+ .vc-room .slide[data-lesson="48"] .body>div{min-height:0}
+}
+@media(max-height:660px) and (min-width:980px){
+ header.bar{min-height:40px;padding:4px 12px}.mini{width:32px;height:32px}
+ .brand span{display:none}.vc-room{padding:5px 8px;gap:8px}
+ .vc-room .slide{padding:10px 14px;gap:7px}.vc-room .slide h2{font-size:clamp(23px,2.1vw,34px)}
+ .vc-room .sym{width:28px;height:28px}
+ .vc-summary{padding:7px 8px}.vc-summary p{font-size:12px}
+ .instructor-info{padding:7px}.instructor-controls{margin-top:4px}
+ .vc-controls{padding:3px 6px}.vc-control{padding:5px 8px}
+ .vc-room .ctrl{padding:6px 8px;gap:4px 9px}.vc-room .ro{font-size:11px}
+}
+@media(max-width:979px),(max-height:499px){
+ body{overflow:auto}
+ .app{height:auto;min-height:100dvh}
+ header.bar{flex-wrap:wrap}.brand b{font-size:17px}
+ .vc-room{flex:none;flex-direction:column;align-items:stretch;padding:8px;gap:8px}
+ .vc-room .wrapstage{position:relative;width:100%;flex:none;height:auto;min-height:0;overflow:visible}
+ #stage{position:relative;inset:auto;overflow:visible}
+ #slides{position:relative;inset:auto}
+ .vc-room .slide{display:none;position:relative;inset:auto;overflow:visible;min-height:0;padding:14px;gap:12px}
+ .vc-room .slide.on{display:flex}
+ .vc-room .slide h2{font-size:clamp(23px,5.7vw,34px)}
+ .vc-room .top{font-size:10px}.vc-room .top .mod{white-space:normal}
+ .vc-room .body,.vc-room .body.wide{display:flex;flex-direction:column;gap:14px}
+ .vc-room .txt{font-size:16px;overflow:visible}
+ .vc-room .txt .lead{font-size:17px}
+ .vc-room .body .sim{order:-1;flex:none}
+ .vc-room .area{flex:none;width:100%;aspect-ratio:var(--ar,1.15);height:auto;min-height:0;margin:0}
+ .vc-room .slide .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important;grid-auto-rows:auto}
+ .vc-room .slide[data-lesson="48"] .body>div{grid-template-columns:1fr!important}
+ .vc-room .cover{min-height:360px;overflow:hidden}
+ .vc-room .cover .ct{max-width:100%;padding:26px 18px}
+ .vc-room .cover h1{font-size:clamp(33px,7vw,54px)}
+ .instructor{width:100%;max-width:none;min-width:0;display:grid;grid-template-columns:92px 1fr;align-items:center}
+ .vc-room.left .instructor{order:0}
+ .vc-summary{grid-column:1/-1}
+ nav.nav{position:sticky;bottom:0;z-index:15;border-top:1px solid #38536e}
+ .vc-control{min-width:0;padding:8px 10px}
+ .vc-panel{bottom:14px;max-height:75dvh}
+ .vc-reference p{position:static;transform:none;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<section class="vc-panel vc-detail-panel" id="lessonPanel" hidden aria-label="Detail materi"><button type="button" class="vc-close" aria-label="Tutup panel">×</button><h3 id="lessonPanelTitle">Detail materi</h3><div id="lessonPanelContent"></div></section>
 <script>
 "use strict";
 const C={bg:'#06121f',panel:'#0b2240',p2:'#13304d',line:'#1d4166',ink:'#eaf2fa',mute:'#93abc3',oil:'#ffb238',oilD:'#8A5A1C',crude:'#3B2614',water:'#39c6f0',waterD:'#1A5A70',gas:'#dfefff',hot:'#ff6b5b',ok:'#7ff0d0',rock:'#B79B6C',rock2:'#8E7652',rock3:'#5F503B',shale:'#566770',sand:'#D2B47A',salt:'#D9A9B8',steel:'#9AB2C6',cem:'#7D8589'};
@@ -1213,23 +1336,56 @@ const spoken=s=>SP.reduce((a,r)=>a.replace(r[0],r[1]),s);
 let PHONE=isPhone();document.body.classList.toggle('phone',PHONE);TS=PHONE?1.3:1;
 (function(){const r=E('div','rot','<span>📱↻ Putar HP ke posisi mendatar agar simulasi tampil lebih besar</span><button type="button" aria-label="Tutup">✕</button>');r.id='rotHint';const ws0=document.getElementById('wrapstage');ws0.parentNode.insertBefore(r,ws0);r.querySelector('button').onclick=()=>{r._closed=true;r.classList.remove('show');};if(PHONE&&innerHeight>innerWidth)r.classList.add('show');})();
 const host=document.getElementById('slides');const N=S.length;let cur=-1,autoOn=false;
-S.forEach((s,i)=>{const sec=E('section','slide'+(s.layout==='cover'?' cover':''));sec.setAttribute('aria-label',(i+1)+'. '+s.t);
+S.forEach((s,i)=>{const sec=E('section','slide'+(s.layout==='cover'?' cover':''));sec.setAttribute('aria-label',(i+1)+'. '+s.t);sec.dataset.lesson=String(i+1);
  if(s.layout==='cover'){const bg=E('div','bg');sec.appendChild(bg);sec.appendChild(E('div','ct',s.html));s._area=bg;}
  else{sec.appendChild(E('div','top',`<span class="mod"><i></i>Modul ${s.m+1} · ${MODS[s.m]}</span><span class="n">${String(i+1).padStart(2,'0')} / ${N}</span>`));sec.appendChild(E('h2',null,s.t));
   if(s.layout==='text'){const w=E('div','body wide');w.innerHTML=s.html;w.style.display='flex';w.style.flexDirection='column';sec.appendChild(w);}
-  else{const body=E('div','body'+(s.layout==='wide'?' wide':''));if(s.layout!=='wide')body.appendChild(E('div','txt',s.txt||''));const sim=E('div','sim');const ar=E('div','area'),ct=E('div','ctrl');sim.appendChild(ar);sim.appendChild(ct);body.appendChild(sim);sec.appendChild(body);s._area=ar;s._ctrl=ct;}}
+  else{const body=E('div','body'+(s.layout==='wide'?' wide':''));if(s.layout!=='wide'){const tx=E('div','txt',s.txt||'');const detail=E('button','vc-detail-button','Detail materi lengkap ↗');detail.type='button';detail.hidden=true;detail.setAttribute('aria-expanded','false');detail.setAttribute('aria-controls','lessonPanel');tx.appendChild(detail);body.appendChild(tx);s._detail=detail;detail.onclick=()=>showLessonDetails(s);}const sim=E('div','sim');const ar=E('div','area'),ct=E('div','ctrl');sim.appendChild(ar);sim.appendChild(ct);body.appendChild(sim);sec.appendChild(body);s._area=ar;s._ctrl=ct;}}
  host.appendChild(sec);s._el=sec;});
 const mods=document.getElementById('mods');const MS=[0,3,8,12,19,23,29,34,40,42,44];MS.forEach((st,i)=>{const b=E('button',null,String(i+1));b.type='button';b.title=MODS[i];b.setAttribute('aria-label','Modul '+(i+1)+': '+MODS[i]);b.onclick=()=>{setAuto(false);goTo(st);};mods.appendChild(b);});
-function isPhone(){document.body.classList.toggle('short',innerHeight<520);return ($('wrapstage').clientWidth||innerWidth)<760||(innerHeight>innerWidth&&innerWidth<1024)||innerHeight<520;}
+function isPhone(){document.body.classList.toggle('short',innerHeight<520);return innerWidth<980||innerHeight<500;}
 function layoutL(s){if(s.layout==='cover')return [1600,900];if(s.layout==='wide')return PHONE?[900,640]:[1480,600];return PHONE?[660,580]:[920,600];}
 function fitArea(a){if(!a||a._cover)return;const L=a._L;if(!L)return;const aw=a.clientWidth,ah=a.clientHeight;if(!aw||!ah)return;const k=Math.min(aw/L[0],ah/L[1]);a.querySelectorAll('canvas').forEach(c=>{c.style.width=(L[0]*k)+'px';c.style.height=(L[1]*k)+'px';});}
 window.fitArea=fitArea;
 function initSim(s){if(s.sim&&!s._tick){const a=s._area;a._L=layoutL(s);a._cover=s.layout==='cover';a.style.setProperty('--ar',(a._L[0]/a._L[1]).toFixed(4));try{s._tick=s.sim(a,s._ctrl||E('div'))||null;}catch(e){console.error(e);}fitArea(a);}}
 function applyMode(){const ph=isPhone();document.body.classList.toggle('phone',ph);TS=ph?1.3:1;const rot=document.getElementById('rotHint');if(rot)rot.classList.toggle('show',ph&&innerHeight>innerWidth&&!rot._closed);
  if(PHONE!==null&&ph!==PHONE){PHONE=ph;S.forEach(s=>{if(s._tick&&s.layout!=='cover'){s._tick=null;s._bloom=null;s._area.innerHTML='';if(s._ctrl)s._ctrl.innerHTML='';}});if(cur>=0)initSim(S[cur]);}else PHONE=ph;
- if(cur>=0&&S[cur])fitArea(S[cur]._area);}
-function goTo(i,opts={}){i=clamp(i,0,N-1);stopSpeech();cur=i;S.forEach((s,j)=>{s._el.classList.toggle('on',j===i);s._el.classList.toggle('prev',j<i);s._el.inert=j!==i;s._el.setAttribute('aria-hidden',String(j!==i));});
- initSim(S[i]);fitArea(S[i]._area);if(window.FXslide)FXslide(i);$('cnt').textContent=(i+1)+' / '+N;[...mods.children].forEach((b,j)=>{b.classList.toggle('on',S[i].m===j);b.setAttribute('aria-current',S[i].m===j?'true':'false')});
+ if(cur>=0&&S[cur]){fitLesson();scheduleLessonFit();}}
+
+const TAKEAWAY=["Ikuti perjalanan hidrokarbon dari reservoir hingga crude siap jual.", "Pahami konsep, lalu uji melalui simulasi interaktif.", "Setiap modul merupakan bagian dari rantai hulu migas.", "Petroleum merupakan campuran hidrokarbon.", "Fraksi SARA membantu memahami karakter minyak mentah.", "API gravity menunjukkan seberapa ringan crude dibanding air.", "Gas alam terdiri terutama dari metana dan komponen lain.", "Gas mulai keluar dari larutan ketika tekanan turun melewati bubble point.", "Upstream, midstream, dan downstream saling terhubung.", "Migas Indonesia dikelola dalam kerangka regulasi dan kontrak.", "Dalam PSC, kontraktor menanggung risiko dan hasil produksi dibagi.", "Profil produksi berubah sepanjang siklus hidup lapangan.", "Panas dan waktu mengubah kerogen menjadi hidrokarbon.", "Akumulasi migas memerlukan elemen dan waktu petroleum system yang tepat.", "Perangkap menghentikan migrasi dan mengumpulkan hidrokarbon.", "Porositas menyimpan fluida; permeabilitas memungkinkan aliran.", "Saturasi menunjukkan proporsi fluida dalam ruang pori.", "Tekanan dan temperatur merupakan sifat penting reservoir.", "Mekanisme pendorong menentukan energi alami reservoir.", "Eksplorasi menggabungkan bukti geologi dan geofisika.", "Seismik membaca pantulan gelombang dari batas lapisan.", "Logging mencatat sifat batuan dan fluida terhadap kedalaman.", "Volumetrik memperkirakan volume hidrokarbon di tempat.", "Jenis rig dipilih sesuai kondisi lokasi dan kebutuhan pengeboran.", "Lumpur memiliki berbagai fungsi selama pengeboran.", "Mud window menunjukkan batas konseptual tekanan pengeboran.", "Casing dan semen membantu membangun sumur secara bertahap.", "Kick yang tak terkendali dapat berkembang menjadi blowout.", "Lintasan sumur memengaruhi akses dan kontak reservoir.", "Komplesi menyediakan jalur aliran dari reservoir.", "Titik operasi ditunjukkan oleh pertemuan kurva IPR dan TPR.", "Artificial lift menambah energi untuk mengangkat fluida.", "Endapan dan kerusakan dapat mengurangi kemampuan alir.", "Stimulasi bertujuan meningkatkan kemampuan alir di sekitar sumur.", "Sistem pengumpul menghubungkan sumur dan fasilitas pengolahan.", "Hukum Stokes menghubungkan kecepatan endap dengan sifat fluida dan tetesan.", "Waktu tinggal memungkinkan pemisahan gas, minyak, dan air.", "Film antarmuka dapat menstabilkan tetesan dalam emulsi.", "Crude treating menggabungkan metode untuk memecah emulsi.", "Analisis laboratorium membantu memeriksa spesifikasi produk.", "Tambahan energi dapat meningkatkan perolehan minyak.", "Mobility ratio memengaruhi efisiensi pendesakan.", "Kenali karakter bahaya fluida dan fasilitas hulu.", "Limbah dan emisi perlu dikelola sesuai baku mutu.", "Data sensor dan AI membantu menemukan pola operasi.", "Transisi energi menghubungkan kebutuhan energi dan pengurangan emisi.", "Hubungkan konsep fluida, reservoir, sumur, dan fasilitas.", "Gunakan referensi untuk memperdalam pemahaman teknis."];
+function showLessonDetails(s){
+ const panel=$('lessonPanel');$('lessonPanelTitle').textContent=s.t;
+ const target=$('lessonPanelContent');target.replaceChildren();
+ const tx=E('div','txt',s.txt||'');target.appendChild(tx);
+ closePanels();panel.hidden=false;s._detail.setAttribute('aria-expanded','true');
+ panel.querySelector('.vc-close').focus();
+}
+function fitLesson(){
+ if(cur<0)return;const s=S[cur],el=s._el,tx=el.querySelector('.txt'),detail=s._detail;
+ el.style.removeProperty('--lesson-font');el.style.removeProperty('--lesson-gap');el.style.removeProperty('--lesson-pad');
+ if(detail){detail.hidden=true;[...tx.children].filter(x=>x!==detail).forEach(x=>x.hidden=false);}
+ if(!PHONE){
+  const actual=el.clientHeight;
+  let size=Math.min(20,Math.max(15,Math.round(Math.min(el.clientWidth/60,actual/29))));
+  if(s.layout==='text')size=Math.min(19,Math.max(14,Math.round(actual/30)));
+  const apply=()=>{el.style.setProperty('--lesson-font',size+'px');el.style.setProperty('--lesson-gap',Math.max(5,Math.round(size*.52))+'px');el.style.setProperty('--lesson-pad',Math.max(8,Math.round(size*.7))+'px');};
+  const over=()=>{if(detail)return tx.scrollHeight>tx.clientHeight+2; if(s.layout==='text'){const b=el.querySelector('.body');return b.scrollHeight>b.clientHeight+2||[...b.querySelectorAll('.card,.txt')].some(x=>x.scrollHeight>x.clientHeight+2);}return false;};
+  apply();while(size>14&&over()){size--;apply();}
+  if(detail&&over()){
+    detail.hidden=false;
+    const children=[...tx.children].filter(x=>x!==detail);
+    // Preserve the lead and prioritize original equations where space permits; all content remains in the accessible detail panel.
+    for(let j=children.length-1;j>0&&over();j--)children[j].hidden=true;
+    if(over()&&children.length)children[0].hidden=true;
+  }
+ }
+ fitArea(s._area);
+}
+function scheduleLessonFit(){requestAnimationFrame(()=>fitLesson())}
+$('subtitleToggle').onclick=()=>{const on=$('caption').hidden;$('caption').hidden=!on;$('subtitleToggle').setAttribute('aria-pressed',String(on));scheduleLessonFit()};
+
+function goTo(i,opts={}){i=clamp(i,0,N-1);stopSpeech();$('lessonPanel').hidden=true;S.forEach(s=>{if(s._detail)s._detail.setAttribute('aria-expanded','false')});cur=i;S.forEach((s,j)=>{s._el.classList.toggle('on',j===i);s._el.classList.toggle('prev',j<i);s._el.inert=j!==i;s._el.setAttribute('aria-hidden',String(j!==i));});
+ initSim(S[i]);$('keyTakeaway').textContent=TAKEAWAY[i];fitLesson();scheduleLessonFit();if(window.FXslide)FXslide(i);$('cnt').textContent=(i+1)+' / '+N;[...mods.children].forEach((b,j)=>{b.classList.toggle('on',S[i].m===j);b.setAttribute('aria-current',S[i].m===j?'true':'false')});
  try{history.replaceState(null,'','#s'+(i+1));}catch(e){}
  $('slideChoice').value=String(i);$('transcriptText').textContent=S[i].say;capText.textContent=S[i].say;$('bPrev').disabled=i===0;$('bNext').disabled=i===N-1;S[i]._el.scrollTop=0;
  note('Slide '+(i+1)+' siap · '+S[i].t);
@@ -1247,9 +1403,9 @@ function fs(){const d=document.documentElement;try{if(!document.fullscreenElemen
 $('bFs').onclick=fs;
 document.addEventListener('fullscreenchange',()=>{$('bFs').setAttribute('aria-label',document.fullscreenElement?'Keluar layar penuh':'Layar penuh');$('bFs').textContent=document.fullscreenElement?'⤡':'⤢'});
 const ws=$('wrapstage'),stg=$('stage');function fit(){applyMode()}
-addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(ws);fit();
+addEventListener('resize',fit);document.fonts?.ready.then(scheduleLessonFit);if(window.ResizeObserver)new ResizeObserver(fit).observe(ws);fit();
 let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const s=S[cur];if(s&&s._tick&&!document.hidden){try{s._tick(now/1000,dt);if(window.FXpost)FXpost(s);}catch(e){console.error(e);s._tick=null;}}requestAnimationFrame(loop)}
-function closePanels(){for(const [id,b] of [['modulePanel','modules'],['qaPanel','ask'],['transcriptPanel','transcript'],['voicePanel','voiceSettings']]){$(id).hidden=true;$(b).setAttribute('aria-expanded','false')}}
+function closePanels(){$('lessonPanel').hidden=true;S.forEach(s=>{if(s._detail)s._detail.setAttribute('aria-expanded','false')});for(const [id,b] of [['modulePanel','modules'],['qaPanel','ask'],['transcriptPanel','transcript'],['voicePanel','voiceSettings']]){$(id).hidden=true;$(b).setAttribute('aria-expanded','false')}}
 function openPanel(id,button,force){const panel=$(id),open=force??panel.hidden;closePanels();panel.hidden=!open;$(button).setAttribute('aria-expanded',String(open))}
 document.querySelectorAll('.vc-close').forEach(b=>b.onclick=closePanels);
 const select=$('slideChoice');MODS.forEach((name,m)=>{const g=E('optgroup');g.label='Modul '+(m+1)+' · '+name;S.forEach((s,i)=>{if(s.m===m)g.appendChild(new Option(String(i+1).padStart(2,'0')+' · '+s.t,String(i)))});select.appendChild(g)});
