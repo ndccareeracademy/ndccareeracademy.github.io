@@ -139,11 +139,19 @@ body{background:radial-gradient(ellipse at 50% 45%,#244962 0%,#0c2033 43%,#06132
 .holo-detail .holo-cell{overflow-wrap:anywhere}
 
 .library-return{display:inline-flex;align-items:center;color:var(--cyan);text-decoration:none;font-size:12px;white-space:nowrap;padding:5px 7px}.library-return:hover{text-decoration:underline}.library-return:focus-visible{outline:2px solid var(--cyan);border-radius:4px}@media(max-width:500px){.library-return{font-size:10px;padding:4px 2px}}
+
+/* Official NDC identity — isolated reader header and cover. */
+.brand .official-ndc-logo{display:block;width:44px;height:44px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 5px #06101b80)}
+.brand strong{font-size:17px;line-height:1.1}.brand small{white-space:nowrap}
+.cover>.official-ndc-cover{position:absolute;z-index:4;top:clamp(12px,1.8vw,28px);left:clamp(12px,1.7vw,28px);width:clamp(54px,5.4vw,75px);height:auto;object-fit:contain;filter:drop-shadow(0 3px 9px #06101b99);pointer-events:none}
+@media(max-width:760px),(max-height:460px){.brand .official-ndc-logo{width:35px;height:35px}.brand strong{font-size:15px}.cover>.official-ndc-cover{width:53px;top:10px;left:10px}}
+@media(max-width:390px){.brand .official-ndc-logo{width:30px;height:30px}.brand strong{font-size:14px}}
 </style></head>
-<body><main class="shell"><header class="top"><div class="brand"><span class="mark" aria-label="NDC">NDC</span><div><strong>NDC HoloBook</strong><small>Career Academy · Digital Library</small></div></div><nav class="tools" aria-label="Alat baca"><a class="library-return" href="library.html" aria-label="Kembali ke NDC Digital Library">‹ Library</a><button id="contents">Daftar isi</button><span id="bookmark" class="bookmark-state" role="status">Posisi baca</span><button id="theme" aria-pressed="false" title="Ubah tema">Mode terang</button><button id="fullscreen" class="fs">Layar penuh</button></nav></header>
+<body><main class="shell"><header class="top"><div class="brand"><img class="official-ndc-logo" src="ndc-logo.png" width="44" height="44" alt="Logo resmi NDC Learning"><div><strong>HoloBook</strong><small>NDC Career Academy · Digital Library</small></div></div><nav class="tools" aria-label="Alat baca"><a class="library-return" href="library.html" aria-label="Kembali ke NDC Digital Library">‹ Library</a><button id="contents">Daftar isi</button><span id="bookmark" class="bookmark-state" role="status">Posisi baca</span><button id="theme" aria-pressed="false" title="Ubah tema">Mode terang</button><button id="fullscreen" class="fs">Layar penuh</button></nav></header>
 <div class="reader-head"><p>Introduction to Upstream Oil &amp; Gas Industry</p><strong>Edisi 3.0 · 10 bab · 60 halaman</strong></div>
 <div class="book-wrap"><div class="spread" id="spread" aria-label="Buku interaktif">
 <section class="page cover" data-title="Sampul" aria-label="Sampul">
+<img class="official-ndc-cover" src="ndc-logo.png" width="68" height="68" alt="Logo resmi NDC Learning" draggable="false">
 <div class="cover-image"><img src="assets/holobook-upstream-v3/639d83562df8.jpg" alt="Diorama tiga dimensi konseptual fasilitas produksi lepas pantai" draggable="false"></div><div class="cover-overlay"></div>
 <div class="cover-content"><p class="eyebrow">NDC Technical Series · Oil &amp; Gas</p><h1>Introduction to<br>Upstream <em>Oil &amp; Gas</em><br>Industry</h1><p class="lead" style="color:#c8e4f6;margin-top:15px">Perjalanan energi dari reservoir hingga fasilitas produksi.</p><div class="edition"><span>Fundamental · Edisi 2027</span><span>NDC HoloBook</span></div></div>
 </section>
