@@ -1,0 +1,45 @@
+// Narasi (MP3) + suara lingkungan sintetis (WebAudio). Lingkungan otomatis mengecil saat Naira berbicara.
+export class Sound{
+  constructor(){this.el=new Audio();this.el.preload='auto';this.vol={voice:1,amb:.7};this.mute=false;this.ctx=null;this.src={};this.level=0;this.talking=false}
+  start(){ // dipanggil dari klik pengguna
+    if(this.ctx){this.ctx.resume();return}
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.ctx=new A();c.resume();
+    this.master=c.createGain();this.master.connect(c.destination);this.amb=c.createGain();this.duck=c.createGain();this.amb.connect(this.duck).connect(this.master);
+    this.voice=c.createGain();this.an=c.createAnalyser();this.an.fftSize=512;this.buf=new Uint8Array(512);try{c.createMediaElementSource(this.el).connect(this.an);this.an.connect(this.voice).connect(this.master)}catch(e){this.an=null}
+    const n=c.sampleRate*4;const mk=f=>{const b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);f(d);for(let i=0;i<4000;i++){const k=i/4000;d[i]=d[i]*k+d[n-4000+i]*(1-k)}return b};
+    this.white=mk(d=>{for(let i=0;i<n;i++)d[i]=Math.random()*2-1});this.brown=mk(d=>{let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}});
+    this.build();this.apply();
+  }
+  noise(b,type,f,q=.7,g=1){const c=this.ctx,s=c.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=b.duration-.1;const l=c.createBiquadFilter();l.type=type;l.frequency.value=f;l.Q.value=q;const a=c.createGain();a.gain.value=g;s.connect(l).connect(a);s.start(0,Math.random()*3);return a}
+  osc(t,f,g,lp){const c=this.ctx,o=c.createOscillator();o.type=t;o.frequency.value=f;const a=c.createGain();a.gain.value=g;let k=o;if(lp){const l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);k=l}k.connect(a);o.start();return a}
+  lfo(param,f,d){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=d;o.connect(g).connect(param);o.start()}
+  src_(name,...nodes){const c=this.ctx,g=c.createGain();g.gain.value=0;const p=c.createStereoPanner?c.createStereoPanner():null;for(const n of nodes)n.connect(g);p?g.connect(p).connect(this.amb):g.connect(this.amb);this.src[name]={g,p}}
+  build(){const W=this.white,B=this.brown;
+    this.src_('pump',this.osc('sawtooth',49,.16,260),this.osc('triangle',98,.11),this.osc('sine',294,.02),this.noise(W,'bandpass',1100,1.2,.05));
+    this.src_('compressor',this.osc('sawtooth',74,.13,420),this.osc('triangle',222,.05),this.osc('sine',890,.012),this.noise(W,'bandpass',2300,.8,.05));
+    const roar=this.noise(B,'lowpass',260,.6,.95);this.lfo(roar.gain,.7,.16);this.src_('furnace',roar,this.noise(W,'bandpass',620,.6,.05));
+    const st=this.noise(W,'highpass',3600,.5,.16);this.lfo(st.gain,.23,.05);this.src_('steam',st);
+    const w1=this.noise(W,'bandpass',820,.7,.2),w2=this.noise(W,'bandpass',2600,.9,.11);this.lfo(w1.gain,.9,.06);this.lfo(w2.gain,1.7,.04);this.src_('water',w1,w2);
+    const f=this.noise(B,'lowpass',520,.6,.75);this.lfo(f.gain,8.5,.22);this.src_('fan',f,this.osc('triangle',62,.08));
+    const v=this.osc('sawtooth',37,.34,170);this.lfo(v.gain,11,.07);this.src_('truck',v,this.noise(B,'lowpass',420,.7,.4));
+    const ex=this.noise(W,'bandpass',480,.9,.12);this.lfo(ex.gain,6,.04);this.src_('extrude',this.osc('sawtooth',58,.16,320),this.osc('square',29,.05,140),ex);
+    const pk=this.noise(W,'bandpass',1700,1.4,.07);this.lfo(pk.gain,1.3,.07);this.src_('pack',pk,this.osc('triangle',120,.03));
+    this.src_('control',this.osc('sine',100,.035),this.osc('sine',200,.014),this.noise(W,'lowpass',420,.4,.045));
+    this.src_('lab',this.noise(W,'bandpass',330,.5,.10),this.osc('sine',120,.018));
+    const wi=this.noise(B,'bandpass',300,.5,.42);this.lfo(wi.gain,.11,.17);this.src_('wind',wi);this.src_('plant',this.noise(B,'lowpass',150,.5,.5),this.osc('sine',55,.03));
+  }
+  apply(){if(!this.ctx){this.el.volume=this.mute?0:this.vol.voice;return}const t=this.ctx.currentTime;this.master.gain.setTargetAtTime(this.mute?0:1,t,.05);this.voice?.gain.setTargetAtTime(this.vol.voice*1.25,t,.05);this.amb.gain.setTargetAtTime(this.vol.amb,t,.1);if(!this.an)this.el.volume=this.mute?0:this.vol.voice}
+  // targets: {nama:[gain,pan]}
+  mix(T){if(!this.ctx)return;const t=this.ctx.currentTime;for(const k in this.src){const v=T[k]||[0,0];this.src[k].g.gain.setTargetAtTime(v[0],t,.25);if(this.src[k].p)this.src[k].p.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,v[1])),t,.2)}this.duck.gain.setTargetAtTime(this.talking?.24:1,t,this.talking?.18:.7)}
+  hit(freq,dur,g,type='sine',pan=0){if(!this.ctx||this.mute)return;const c=this.ctx,t=c.currentTime,o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.value=freq;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(a).connect(this.amb);o.start(t);o.stop(t+dur+.02)}
+  step(surf,run){if(!this.ctx||this.mute)return;const c=this.ctx,t=c.currentTime,s=c.createBufferSource();s.buffer=this.white;const l=c.createBiquadFilter();const P={beton:['lowpass',900,.16,.09],aspal:['lowpass',760,.14,.09],kerikil:['bandpass',2300,.2,.13],logam:['bandpass',1500,.12,.1],lantai:['lowpass',1250,.11,.07]}[surf]||['lowpass',900,.15,.09];l.type=P[0];l.frequency.value=P[1]*(.85+Math.random()*.3);const a=c.createGain();a.gain.setValueAtTime(P[2]*(run?1.3:1),t);a.gain.exponentialRampToValueAtTime(.0008,t+P[3]);s.connect(l).connect(a).connect(this.duck);s.start(t,Math.random()*3,P[3]+.02);const o=c.createOscillator(),b=c.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(50,t+.07);b.gain.setValueAtTime(.13,t);b.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(b).connect(this.duck);o.start(t);o.stop(t+.09);if(surf==='logam')this.hit(410+Math.random()*90,.22,.025,'triangle')}
+  bird(){const f=2300+Math.random()*1500;for(let i=0;i<3;i++)setTimeout(()=>this.hit(f*(1+.12*(i%2)),.09,.018),i*110)}
+  // ---- narasi
+  say(key,text,done){this.stop();this.done=done;this.key=key;this.text=text;this.paused=false;this.silent=false;this.talking=true;const tok=this.tok=(this.tok||0)+1;const fin=()=>{if(tok===this.tok&&this.talking){this.talking=false;const d=this.done;this.done=null;d&&d()}};this.fin=fin;
+    if(key==='z2_3'){this.fallback(tok);return}this.el.onended=fin;this.el.onerror=()=>this.fallback(tok);this.el.src='audio/'+key+'.mp3';const p=this.el.play();p&&p.catch(e=>{if(tok===this.tok&&e.name!=='AbortError')this.fallback(tok)})}
+  fallback(tok){if(tok!==this.tok||this.fb)return;this.silent=true;let left=this.text.length*68+900;this.fb=setInterval(()=>{if(this.paused)return;left-=200;if(left<=0){clearInterval(this.fb);this.fb=0;this.fin()}},200)}
+  stop(){this.tok=(this.tok||0)+1;clearInterval(this.fb);this.fb=0;this.el.pause();this.talking=false;this.paused=false;this.done=null}
+  pause(){if(!this.talking||this.paused)return;this.paused=true;this.el.pause()}
+  resume(){if(!this.paused)return;this.paused=false;if(!this.fb)this.el.play().catch(()=>{})}
+  amp(){if(!this.talking||this.paused)return this.level*=.7;if(this.fb)return this.level*=.7;if(!this.an)return this.level=.35+.35*Math.abs(Math.sin(performance.now()*.011)*Math.sin(performance.now()*.0043));this.an.getByteTimeDomainData(this.buf);let s=0;for(let i=0;i<512;i+=2){const v=(this.buf[i]-128)/128;s+=v*v}const r=Math.min(1,Math.sqrt(s/256)*4.6);return this.level+=(r-this.level)*(r>this.level?.55:.3)}
+}

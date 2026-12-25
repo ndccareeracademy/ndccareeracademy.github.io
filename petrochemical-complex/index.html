@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NDC Petrochemical Complex</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04214f">
+<link rel="icon" href="img/ndc-logo.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body class="intro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.500zM9 4v13M15 6.500v13"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 5h6v5H3zM15 14h6v5h-6zM15 4h6v5h-6zM9 7.500h3v9h3M12 6.500h3"/></symbol>
+<symbol id="i-eq" viewBox="0 0 24 24"><path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500 12 12l8-4.500M12 12v9"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9.500 8h5M9.500 12h5M9.500 16h3M4 7h3M4 12h3M4 17h3"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12.500h5"/></symbol>
+<symbol id="i-mol" viewBox="0 0 24 24"><path d="M7 9.500 11 12M13.500 12 17.500 8M12.500 14.500 13.500 18"/><circle cx="5" cy="8" r="2.500"/><circle cx="12" cy="13" r="2"/><circle cx="19" cy="6.500" r="2.200"/><circle cx="14" cy="20" r="1.800"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3zM7 13h10"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4.500 12 7.500-12 7.500z"/></symbol>
+<symbol id="i-re" viewBox="0 0 24 24"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 9 7-9 7zM18 5v14"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></symbol>
+<symbol id="i-xray" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8v8M16 8v8M8 12h8M12 8v8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</defs></svg>
+
+<canvas id="gl" aria-label="Lingkungan kompleks petrokimia 3D. Gunakan tombol W A S D atau joystick untuk berjalan, geser layar untuk melihat."></canvas>
+<div id="dot" aria-hidden="true"></div>
+<div id="labels"></div>
+<div id="fade"></div>
+
+<main id="intro">
+  <div class="in">
+    <img src="img/ndc-logo.png" alt="Logo NDC Learning & Professional Community" width="148" height="148">
+    <h1>NDC Petrochemical Complex</h1>
+    <p class="tg" lang="en">Explore Industry. Experience Knowledge.</p>
+    <p class="sub">Kunjungan industri virtual bersama Naira, dari etana dan propana sampai produk sehari-hari.</p>
+    <div id="load" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p id="loadT">Menyiapkan kompleks</p>
+    <div class="go" id="go" hidden>
+      <button class="b pri" id="bGuided">Mulai Guided Tour</button>
+      <button class="b" id="bFree">Free Exploration</button>
+      <button class="b txt" id="bRead">Baca materi tanpa 3D</button>
+    </div>
+    <p><a class="ndc-back" href="../virtual-industrial-tour.html">← Kembali ke NDC Virtual Industrial Tour</a></p>
+    <p class="fine">Fasilitas fiktif untuk pembelajaran. Suara menyala setelah Anda menekan tombol. V1.0.1, NDC Learning.</p>
+  </div>
+</main>
+
+<div id="hud" hidden>
+  <header id="top">
+    <img src="img/ndc-logo.png" alt="NDC Learning" width="52" height="52">
+    <div><p id="zn">Zona 1 dari 12</p><h2 id="zt">Main Gate & Reception</h2><div id="prog" aria-label="Progres kunjungan"></div></div>
+  </header>
+  <nav id="nav" aria-label="Menu kunjungan">
+    <button data-p="map"><svg><use href="#i-map"/></svg><span>Peta</span></button>
+    <button data-p="pfd"><svg><use href="#i-flow"/></svg><span>Alur</span></button>
+    <button data-p="eq"><svg><use href="#i-eq"/></svg><span>Alat</span></button>
+    <button data-l="mol"><svg><use href="#i-mol"/></svg><span>Molekul</span></button>
+    <button data-l="pr"><svg><use href="#i-box"/></svg><span>Produk</span></button>
+    <button data-p="note" class="wd"><svg><use href="#i-note"/></svg><span>Catatan</span></button>
+    <button id="nX" class="wd" aria-pressed="false"><svg><use href="#i-xray"/></svg><span>X-Ray</span></button>
+    <button data-p="more"><svg><use href="#i-more"/></svg><span>Menu</span></button>
+  </nav>
+  <div id="hint" role="status"></div>
+  <div id="joy" aria-hidden="true"><i></i></div>
+  <section id="talk" aria-label="Narasi Naira">
+    <p id="cap" aria-live="polite"></p>
+    <div class="ct">
+      <button id="cPlay" aria-label="Jeda narasi"><svg><use href="#i-pause"/></svg></button>
+      <button id="cRe" aria-label="Ulangi narasi"><svg><use href="#i-re"/></svg></button>
+      <button id="cSkip" aria-label="Lewati ke kalimat berikutnya"><svg><use href="#i-next"/></svg></button>
+      <button id="cMute" aria-label="Matikan suara"><svg><use href="#i-vol"/></svg></button>
+      <input id="cVol" type="range" min="0" max="100" value="100" aria-label="Volume narasi">
+      <button id="cText" aria-label="Buka transkrip"><svg><use href="#i-text"/></svg><span>Transkrip</span></button>
+      <button class="b pri sm" id="cNext" hidden>Lanjut</button>
+    </div>
+  </section>
+</div>
+
+<aside id="panel" hidden aria-modal="false"><header><h2 id="pT"></h2><button class="x" id="pX" aria-label="Tutup panel"><svg><use href="#i-x"/></svg></button></header><div id="pB"></div></aside>
+
+<div id="eqp" hidden role="dialog" aria-modal="true" aria-labelledby="eT">
+  <div class="vw"><canvas id="vcan" aria-label="Model 3D alat. Geser untuk memutar, cubit atau gulir untuk memperbesar."></canvas>
+    <div class="vb"><div class="sg" role="group" aria-label="Cara melihat alat"><button data-v="utuh">Utuh</button><button data-v="potong">Potongan</button><button data-v="xray">X-Ray</button></div><button id="vF" aria-pressed="true">Aliran</button><button id="vIn" aria-label="Perbesar">+</button><button id="vOut" aria-label="Perkecil">−</button></div>
+    <div class="lg" id="vL"></div></div>
+  <div class="ei"><header><div><p id="eC"></p><h2 id="eT"></h2></div><button class="x" id="eX" aria-label="Tutup"><svg><use href="#i-x"/></svg></button></header><div id="eB"></div></div>
+</div>
+
+<div id="lab" hidden role="dialog" aria-modal="true" aria-labelledby="lT">
+  <div class="vw"><canvas id="lcan" aria-label="Model 3D. Geser untuk memutar, cubit atau gulir untuk memperbesar."></canvas>
+    <div class="vb"><button id="lIn" aria-label="Perbesar">+</button><button id="lOut" aria-label="Perkecil">−</button></div>
+    <div id="lbar" hidden><button id="lP" aria-label="Putar atau jeda animasi"><svg><use href="#i-pause"/></svg></button><input type="range" id="lU" min="0" max="1000" value="0" aria-label="Tahap reaksi"><span id="lS">Reaktan</span></div>
+    <div class="lg" id="lL"></div></div>
+  <div class="ei"><header><h2 id="lT"></h2><button class="x" id="lX" aria-label="Tutup"><svg><use href="#i-x"/></svg></button></header>
+    <div id="ltab" role="group" aria-label="Isi laboratorium"><button data-t="mol">Molekul</button><button data-t="rx">Reaksi</button><button data-t="pr">Produk</button></div><div id="lB"></div></div>
+</div>
+
+<section id="reader" hidden></section>
+<noscript>Aplikasi ini memerlukan JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
