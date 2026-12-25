@@ -147,7 +147,7 @@ let angle=0,elevation=.40,radius=14.5,target=new T.Vector3(0,1.55,-.35),active='
 function updateCamera(){camera.position.set(target.x+Math.sin(angle)*radius*Math.cos(elevation),target.y+Math.sin(elevation)*radius,target.z+Math.cos(angle)*radius*Math.cos(elevation));camera.lookAt(target)}
 function resize(){const r=mount.getBoundingClientRect();if(r.width<1||r.height<1)return;camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);updateCamera()}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(mount);else window.addEventListener('resize',resize);
-function resetCamera(){angle=0;elevation=.40;radius=mount.clientWidth<600?15.4:14.5;target.set(0,1.55,-.35);updateCamera()}
+function resetCamera(){angle=0;elevation=.40;radius=mount.clientWidth<600?15.4:Math.min(22,Math.max(13.8,13.8*1.55/Math.max(.8,mount.clientWidth/Math.max(1,mount.clientHeight))));target.set(0,1.55,-.35);updateCamera()}
 function zoom(f){radius=T.MathUtils.clamp(radius*f,10,33);updateCamera()}
 function meetingNow(){if(meetingStart<0&&libraryStart<0){meetingStart=time;control.textContent='Rapat berlangsung (demo)';control.disabled=true;libButton.disabled=true}}
 function libraryNow(){if(libraryStart<0&&meetingStart<0){libraryStart=time;libButton.textContent='NOVA menuju pustaka';libButton.disabled=true;control.disabled=true}}

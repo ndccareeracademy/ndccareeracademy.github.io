@@ -31,19 +31,92 @@ html{scroll-padding-top:16px}
 .offline-menu-note{display:block;padding:10px;font-size:12px;color:var(--muted)}.skip{position:absolute;left:-9999px;top:4px;background:#0d243d;color:white;padding:8px;border-radius:5px;z-index:1000}.skip:focus{left:12px}.header .nav{flex-wrap:nowrap}
 @media(max-width:950px){.header .nav{flex-wrap:wrap}.header #ndcGlobalMenu{margin-left:auto}}
 @media(max-width:460px){.header .learn-link{display:none}.header .nav{flex-wrap:nowrap}.header .site-nav{flex-wrap:wrap}.header .nav:has(.site-nav:not(.ndc-gn-legacy)){flex-wrap:wrap}}
-</style><link rel="stylesheet" href="./ndc-site-navigation.css?v=1"><script defer src="./ndc-site-navigation.js?v=1"></script></head>
+</style><link rel="stylesheet" href="./ndc-site-navigation.css?v=1"><script defer src="./ndc-site-navigation.js?v=1"></script><style>/* AG-08.1: Immersive preview, scoped to this file. */
+#office .office-kicker{display:none}
+#office .intro h1{font-size:clamp(26px,2.45vw,34px);letter-spacing:-.7px}
+#office .intro p{font-size:13px;margin-top:5px}
+#office .intro{padding:16px 0 12px;align-items:center}
+#office .office-actions{gap:7px}
+#office .office-actions button{cursor:pointer}
+#office .panel-trigger{border:1px solid #729ac355;background:linear-gradient(135deg,#1a344c,#0e2235);border-radius:8px;padding:8px 12px;color:var(--ice);font-size:12px;white-space:nowrap}
+#office .panel-trigger:hover{border-color:var(--accent)}
+#office .scene-tools{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;position:relative;min-width:0}
+#office .three-controls{flex:1 1 auto;gap:6px}
+#office .three-controls button{padding:6px 9px}
+#office .vision-details{padding:7px 10px;margin-left:auto;position:relative;z-index:5}
+#office .vision-content{position:absolute;z-index:20;bottom:calc(100% + 8px);right:0;width:min(410px,calc(100vw - 48px));max-height:45vh;overflow:auto;padding:12px;border:1px solid #76c7e375;border-radius:11px;background:#0b1e31f5;box-shadow:0 12px 35px #0008}
+#office .vision-content p{margin:0 0 8px}
+#office .vision-content ul{grid-template-columns:1fr}
+#office .notice{margin:0;padding:8px 0 10px;font-size:11px;line-height:1.35}
+#office .profile{padding:clamp(14px,1.25vw,22px);gap:clamp(9px,1vh,14px)}
+#office .profile .desc{font-size:14px;line-height:1.45}
+#office .responsibilities{font-size:13px;line-height:1.45;gap:8px}
+#office .last{padding:10px;line-height:1.4}
+#office .scene img.office{object-fit:contain;background:#0b1a2a}
+#office .scene:not(:has(.three-room.ready)) .wall-brand{display:none}
+#office .footer{display:none}
+#office dialog.immersive-panel{color:var(--ink);background:linear-gradient(135deg,#142e45,#091727);border:1px solid #8bb8d76b;border-radius:16px;padding:0;width:min(1000px,calc(100vw - 28px));max-width:100%;max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 24px 80px #000a}
+#office dialog.immersive-panel::backdrop{background:#030912b5;backdrop-filter:blur(5px)}
+#office .panel-titlebar{display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:2;background:#14283deF;border-bottom:1px solid var(--line);padding:14px 18px}
+#office .panel-titlebar h2{font-size:19px;margin:0}
+#office .panel-close{border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#253f56;padding:6px 12px;cursor:pointer}
+#office .panel-body{padding:0 18px 18px}
+#office .panel-body .monitoring{margin-top:14px}
+#office .panel-body .bottom{padding-bottom:0}
+#office #contact-panel{width:min(660px,calc(100vw - 28px))}
+#office #contact-panel .contact-section{margin:14px 0 0}
+@media(min-width:951px) and (min-height:620px){
+ body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;min-height:100dvh}
+ #office{width:min(1600px,calc(100% - 40px));display:grid;grid-template-rows:auto minmax(365px,1fr) auto;min-height:0;align-self:stretch;margin:0 auto}
+ #office .workbench{grid-template-columns:minmax(0,7fr) minmax(260px,3fr);min-height:0;gap:13px}
+ #office .scene-column{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:7px;min-height:0}
+ #office .scene-column .scene{aspect-ratio:auto;min-height:0;height:100%}
+ #office .profile{min-height:0;overflow:auto}
+ #office .stations{bottom:3%;left:3%;right:3%}
+ #office .station{padding:7px 10px}
+}
+@media(min-width:951px) and (min-height:620px) and (max-height:760px){
+ #office .intro{padding:10px 0}
+ #office .profile{padding:12px;gap:8px}
+ #office .profile h2{font-size:22px}
+ #office .sigil{width:42px;height:42px;font-size:23px}
+ #office .status,#office .role{font-size:11px}
+ #office .profile .desc,#office .responsibilities,#office .last{font-size:12px;line-height:1.4}
+ #office .responsibilities{gap:6px}
+ #office .last{padding:8px}
+}
+@media(max-width:950px),(max-height:619px){
+ #office .workbench{align-items:start}
+ #office .scene-column .scene{aspect-ratio:16/9}
+ #office .notice{padding-top:12px}
+ #office .profile{overflow:visible}
+}
+@media(max-width:530px){
+ #office .intro{align-items:flex-start}
+ #office .office-actions{justify-content:flex-start}
+ #office .panel-trigger,#office .motion{padding:7px 8px;font-size:11px}
+ #office .scene-tools{justify-content:flex-start}
+ #office .three-controls{flex-wrap:wrap}
+ #office .vision-details{margin-left:0}
+ #office .vision-content{left:0;right:auto}
+ #office .panel-body{padding:0 12px 12px}
+ #office .panel-titlebar{padding:12px}
+ #office .panel-titlebar h2{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){#office *{scroll-behavior:auto}}
+</style></head>
 <body><a class="skip" href="#office">Lewati ke konten</a><header class="header"><div class="wrap nav"><a class="brand office-brand" href="./index.html" aria-label="NDC Career Academy Home"><img src="./ndc-logo.png" alt="Logo NDC"><div>NDC Career Academy<small>LEARN. PREPARE. SUCCEED.</small></div></a><nav class="site-nav" id="navlinks" aria-label="Navigasi utama"><a href="./index.html">Home</a><a href="./about.html">Tentang Kami</a><details class="product-menu"><summary>NDC Learning ▾</summary><div class="product-links"><a href="./library.html">NDC Digital Library</a><a href="./virtual-industrial-tour.html">NDC Virtual Industrial Tour</a><span class="offline-menu-note">NDC Knowledge Challenge · Dalam pengembangan</span></div></details><details class="product-menu"><summary>NDC Career Academy ▾</summary><div class="product-links"><a href="./ai-consultant.html">NDC AI Engineer</a><a href="./interview.html">NDC Interview Simulator</a><a href="./career-consultant.html">NDC AI Consultant</a><a href="./training-center.html">NDC Training Center</a><span class="offline-menu-note">NDC CV &amp; Resume Review · Dalam pengembangan</span></div></details><a class="active-page" aria-current="page" href="./virtual-office-preview.html">Virtual Office</a></nav><a class="learn-link" href="./library.html">Mulai belajar →</a></div></header>
-<main class="wrap" id="office"><section class="intro"><div><div class="office-kicker">NDC CAREER ACADEMY</div><h1>NDC <span>Virtual Office 3D</span></h1><p>Jelajahi kantor 3D dan kenali tiga peran AI NDC.</p></div><div class="office-actions"><a href="#contact" class="contact-jump">Kontak &amp; kerja sama ↓</a><button class="motion" id="motion" aria-pressed="false">Jeda animasi</button></div></section>
-<section class="workbench" aria-label="Kantor virtual dan profil tim"><div class="scene-column"><div id="scene" class="scene"><img class="office" src="./ndc-office-preview/office-fallback.webp" alt="Konsep interior virtual NDC dengan tiga robot AI, rak buku, ruang kolaborasi, dan lima simbol pengembangan SDM"><div class="wall-brand" aria-hidden="true"><img src="./ndc-logo.png" alt=""></div><div class="floor" aria-hidden="true"><div class="scan"></div><b class="screen-glow"></b><b class="screen-glow"></b><b class="screen-glow"></b><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i></div><div id="three-room" class="three-room"></div><div class="scene-label"><i></i><span id="three-notice">Memuat ruang 3D…</span></div><div class="stations" role="group" aria-label="Pilih peran AI"><button class="station" data-agent="ATLAS" aria-pressed="true"><i class="dot"></i><span><strong>ATLAS</strong><small>Project Manager</small></span><span class="arr" aria-hidden="true">↗</span></button><button class="station" data-agent="NEXUS" aria-pressed="false"><i class="dot"></i><span><strong>NEXUS</strong><small>Web Developer</small></span><span class="arr" aria-hidden="true">↗</span></button><button class="station" data-agent="NOVA" aria-pressed="false"><i class="dot"></i><span><strong>NOVA</strong><small>Content & Simulation</small></span><span class="arr" aria-hidden="true">↗</span></button></div></div><nav class="three-controls" id="three-controls" hidden aria-label="Kontrol kantor 3D"><div class="demo-buttons"><button id="meeting-mode" type="button">Demo rapat</button><button id="library-demo" type="button">Demo pustaka</button><button id="vision-camera" type="button">Dinding filosofi</button></div><div class="camera-buttons"><button id="zoom-out" type="button" aria-label="Perkecil kamera">−</button><button id="zoom-in" type="button" aria-label="Perbesar kamera">+</button><button id="camera-reset" type="button">Reset kamera</button></div></nav><details id="vision-details" class="vision-details"><summary>Lima simbol pengembangan SDM</summary><p id="vision-focus">Simbol visual untuk mendukung visi NDC: platform pengembangan karier berbasis AI yang praktis, terjangkau, dan mudah diakses.</p><ul><li><b>Knowledge</b> — materi berkualitas</li><li><b>Human Development</b> — peningkatan kompetensi</li><li><b>Intelligence</b> — latihan dan umpan balik berbantuan AI</li><li><b>Collaboration</b> — komunitas dan peluang belajar</li><li><b>Career Growth</b> — persiapan karier terarah</li></ul></details></div>
+<main class="wrap" id="office"><section class="intro"><div><div class="office-kicker">NDC CAREER ACADEMY</div><h1>NDC <span>Virtual Office 3D</span></h1><p>Jelajahi kantor 3D dan kenali tiga peran AI NDC.</p></div><div class="office-actions"><button type="button" class="panel-trigger" data-open-panel="monitor-panel">Monitoring</button><button type="button" class="panel-trigger" data-open-panel="contact-panel">Kontak</button><button class="motion" id="motion" aria-pressed="false">Jeda animasi</button></div></section>
+<section class="workbench" aria-label="Kantor virtual dan profil tim"><div class="scene-column"><div id="scene" class="scene"><img class="office" src="./ndc-office-preview/office-fallback.webp" alt="Konsep interior virtual NDC dengan tiga robot AI, rak buku, ruang kolaborasi, dan lima simbol pengembangan SDM"><div class="wall-brand" aria-hidden="true"><img src="./ndc-logo.png" alt=""></div><div class="floor" aria-hidden="true"><div class="scan"></div><b class="screen-glow"></b><b class="screen-glow"></b><b class="screen-glow"></b><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i></div><div id="three-room" class="three-room"></div><div class="scene-label"><i></i><span id="three-notice">Memuat ruang 3D…</span></div><div class="stations" role="group" aria-label="Pilih peran AI"><button class="station" data-agent="ATLAS" aria-pressed="true"><i class="dot"></i><span><strong>ATLAS</strong><small>Project Manager</small></span><span class="arr" aria-hidden="true">↗</span></button><button class="station" data-agent="NEXUS" aria-pressed="false"><i class="dot"></i><span><strong>NEXUS</strong><small>Web Developer</small></span><span class="arr" aria-hidden="true">↗</span></button><button class="station" data-agent="NOVA" aria-pressed="false"><i class="dot"></i><span><strong>NOVA</strong><small>Content & Simulation</small></span><span class="arr" aria-hidden="true">↗</span></button></div></div><div class="scene-tools"><nav class="three-controls" id="three-controls" hidden aria-label="Kontrol kantor 3D"><div class="demo-buttons"><button id="meeting-mode" type="button">Demo rapat</button><button id="library-demo" type="button">Demo pustaka</button><button id="vision-camera" type="button">Dinding filosofi</button></div><div class="camera-buttons"><button id="zoom-out" type="button" aria-label="Perkecil kamera">−</button><button id="zoom-in" type="button" aria-label="Perbesar kamera">+</button><button id="camera-reset" type="button">Reset kamera</button></div></nav><details id="vision-details" class="vision-details"><summary>Lima simbol pengembangan SDM</summary><div class="vision-content"><p id="vision-focus">Simbol visual untuk mendukung visi NDC: platform pengembangan karier berbasis AI yang praktis, terjangkau, dan mudah diakses.</p><ul><li><b>Knowledge</b> — materi berkualitas</li><li><b>Human Development</b> — peningkatan kompetensi</li><li><b>Intelligence</b> — latihan dan umpan balik berbantuan AI</li><li><b>Collaboration</b> — komunitas dan peluang belajar</li><li><b>Career Growth</b> — persiapan karier terarah</li></ul></div></details></div></div>
 <aside class="profile" aria-labelledby="agent-name"><div class="profile-head"><div id="sigil" class="sigil" aria-hidden="true">A</div><div><h2 id="agent-name">ATLAS</h2><p id="agent-role" class="role">AI Project Manager</p></div></div><div class="status"><i></i> <span id="agent-state">Memuat status…</span></div><p id="agent-desc" class="desc">Mengoordinasikan strategi, prioritas dan evaluasi pengembangan NDC.</p><div class="rule"></div><h3 class="label">Tanggung jawab</h3><ul id="responsibilities" class="responsibilities"></ul><div class="last"><span class="label">Contoh tugas</span><p id="agent-last"></p></div><span id="announcer" role="status" class="sr-only"></span></aside></section>
-<p class="notice"><span aria-hidden="true">ⓘ</span><span>Kunjungan hanya-baca. Robot dan rapat merupakan animasi demonstrasi; pengelolaan pekerjaan hanya dilakukan pemilik NDC. Seluruh data pada preview ini merupakan contoh; bukan aktivitas AI real-time.</span></p>
-<section class="monitoring" aria-labelledby="monitor-title">
+<p class="notice"><span aria-hidden="true">ⓘ</span><span>Preview hanya-baca · animasi dan data demonstrasi, bukan aktivitas AI real-time. Pengelolaan oleh pemilik NDC.</span></p>
+<dialog id="monitor-panel" class="immersive-panel" aria-labelledby="monitor-panel-title"><div class="panel-titlebar"><h2 id="monitor-panel-title">Monitoring &amp; roadmap</h2><button type="button" class="panel-close" data-close-panel>Tutup</button></div><div class="panel-body"><section class="monitoring" aria-labelledby="monitor-title">
  <div class="monitor-head"><div><h2 id="monitor-title">Monitoring Pengembangan</h2><p id="snap-date" class="sub">Memuat snapshot…</p></div><div class="snapshot-controls"><button id="refresh-data" class="snapshot-button" hidden>Pembaruan data</button></div></div>
  <div id="data-message" class="data-message" role="status" aria-live="polite"></div>
  <div class="product-list" id="product-list"></div>
 </section><section class="bottom"><div class="activity"><div class="sectionhead"><h2>Contoh riwayat pekerjaan</h2><span id="records-date" class="sub"></span></div><div id="filters" class="filter" role="group" aria-label="Filter riwayat"><button data-filter="ALL" aria-pressed="true">Semua</button><button data-filter="ATLAS" aria-pressed="false">ATLAS</button><button data-filter="NEXUS" aria-pressed="false">NEXUS</button><button data-filter="NOVA" aria-pressed="false">NOVA</button></div><label class="project-select">Produk <select id="project-filter" aria-label="Filter produk"><option value="ALL">Semua produk</option></select></label><ul class="events" id="events" aria-live="polite"></ul></div>
 <div class="roadmap"><div class="sectionhead"><h2>Contoh roadmap tim AI</h2><span id="road-count" class="sub"></span></div><div class="progress" id="road-progress" role="progressbar" aria-label="Tahapan persiapan" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span id="road-fill" style="width:0"></span></div><ul class="roadlist" id="road-list"></ul></div></section>
-<section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-mark" aria-hidden="true"><img src="./ndc-logo.png" alt=""></div><div class="contact-copy"><h2 id="contact-title">Contact &amp; Partnership</h2><p>Hubungi NDC Career Academy untuk informasi layanan, kolaborasi edukasi, dan peluang kerja sama.</p><p class="contact-status">Saluran kontak resmi belum dipublikasikan.</p></div><a class="contact-about" href="./about.html">Tentang NDC →</a></section><footer class="footer"><span>NDC Career Academy · AI Command Center</span><span>Preview Virtual Office · Data contoh</span></footer></main>
+</div></dialog><dialog id="contact-panel" class="immersive-panel" aria-labelledby="contact-panel-title"><div class="panel-titlebar"><h2 id="contact-panel-title">Kontak &amp; kerja sama</h2><button type="button" class="panel-close" data-close-panel>Tutup</button></div><div class="panel-body"><section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-mark" aria-hidden="true"><img src="./ndc-logo.png" alt=""></div><div class="contact-copy"><h2 id="contact-title">Contact &amp; Partnership</h2><p>Hubungi NDC Career Academy untuk informasi layanan, kolaborasi edukasi, dan peluang kerja sama.</p><p class="contact-status">Saluran kontak resmi belum dipublikasikan.</p></div><a class="contact-about" href="./about.html">Tentang NDC →</a></section></div></dialog><footer class="footer"><span>NDC Career Academy · AI Command Center</span><span>Preview Virtual Office · Data contoh</span></footer></main>
 <script id="initial-snapshot" type="application/json">{"schemaVersion": 1, "revision": 1, "asOf": "2026-12-25", "audience": "preview", "agents": {"ATLAS": {"state": "READY", "task": "Contoh: menyiapkan rencana belajar."}, "NEXUS": {"state": "READY", "task": "Contoh: menyiapkan desain ruang digital."}, "NOVA": {"state": "READY", "task": "Contoh: membuat materi pembelajaran."}}, "products": [{"id": "DEMO", "name": "Contoh proyek edukasi", "state": "DRAFT", "summary": "Contoh tampilan monitoring produk, bukan status proyek sebenarnya.", "metrics": {}, "source": "Demo visual", "date": "2026-12-25"}], "records": [{"id": "DEMO-ATLAS", "date": "2026-12-25", "agent": "ATLAS", "project": "DEMO", "state": "DRAFT", "title": "Contoh: menyiapkan rencana belajar.", "detail": "Data demonstrasi, bukan catatan pekerjaan aktual.", "source": "Demo visual"}, {"id": "DEMO-NEXUS", "date": "2026-12-25", "agent": "NEXUS", "project": "DEMO", "state": "DRAFT", "title": "Contoh: menyiapkan desain ruang digital.", "detail": "Data demonstrasi, bukan catatan pekerjaan aktual.", "source": "Demo visual"}, {"id": "DEMO-NOVA", "date": "2026-12-25", "agent": "NOVA", "project": "DEMO", "state": "DRAFT", "title": "Contoh: membuat materi pembelajaran.", "detail": "Data demonstrasi, bukan catatan pekerjaan aktual.", "source": "Demo visual"}], "roadmap": [{"code": "AG-01", "name": "Identitas agent", "state": "QUEUED"}, {"code": "AG-02", "name": "Panduan kerja", "state": "QUEUED"}, {"code": "AG-03", "name": "Konfigurasi kerja", "state": "QUEUED"}, {"code": "AG-04", "name": "Uji alur", "state": "QUEUED"}, {"code": "AG-05", "name": "Desain ruang", "state": "QUEUED"}, {"code": "AG-06", "name": "Monitoring", "state": "QUEUED"}, {"code": "AG-07", "name": "Integrasi", "state": "QUEUED"}]}</script>
 <script>
 'use strict';
@@ -126,6 +199,23 @@ THE SOFTWARE.
  -->
 <script>
 (function(){const n=document.getElementById('three-notice');if(!('WebGL2RenderingContext' in window)){n.textContent='WebGL tidak tersedia · visual konsep';return}
-import('./ndc-office-preview/office.js').catch(err=>{console.warn('NDC 3D fallback:',err);n.textContent='Ruang 3D tidak dapat dimuat · visual konsep';document.getElementById('three-controls').hidden=true;document.getElementById('three-room').classList.remove('ready')})})();
+import('./ndc-office-preview/office.js?v=081').catch(err=>{console.warn('NDC 3D fallback:',err);n.textContent='Ruang 3D tidak dapat dimuat · visual konsep';document.getElementById('three-controls').hidden=true;document.getElementById('three-room').classList.remove('ready')})})();
 </script>
-</body></html>
+<script>
+(function(){
+ const openers=[...document.querySelectorAll('[data-open-panel]')];
+ openers.forEach(button=>button.addEventListener('click',()=>{
+   const panel=document.getElementById(button.dataset.openPanel);
+   if(panel&&!panel.open){panel.showModal();panel.querySelector('[data-close-panel]').focus()}
+ }));
+ document.querySelectorAll('[data-close-panel]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+ document.querySelectorAll('dialog.immersive-panel').forEach(panel=>panel.addEventListener('click',event=>{
+   if(event.target!==panel)return;
+   const r=panel.getBoundingClientRect();
+   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)panel.close();
+ }));
+ const vision=document.getElementById('vision-details');
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&vision.open){vision.open=false;vision.querySelector('summary').focus()}});
+ document.addEventListener('pointerdown',event=>{if(vision.open&&!vision.contains(event.target)&&!event.target.closest('#three-room,#vision-camera'))vision.open=false});
+})();
+</script></body></html>
