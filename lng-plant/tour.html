@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061a31"><title>NDC LNG Plant</title>
+<style>html{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 52% 15%,#1c4266,#09182a 65%);color:#eaf5ff;font:16px system-ui,sans-serif}.card{width:min(100%,530px);padding:clamp(24px,5vw,42px);border:1px solid #5b8fb4;border-radius:22px;background:#0e2238;box-shadow:0 20px 80px #0005;text-align:center}h1{font-size:clamp(1.8rem,6vw,2.6rem);margin:0 0 15px;line-height:1.14;overflow-wrap:anywhere}p{line-height:1.6}a,button{display:inline-block;margin-top:16px;color:#b8e5ff;font:inherit}button{padding:12px 18px;border:1px solid #b8e5ff;border-radius:10px;background:#163d5e;cursor:pointer}.rail{height:5px;border-radius:12px;background:#1a3c5b;overflow:hidden;margin:26px 0 16px}.rail:after{content:"";display:block;background:#8edbff;width:35%;height:100%;border-radius:inherit;animation:slide 1.4s infinite alternate ease-in-out}@keyframes slide{to{transform:translateX(185%)}}@media(prefers-reduced-motion:reduce){.rail:after{animation:none}}[hidden]{display:none!important}</style></head>
+<body><main class="card"><h1>NDC LNG Plant</h1><p>Kunjungan industri virtual bersama Naira</p><div id="bar" class="rail" aria-hidden="true"></div><p id="status" role="status" aria-live="polite">Memuat paket pembelajaran…</p><button id="retry" hidden type="button">Coba lagi</button><p><a href="../virtual-industrial-tour.html">Kembali ke Virtual Industrial Tour</a></p></main>
+<script>
+(async()=>{const status=document.getElementById('status'),retry=document.getElementById('retry'),bar=document.getElementById('bar');retry.onclick=()=>location.reload();
+try{if(!('serviceWorker' in navigator)||!('DecompressionStream' in window))throw Error('Gunakan Chrome, Edge, Safari, atau Firefox versi terbaru untuk mengakses simulator.');
+new DecompressionStream('deflate-raw');
+await navigator.serviceWorker.register('./pack-worker.js',{scope:'./'});
+await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej(Error('Paket membutuhkan waktu lebih lama untuk dimuat.')),18000))]);
+if(!navigator.serviceWorker.controller)await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Aktivasi paket belum selesai. Coba lagi.')),10000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(t);resolve()},{once:true});if(navigator.serviceWorker.controller){clearTimeout(t);resolve();}});
+location.replace('./tour.html');
+}catch(e){status.textContent=e.message||'Paket tidak dapat dimuat. Coba lagi.';bar.hidden=true;retry.hidden=false}
+})();
+</script></body></html>
