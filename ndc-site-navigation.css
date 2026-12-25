@@ -1,0 +1,44 @@
+/* NDC shared, isolated navigation V1.0. */
+.ndc-gn-legacy{display:none!important}
+#ndcGlobalMenu{position:relative;display:flex;align-items:center;flex:0 1 auto;min-width:0;color:#d7e7f7;font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;z-index:100}
+#ndcGlobalMenu *{box-sizing:border-box}
+#ndcGlobalMenu .ndc-gn-links{display:flex;align-items:center;gap:8px;margin:0;padding:0}
+#ndcGlobalMenu .ndc-gn-menu,#ndcGlobalMenu .ndc-gn-toggle,#ndcGlobalMenu .ndc-gn-links>a{font:700 14px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:10px 13px;white-space:nowrap;cursor:pointer;color:#d5e5f6;background:linear-gradient(150deg,#253c58,#112941);border:1px solid #55738c;border-radius:9px;text-decoration:none;box-shadow:inset 0 1px 0 #a6c6e322;transition:background .18s,border-color .18s;min-width:0;width:auto;margin:0}
+#ndcGlobalMenu .ndc-gn-menu{display:none}
+#ndcGlobalMenu .ndc-gn-toggle:hover,#ndcGlobalMenu .ndc-gn-links>a:hover,#ndcGlobalMenu a[aria-current="page"],#ndcGlobalMenu .ndc-gn-active>.ndc-gn-toggle,#ndcGlobalMenu .ndc-gn-toggle[aria-expanded="true"]{background:linear-gradient(145deg,#365e87,#1a3859);border-color:#96c9f7;color:#fff}
+#ndcGlobalMenu :is(button,a):focus-visible{outline:2px solid #a9deff;outline-offset:2px}
+#ndcGlobalMenu .ndc-gn-group{position:relative;min-width:0}
+#ndcGlobalMenu .ndc-gn-caret{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 1px 0 0}
+#ndcGlobalMenu .ndc-gn-toggle[aria-expanded="true"] .ndc-gn-caret{transform:rotate(225deg);margin-top:4px}
+#ndcGlobalMenu .ndc-gn-panel{position:fixed;left:var(--ndc-left,12px);top:var(--ndc-top,80px);width:min(365px,calc(100vw - 24px));max-height:var(--ndc-h,75vh);overflow:auto;overscroll-behavior:contain;margin:0;padding:8px;border:1px solid #52799c;border-radius:13px;background:linear-gradient(145deg,#132d48,#0b1d32);color:#d5e7fa;box-shadow:0 16px 36px #0008;animation:ndc-gn-in .18s ease-out both;z-index:101}
+#ndcGlobalMenu .ndc-gn-panel[hidden]{display:none!important}
+#ndcGlobalMenu .ndc-gn-heading{padding:13px 12px;margin:0 0 6px;border-bottom:1px solid #6a9ccb40;background:linear-gradient(120deg,#224868aa,#15314d40);border-radius:8px 8px 0 0;color:#d6edff}
+#ndcGlobalMenu .ndc-gn-heading strong,#ndcGlobalMenu .ndc-gn-heading small{display:block;font-size:16px;line-height:1.25}
+#ndcGlobalMenu .ndc-gn-heading small{font-size:12px;color:#aac9e5;line-height:1.5;margin-top:4px;font-weight:400}
+#ndcGlobalMenu .ndc-gn-item{display:flex;align-items:center;gap:12px;padding:11px 10px;min-height:64px;color:#eaf5ff;border:1px solid transparent;border-radius:8px;text-decoration:none;width:100%;margin:0;background:transparent;white-space:normal}
+#ndcGlobalMenu a.ndc-gn-item:hover,#ndcGlobalMenu a.ndc-gn-item:focus-visible,#ndcGlobalMenu a.ndc-gn-item[aria-current="page"]{background:linear-gradient(145deg,#33587b,#1a3757);border-color:#6b9ccd75}
+#ndcGlobalMenu .ndc-gn-copy{min-width:0;display:block;margin:0!important}
+#ndcGlobalMenu .ndc-gn-copy strong{display:block;color:#f1f7ff;font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+#ndcGlobalMenu .ndc-gn-copy small{display:block;color:#adc4db;font-size:12px;font-weight:400;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+#ndcGlobalMenu .ndc-gn-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #5989b66b;border-radius:9px;background:linear-gradient(150deg,#2c5173,#142d49);font-size:21px;font-weight:400;color:#a4dcff;margin:0!important}
+#ndcGlobalMenu .book:before{content:"▤"}#ndcGlobalMenu .tour:before{content:"◈"}#ndcGlobalMenu .quiz:before{content:"✓"}#ndcGlobalMenu .engineer:before{content:"⚙"}#ndcGlobalMenu .interview:before{content:"◉"}#ndcGlobalMenu .consult:before{content:"☷"}#ndcGlobalMenu .training:before{content:"▱"}#ndcGlobalMenu .cv:before{content:"▧"}
+#ndcGlobalMenu .ndc-gn-planned .ndc-gn-symbol{color:#8da8c2;background:#1a314b;border-color:#536d85}
+#ndcGlobalMenu .ndc-gn-planned .ndc-gn-copy strong{color:#cad9e8}
+#ndcGlobalMenu .ndc-gn-status{display:inline-flex;margin-top:5px!important;color:#c2d8ec;background:#29445e;border:1px solid #52728a66;border-radius:5px;padding:3px 7px;font-size:11px;line-height:1.2;font-weight:600}
+@keyframes ndc-gn-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* Compact mode preserves reader/classroom toolbar controls. */
+#ndcGlobalMenu.ndc-gn-compact .ndc-gn-menu{display:inline-flex;min-height:36px;padding:7px 10px;font-size:12px}
+#ndcGlobalMenu.ndc-gn-compact .ndc-gn-links{display:none}
+#ndcGlobalMenu.ndc-gn-compact.ndc-gn-open .ndc-gn-links{display:flex}
+#ndcGlobalMenu.ndc-gn-compact .ndc-gn-links{position:fixed;left:var(--ndc-left,12px);top:var(--ndc-top,70px);width:var(--ndc-w,min(390px,calc(100vw - 24px)));max-height:var(--ndc-h,75vh);overflow:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;padding:12px;border:1px solid #52799c;border-radius:12px;background:#102541;box-shadow:0 16px 36px #0008}
+#ndcGlobalMenu.ndc-gn-compact .ndc-gn-panel{position:static;width:100%;max-height:none;margin-top:6px;box-shadow:none}
+#ndcGlobalMenu.ndc-gn-compact .ndc-gn-links>a,#ndcGlobalMenu.ndc-gn-compact .ndc-gn-toggle{width:100%;justify-content:space-between;white-space:normal}
+@media(max-width:1250px){
+ #ndcGlobalMenu .ndc-gn-menu{display:inline-flex;min-height:42px}
+ #ndcGlobalMenu .ndc-gn-links{display:none;position:fixed;left:var(--ndc-left,12px);top:var(--ndc-top,70px);width:var(--ndc-w,min(390px,calc(100vw - 24px)));max-height:var(--ndc-h,75vh);overflow:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;padding:12px;border:1px solid #52799c;border-radius:12px;background:#102541;box-shadow:0 16px 36px #0008}
+ #ndcGlobalMenu.ndc-gn-open .ndc-gn-links{display:flex}
+ #ndcGlobalMenu .ndc-gn-panel{position:static;width:100%;max-height:none;margin-top:6px;box-shadow:none}
+ #ndcGlobalMenu .ndc-gn-links>a,#ndcGlobalMenu .ndc-gn-toggle{width:100%;justify-content:space-between;white-space:normal}
+}
+@media(max-width:480px){#ndcGlobalMenu .ndc-gn-menu{padding:8px;font-size:12px;min-height:36px;gap:4px}#ndcGlobalMenu .ndc-gn-menu span{display:none}#ndcGlobalMenu .ndc-gn-item{gap:8px;padding:8px}#ndcGlobalMenu .ndc-gn-symbol{width:34px;height:34px;flex-basis:34px}}
+@media(prefers-reduced-motion:reduce){#ndcGlobalMenu *{animation:none!important;transition:none!important}}
