@@ -1,0 +1,44 @@
+name: NDC Petrochemical package staging
+on:
+  push:
+    branches:
+      - ndc-petro-staging-v101-20261225
+    paths:
+      - '.ndc-stage/READY'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate archive and construct release from original main
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64, hashlib, json, pathlib, zipfile, io
+          p=pathlib.Path('.ndc-stage')
+          parts=sorted(p.glob('part-*.b64'))
+          meta=json.loads((p/'manifest.json').read_text())
+          assert len(parts)==meta['chunks']
+          raw=b''.join(base64.b64decode(x.read_text(),validate=True) for x in parts)
+          assert len(raw)==meta['total_bytes'] and hashlib.sha256(raw).hexdigest()==meta['archive_sha256']
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert len(z.namelist())==meta['files'] and z.testzip() is None
+              assert all((n=='virtual-industrial-tour.html' or n.startswith('petrochemical-complex/')) and '..' not in pathlib.PurePosixPath(n).parts for n in z.namelist())
+              z.extractall('/tmp/ndc-petro-release')
+          PY
+          git checkout --detach aa9ff2b943a01ca690f117b8a32b7ca900fe2223
+          test ! -e petrochemical-complex
+          cp -a /tmp/ndc-petro-release/petrochemical-complex .
+          cp /tmp/ndc-petro-release/virtual-industrial-tour.html .
+          git config user.name 'NDC release workflow'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- petrochemical-complex virtual-industrial-tour.html
+          git diff --cached --name-only | python -c "import sys; assert all(x=='virtual-industrial-tour.html' or x.startswith('petrochemical-complex/') for x in sys.stdin.read().splitlines())"
+          git commit -m 'Add NDC Petrochemical Complex V1.0.1 and activate tour card'
+          git push origin HEAD:refs/heads/ndc-petro-ready-v101-20261225
