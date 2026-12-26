@@ -528,61 +528,149 @@
  #ndc-career-journey .lcj-card,#ndc-career-journey .lcj-products a,#ndc-career-journey .lcj-photo>span{transition:none!important;transform:none!important}
 }
 </style>
-<link id="ndc-weekly-featured-style" rel="stylesheet" href="./media-center.css">
-<style id="ndc-media-v42-style">
-/* V4.2: single feature, full editorial space, no dashboard counters. */
-#ndc-daily-intelligence[data-media-version="4.2"]{padding:clamp(24px,3vw,44px) 0 clamp(26px,3vw,42px)}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-heading{margin-bottom:18px;gap:16px}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-feature{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);min-height:clamp(300px,25vw,390px);border-radius:16px}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-visual{min-height:100%}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-copy{padding:clamp(22px,3vw,42px);gap:14px}
-#ndc-daily-intelligence[data-media-version="4.2"] #nmc-title{font-size:clamp(1.55rem,2.45vw,2.55rem);line-height:1.16}
-#ndc-daily-intelligence[data-media-version="4.2"] #nmc-summary{font-size:clamp(1rem,1.24vw,1.13rem);line-height:1.65}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-tabs{margin-top:12px;gap:10px}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-tabs button{min-height:48px;font-size:.86rem}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-bottom{justify-content:flex-end;margin-top:10px}
-#ndc-daily-intelligence #nmc-data-note{font-size:.85rem;color:#e5ce97;margin:12px 0 0}
-#ndc-daily-intelligence[data-media-version="4.2"] .nmc-layer.on::before{animation-duration:5s}
-@media(max-width:850px){#ndc-daily-intelligence[data-media-version="4.2"] .nmc-feature{grid-template-columns:minmax(0,.39fr) minmax(0,.61fr);min-height:310px}#ndc-daily-intelligence[data-media-version="4.2"] .nmc-copy{padding:20px;gap:10px}}
-@media(max-width:580px){#ndc-daily-intelligence[data-media-version="4.2"] .nmc-feature{grid-template-columns:minmax(0,1fr);min-height:0}#ndc-daily-intelligence[data-media-version="4.2"] .nmc-visual{min-height:0;aspect-ratio:1.82}#ndc-daily-intelligence[data-media-version="4.2"] .nmc-copy{padding:18px;gap:10px}#ndc-daily-intelligence[data-media-version="4.2"] #nmc-title{font-size:1.55rem}#ndc-daily-intelligence[data-media-version="4.2"] #nmc-summary{font-size:1rem}#ndc-daily-intelligence[data-media-version="4.2"] .nmc-tabs{gap:7px}#ndc-daily-intelligence[data-media-version="4.2"] .nmc-tabs button{font-size:.78rem;min-height:48px}#ndc-daily-intelligence[data-media-version="4.2"] .nmc-slide-controls button{min-height:44px;min-width:44px}}
-
+<style id="ndc-media-v50-style">
+/* NDC Intelligence Media Center V5.0 Rev.01 — homepage only */
+#ndc-daily-intelligence{--ink:#f0f6fc;--muted:#b7c8da;--ice:#b6dafa;--atlas:url("./industrial-tour-atlas.webp");--career:url("./ndc-living-career-scenes.webp");position:relative;scroll-margin-top:90px;background:radial-gradient(ellipse at 78% 0,#24436058,transparent 34%),linear-gradient(130deg,#101e32 0%,#0a1729 66%,#122840);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-bottom:1px solid #44637c54}
+#ndc-daily-intelligence .nmc-wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto;min-width:0}
+#ndc-daily-intelligence [hidden]{display:none!important}
+#ndc-daily-intelligence button,#ndc-daily-intelligence a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ndc-daily-intelligence a{text-decoration:none}
+#ndc-daily-intelligence button{cursor:pointer}
+#ndc-daily-intelligence button:disabled{cursor:default;opacity:.42}
+#ndc-daily-intelligence button:focus-visible,#ndc-daily-intelligence a:focus-visible{outline:2px solid #c4eaff;outline-offset:4px}
+#ndc-daily-intelligence{padding:clamp(24px,3vw,38px) 0 32px;isolation:isolate}
+#ndc-daily-intelligence .nmc-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}
+#ndc-daily-intelligence .nmc-heading h2{margin:0 0 7px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(31px,3.15vw,47px);font-weight:500;letter-spacing:-.042em;line-height:1.12}
+#ndc-daily-intelligence .nmc-heading h2 em{font-style:normal;color:var(--ice)}
+#ndc-daily-intelligence .nmc-heading p{margin:0;color:var(--muted);font-size:15px}
+#ndc-daily-intelligence .nmc-edition{border-left:1px solid #7194b64d;padding-left:18px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;flex:none;color:#a9c0d9;font-size:12px;line-height:1.45}
+#ndc-daily-intelligence .nmc-edition strong{font-size:16px;font-weight:700;color:#c8e5fe}
+#ndc-daily-intelligence .nmc-edition .edition-type{color:#8fe0cf;font-weight:600}
+#ndc-daily-intelligence .nmc-feature{--accent:#9edaff;--mx:50%;--my:50%;display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);min-height:340px;position:relative;border-radius:20px;overflow:hidden;border:1px solid #739cbd78;background:radial-gradient(ellipse at var(--mx) var(--my),#2d537444,transparent 65%),linear-gradient(132deg,#1c354e,#112237 70%);box-shadow:0 22px 44px #010a1773,inset 0 1px 0 #d6ebff12;isolation:isolate;transition:border-color .4s ease}
+#ndc-daily-intelligence .nmc-feature[data-active=environment]{--accent:#a0dfcb}
+#ndc-daily-intelligence .nmc-feature[data-active=human]{--accent:#cfbbf7}
+#ndc-daily-intelligence .nmc-feature[data-active=career]{--accent:#f3d299}
+#ndc-daily-intelligence .nmc-visual{position:relative;isolation:isolate;min-width:0;min-height:100%;overflow:hidden;background:#172d43;border-right:1px solid #658bab73}
+#ndc-daily-intelligence .nmc-layer{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;z-index:0;overflow:hidden}
+#ndc-daily-intelligence .nmc-layer.on{opacity:1;z-index:1}
+#ndc-daily-intelligence .nmc-layer::before{content:"";position:absolute;inset:0;background-image:var(--atlas);background-size:300% auto;background-repeat:no-repeat;background-position:0 0;transform:scale(1.015);filter:saturate(.92) contrast(1.04)}
+#ndc-daily-intelligence .nmc-layer[data-category=environment]::before{background-position:50% 100%}
+#ndc-daily-intelligence .nmc-layer[data-category=human]::before,#ndc-daily-intelligence .nmc-layer[data-category=career]::before{background-image:var(--career);background-size:auto 200%;background-position:0 100%}
+#ndc-daily-intelligence .nmc-layer[data-category=career]::before{background-position:100% 0}
+#ndc-daily-intelligence .nmc-layer.on::before{animation:nmc-v5-cinema 8s cubic-bezier(.2,.55,.4,1) both}
+#ndc-daily-intelligence .nmc-layer::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#081728d9,transparent 41%),linear-gradient(155deg,#0c203b39,transparent 45%);pointer-events:none}
+#ndc-daily-intelligence .nmc-visual::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 75% 28%,#9cdfff29,transparent 65%);mix-blend-mode:screen;pointer-events:none}
+#ndc-daily-intelligence .nmc-visual .corner{position:absolute;width:22px;height:22px;z-index:3;top:13px;left:13px;border-left:1px solid #def0ffbf;border-top:1px solid #def0ffbf;border-radius:5px 0 0 0;pointer-events:none}
+#ndc-daily-intelligence .nmc-visual .corner.bottom{top:auto;left:auto;right:13px;bottom:13px;border:0;border-right:1px solid #def0ffbf;border-bottom:1px solid #def0ffbf;border-radius:0 0 5px 0}
+#ndc-daily-intelligence .nmc-photo-label{position:absolute;left:20px;bottom:18px;z-index:4;font-size:11px;color:#dfebf7;background:#091a2cbd;border:1px solid #668bad80;padding:5px 8px;border-radius:6px;line-height:1.25}
+#ndc-daily-intelligence .nmc-slide-controls{display:flex;gap:6px;align-items:center;position:absolute;right:20px;bottom:17px;z-index:4}
+#ndc-daily-intelligence .nmc-slide-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #adcee49e;border-radius:10px;background:linear-gradient(150deg,#243d54dd,#0c2036ed);color:#eff8ff;font-size:23px;line-height:1;box-shadow:0 5px 13px #020a1955;transition:background .2s,transform .2s}
+#ndc-daily-intelligence .nmc-slide-controls button:hover{background:#355775;transform:translateY(-1px)}
+#ndc-daily-intelligence #nmc-pause{font-size:17px}
+#ndc-daily-intelligence .nmc-timer{position:absolute;bottom:0;left:0;right:0;height:3px;background:#a6cce626;z-index:5}
+#ndc-daily-intelligence .nmc-timer span{display:block;height:100%;width:100%;transform:scaleX(var(--progress,0));transform-origin:left;background:linear-gradient(90deg,#70ace0,var(--accent));box-shadow:0 0 12px var(--accent)}
+#ndc-daily-intelligence .nmc-copy{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:13px;padding:clamp(22px,3vw,40px)}
+#ndc-daily-intelligence .nmc-kicker{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:#b4c8db;line-height:1.4}
+#ndc-daily-intelligence .nmc-kicker #nmc-category{color:var(--accent);font-weight:700;letter-spacing:.015em}
+#ndc-daily-intelligence .nmc-kicker #nmc-kind{font-size:12px}
+#ndc-daily-intelligence .nmc-kicker #nmc-category::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 11px var(--accent);margin-right:8px;vertical-align:1px}
+#ndc-daily-intelligence .nmc-copy h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,2.55vw,41px);font-weight:500;line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere;color:#f6f9ff}
+#ndc-daily-intelligence .nmc-copy p{margin:0;font-size:clamp(15px,1.17vw,17px);line-height:1.58;color:#d0deeb;overflow-wrap:anywhere}
+#ndc-daily-intelligence .nmc-copy #nmc-deadline{color:#f4d89e;font-size:13px}
+#ndc-daily-intelligence .nmc-meta{display:flex;flex-wrap:wrap;gap:5px 11px;align-items:center;color:#abc2d9;font-size:12px;line-height:1.4}
+#ndc-daily-intelligence .nmc-meta .source{font-weight:650;color:#d3e3f1}
+#ndc-daily-intelligence .nmc-copy-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin-top:1px}
+#ndc-daily-intelligence .nmc-read{display:inline-flex;align-items:center;gap:14px;justify-content:center;min-height:46px;border-radius:9px;border:1px solid #91c1e6;background:linear-gradient(125deg,#c4e6ff,#8dbade);color:#112b40;font-weight:750;font-size:14px;padding:10px 17px;box-shadow:0 5px 15px #09233d51;transition:transform .2s,background .2s}
+#ndc-daily-intelligence .nmc-read:hover{background:#e0f2ff;transform:translateY(-1px)}
+#ndc-daily-intelligence .nmc-read::after{content:"↗";font-size:16px}
+#ndc-daily-intelligence #nmc-read-status{color:#b1dfce;font-size:12px}
+#ndc-daily-intelligence .nmc-copy.enter{animation:nmc-v5-copy-in .65s cubic-bezier(.18,.72,.23,1) both}
+#ndc-daily-intelligence .nmc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+#ndc-daily-intelligence .nmc-tabs button{--cat:#9edaff;min-height:52px;min-width:0;text-align:left;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #526d87;background:linear-gradient(155deg,#1d344c,#14263c);border-radius:10px;color:#d0dfec;font-size:13px;font-weight:650;line-height:1.25;transition:border-color .2s,transform .2s,background .2s,box-shadow .2s;overflow-wrap:anywhere}
+#ndc-daily-intelligence .nmc-tabs button[data-nmc-category=environment]{--cat:#a0dfcb}
+#ndc-daily-intelligence .nmc-tabs button[data-nmc-category=human]{--cat:#cfbbf7}
+#ndc-daily-intelligence .nmc-tabs button[data-nmc-category=career]{--cat:#f3d299}
+#ndc-daily-intelligence .nmc-tabs button[aria-pressed=true]{background:linear-gradient(145deg,#2c4f68,#20364e);border-color:var(--cat);color:white;box-shadow:inset 0 0 12px #c2e2ff15,0 3px 12px #020c2240}
+#ndc-daily-intelligence .nmc-tabs button:hover{border-color:var(--cat);transform:translateY(-2px)}
+#ndc-daily-intelligence .nmc-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--cat)}
+#ndc-daily-intelligence .nmc-tabs button[aria-pressed=true] .nmc-dot{box-shadow:0 0 10px var(--cat)}
+#ndc-daily-intelligence .nmc-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;flex-wrap:wrap}
+#ndc-daily-intelligence .nmc-archive{display:flex;align-items:center;gap:6px}
+#ndc-daily-intelligence .nmc-archive button,#ndc-daily-intelligence .refresh{min-height:44px;min-width:44px;padding:9px 13px;background:#152a40;border:1px solid #587999;border-radius:8px;color:#d0e4f5;font-size:13px}
+#ndc-daily-intelligence .nmc-note{font-size:12px;color:#9cb5cc;margin:0;overflow-wrap:anywhere}
+#ndc-daily-intelligence .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#ndc-daily-intelligence.nmc-paused .nmc-layer.on::before{animation-play-state:paused}
+@keyframes nmc-v5-cinema{from{transform:scale(1.015)}to{transform:scale(1.075) translate(-.25%,.25%)}}
+@keyframes nmc-v5-copy-in{from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:950px){#ndc-daily-intelligence .nmc-wrap{width:calc(100% - 40px)}
+#ndc-daily-intelligence .nmc-feature{min-height:315px;grid-template-columns:minmax(0,.45fr) minmax(0,.55fr)}
+#ndc-daily-intelligence .nmc-copy{padding:23px;gap:10px}
+#ndc-daily-intelligence .nmc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ndc-daily-intelligence .nmc-tabs button{min-height:49px}}
+@media(max-width:720px){#ndc-daily-intelligence .nmc-wrap{width:calc(100% - 30px)}
+#ndc-daily-intelligence .nmc-heading{display:block;margin-bottom:16px}
+#ndc-daily-intelligence .nmc-heading h2{font-size:clamp(30px,6.8vw,39px)}
+#ndc-daily-intelligence .nmc-heading p{font-size:14px}
+#ndc-daily-intelligence .nmc-edition{border-left:0;padding-left:0;align-items:flex-start;text-align:left;margin-top:13px;flex-direction:row;flex-wrap:wrap;gap:3px 11px;align-items:baseline}
+#ndc-daily-intelligence .nmc-edition strong{font-size:14px}
+#ndc-daily-intelligence .nmc-edition .schedule{flex-basis:100%}
+#ndc-daily-intelligence{padding-top:24px;padding-bottom:24px}
+#ndc-daily-intelligence .nmc-feature{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;border-radius:15px}
+#ndc-daily-intelligence .nmc-visual{aspect-ratio:1.8;min-height:0;border-right:0;border-bottom:1px solid #7194b64f}
+#ndc-daily-intelligence .nmc-copy{padding:19px;gap:11px}
+#ndc-daily-intelligence .nmc-copy h3{font-size:clamp(25px,6.2vw,31px)}
+#ndc-daily-intelligence .nmc-copy p{font-size:15px}
+#ndc-daily-intelligence .nmc-photo-label{left:12px;bottom:12px;font-size:10px}
+#ndc-daily-intelligence .nmc-slide-controls{right:12px;bottom:11px;gap:5px}
+#ndc-daily-intelligence .nmc-slide-controls button{width:44px;height:44px}
+#ndc-daily-intelligence .nmc-tabs{gap:8px;margin-top:10px}
+#ndc-daily-intelligence .nmc-tabs button{font-size:12px;min-height:52px;padding:9px;gap:7px}
+#ndc-daily-intelligence .nmc-bottom{margin-top:12px}
+#ndc-daily-intelligence .nmc-read{min-height:48px}}
+@media(max-width:360px){#ndc-daily-intelligence .nmc-wrap{width:calc(100% - 24px)}
+#ndc-daily-intelligence .nmc-copy{padding:16px}
+#ndc-daily-intelligence .nmc-slide-controls{right:9px;bottom:10px}
+#ndc-daily-intelligence .nmc-slide-controls button{width:44px;height:44px}
+#ndc-daily-intelligence .nmc-slide-controls button:first-child,#ndc-daily-intelligence .nmc-slide-controls button:last-child{font-size:21px}
+#ndc-daily-intelligence .nmc-photo-label{max-width:120px;left:9px}
+#ndc-daily-intelligence .nmc-tabs button{font-size:11px;min-height:55px;padding:8px;gap:6px}
+#ndc-daily-intelligence .nmc-kicker{gap:4px 8px}
+#ndc-daily-intelligence .nmc-edition{gap:3px 8px}}
+@media(prefers-reduced-motion:reduce){#ndc-daily-intelligence *,#ndc-daily-intelligence *::before,#ndc-daily-intelligence *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;transform:none!important}
+#ndc-daily-intelligence .nmc-timer span{transform:scaleX(var(--progress,0))!important}}
+@supports (width:1cqw) and (container-type:size){#ndc-daily-intelligence .nmc-layer{container-type:size}
+#ndc-daily-intelligence .nmc-layer::before{
+    --tile-w:max(100cqw,100cqh);--tile-h:var(--tile-w);
+    --tile-x:calc((100cqw - var(--tile-w))/2);--tile-y:calc((100cqh - var(--tile-h))/2);
+    background-size:calc(var(--tile-w)*3) calc(var(--tile-h)*2);
+    background-position:var(--tile-x) var(--tile-y)
+  }
+#ndc-daily-intelligence .nmc-layer[data-category=environment]::before{
+    background-position:calc(var(--tile-x) - var(--tile-w)) calc(var(--tile-y) - var(--tile-h))
+  }
+#ndc-daily-intelligence .nmc-layer[data-category=human]::before,#ndc-daily-intelligence .nmc-layer[data-category=career]::before{
+    --tile-w:max(100cqw,calc(100cqh*2));--tile-h:calc(var(--tile-w)/2);
+    background-size:calc(var(--tile-w)*2) calc(var(--tile-h)*2);
+    background-position:var(--tile-x) calc(var(--tile-y) - var(--tile-h))
+  }
+#ndc-daily-intelligence .nmc-layer[data-category=career]::before{
+    background-position:calc(var(--tile-x) - var(--tile-w)) var(--tile-y)
+  }}
+@media(max-width:720px){#ndc-daily-intelligence .nmc-tabs button{font-size:13px;min-height:56px;line-height:1.3;overflow-wrap:normal;word-break:normal}
+#ndc-daily-intelligence .nmc-photo-label{font-size:11px}}
+@media(max-width:360px){#ndc-daily-intelligence .nmc-tabs button{font-size:12.5px;min-height:62px}}
 </style></head><body class="home-v09"><a class="skip" href="#main" data-local="main">Lewati ke konten</a><div class="preview-label"><strong>Preview internal V0.12</strong> · Belum menerima transaksi</div><header class="top"><div class="wrap nav"><a class="brand" href="./index.html" aria-label="NDC Career Academy Home"><span class="monogram">NDC</span><span class="brand-name">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a><button class="menu-toggle" id="ndcMenuToggle" type="button" aria-expanded="false" aria-controls="ndcNavlinks">Menu</button><nav class="navlinks" id="ndcNavlinks" aria-label="Navigasi utama"><a data-nav="home" class="active" aria-current="page" href="./index.html">Home</a><a data-nav="about" href="./about.html">Tentang Kami</a><div class="dropdown ndc-group" data-group="learning"><button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="learningPanel">NDC Learning<span class="caret" aria-hidden="true"></span></button><div class="dropdown-panel ndc-panel" id="learningPanel" hidden><div class="ndc-panel-heading"><strong>NDC Learning</strong><small>Pusat pembelajaran gratis</small></div><a class="ndc-nav-item" href="./library.html"><span class="nav-symbol book" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Digital Library</strong><small>Buku digital dan materi belajar</small></span></a><a class="ndc-nav-item" href="./virtual-industrial-tour.html"><span class="nav-symbol tour" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Virtual Industrial Tour</strong><small>Jelajahi dunia industri secara virtual</small></span></a><a class="ndc-nav-item" href="./ai-consultant.html"><span class="nav-symbol engineer" aria-hidden="true"></span><span class="nav-copy"><strong>NDC AI Engineer</strong><small>Pembelajaran teknik dan industri</small></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol quiz" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Knowledge Challenge</strong><small>Kuis dan penguatan pengetahuan</small><span class="ndc-status">Dalam pengembangan</span></span></div><details id="ndcLearningDiscovery" class="ndc-learning-discovery"><summary class="ndc-nav-item"><span class="nav-symbol tour" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Discovery</strong><small>Eksplorasi pengetahuan dan teknologi</small></span><span class="ndc-discovery-chevron" aria-hidden="true">⌄</span></summary><div class="ndc-discovery-items"><a class="ndc-nav-item" href="./industrial-equipment-discovery/"><span class="nav-symbol engineer" aria-hidden="true"></span><span class="nav-copy"><strong>Process Engineering Discovery</strong><small>125 peralatan proses industri</small><span class="ndc-status">Katalog tersedia</span></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol tour" aria-hidden="true"></span><span class="nav-copy"><strong>Petroleum Engineering Discovery</strong><small>Eksplorasi dan produksi migas</small><span class="ndc-status">Coming Soon</span></span></div><div class="ndc-nav-item ndc-planned"><span class="nav-symbol book" aria-hidden="true"></span><span class="nav-copy"><strong>Environmental Engineering Discovery</strong><small>Teknologi lingkungan dan keberlanjutan</small><span class="ndc-status">Coming Soon</span></span></div><div class="ndc-nav-item ndc-planned"><span class="nav-symbol engineer" aria-hidden="true"></span><span class="nav-copy"><strong>Laboratory Discovery</strong><small>Instrumen dan analisis laboratorium</small><span class="ndc-status">Coming Soon</span></span></div><a class="ndc-nav-item" href="./career-discovery/"><span class="nav-symbol consult" aria-hidden="true"></span><span class="nav-copy"><strong>Career Discovery</strong><small>Eksplorasi profesi dan dunia kerja</small><span class="ndc-status">Katalog tersedia</span></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol training" aria-hidden="true"></span><span class="nav-copy"><strong>Management Discovery</strong><small>Manajemen dan kepemimpinan</small><span class="ndc-status">Coming Soon</span></span></div></div></details></div></div><div class="dropdown ndc-group" data-group="career"><button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="careerPanel">NDC Career Academy<span class="caret" aria-hidden="true"></span></button><div class="dropdown-panel ndc-panel" id="careerPanel" hidden><div class="ndc-panel-heading"><strong>NDC Career Academy</strong><small>Pengembangan karier · Gratis & premium</small></div><a class="ndc-nav-item" href="./interview.html"><span class="nav-symbol interview" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span></a><a class="ndc-nav-item" href="./career-consultant.html"><span class="nav-symbol consult" aria-hidden="true"></span><span class="nav-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span></a><a class="ndc-nav-item" href="./training-center.html"><span class="nav-symbol training" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol cv" aria-hidden="true"></span><span class="nav-copy"><strong>NDC CV & Resume Review</strong><small>Pengembangan CV dan resume</small><span class="ndc-status">Dalam pengembangan</span></span></div></div></div><a data-nav="contact" href="./contact.html">Virtual Office</a></nav><a class="btn primary nav-cta" href="./library.html">Mulai belajar →</a></div></header><main id="main" tabindex="-1">
-<section id="ndc-daily-intelligence" class="section dark" aria-labelledby="ndi-title" data-media-version="4.2">
- <div class="nmc-wrap">
-  <header class="nmc-heading">
-   <div><h2 id="ndi-title">NDC Intelligence <em>Media Center.</em></h2><p>Wawasan industri, lingkungan, pengembangan diri, dan karier.</p></div>
-   <div class="nmc-edition"><strong id="ndi-date">Memuat edisi…</strong><span id="ndi-date-type"></span><span>Setiap Senin · 06.00 WITA</span></div>
-  </header>
-  <div id="ndi-edition-content" hidden>
-   <div class="nmc-feature" id="nmc-feature" aria-label="Berita mingguan">
-    <div class="nmc-visual">
-     <div class="nmc-photo nmc-layer" id="nmc-photo-a" aria-hidden="true"></div><div class="nmc-photo nmc-layer" id="nmc-photo-b" aria-hidden="true"></div>
-     <span class="nmc-photo-label" id="nmc-photo-label">Ilustrasi kategori</span>
-     <div class="nmc-slide-controls" aria-label="Kontrol rotasi berita"><button id="nmc-prev" type="button" aria-label="Kategori sebelumnya">‹</button><button id="nmc-pause" type="button" aria-label="Jeda rotasi otomatis" aria-pressed="false">Ⅱ</button><button id="nmc-next" type="button" aria-label="Kategori berikutnya">›</button></div>
-     <div class="nmc-timer" aria-hidden="true"><span id="nmc-timer-fill"></span></div>
-    </div>
-    <article class="nmc-copy" aria-labelledby="nmc-title">
-     <div class="nmc-kicker"><span id="nmc-category"></span><span id="nmc-kind"></span></div>
-     <h3 id="nmc-title"></h3><p id="nmc-summary"></p><p id="nmc-deadline" hidden></p>
-     <div class="nmc-meta"><span id="nmc-source"></span><span id="nmc-source-date"></span></div>
-     <div class="nmc-copy-actions"><a id="nmc-read" class="nmc-read" href="./intelligence-article.html">Baca selengkapnya</a><span id="nmc-read-status"></span></div>
-    </article>
-   </div>
-   <div class="nmc-tabs" aria-label="Pilih kategori berita">
-    <button type="button" data-nmc-category="industry" aria-pressed="true"><span class="nmc-dot"></span>Industry &amp; Engineering</button>
-    <button type="button" data-nmc-category="environment" aria-pressed="false"><span class="nmc-dot"></span>Environment &amp; Sustainability</button>
-    <button type="button" data-nmc-category="human" aria-pressed="false"><span class="nmc-dot"></span>Human Development</button>
-    <button type="button" data-nmc-category="career" aria-pressed="false"><span class="nmc-dot"></span>Career &amp; Education</button>
-   </div>
-   <span id="nmc-live" class="nmc-sr" role="status" aria-live="polite"></span>
-  </div>
-  <p id="ndi-empty" role="status">Memuat edisi mingguan…</p>
-  <div class="nmc-bottom" id="nmc-archive-row" hidden>
-   <div class="nmc-archive" aria-label="Arsip edisi"><button type="button" data-ndi-action="prev" aria-label="Edisi sebelumnya" disabled>‹</button><button type="button" data-ndi-action="today" disabled>Terbaru</button><button type="button" data-ndi-action="next" aria-label="Edisi berikutnya" disabled>›</button></div>
-  </div>
-  <p id="nmc-data-note" role="status" hidden></p><noscript><p>Aktifkan JavaScript untuk memuat edisi mingguan.</p></noscript>
- </div>
-</section>
+<section id="ndc-daily-intelligence" data-media-version="5.0" class="section dark" aria-labelledby="ndi-title"><div class="nmc-wrap">
+<header class="nmc-heading"><div><h2 id="ndi-title">NDC Intelligence <em>Media Center.</em></h2><p>Wawasan industri, lingkungan, pengembangan diri, dan karier.</p></div><div class="nmc-edition"><strong id="ndi-date">Memuat edisi…</strong><span id="ndi-date-type" class="edition-type"></span><span class="schedule">Setiap Senin · 06.00 WITA</span></div></header>
+<div id="ndi-edition-content" hidden>
+<div class="nmc-feature" id="nmc-feature" aria-label="Berita mingguan" data-active="industry">
+<div class="nmc-visual"><div class="nmc-layer" id="nmc-photo-a" aria-hidden="true"></div><div class="nmc-layer" id="nmc-photo-b" aria-hidden="true"></div><span class="corner" aria-hidden="true"></span><span class="corner bottom" aria-hidden="true"></span><span class="nmc-photo-label">Ilustrasi kategori</span><div class="nmc-slide-controls" aria-label="Kontrol rotasi berita"><button id="nmc-prev" type="button" aria-label="Kategori sebelumnya">‹</button><button id="nmc-pause" type="button" aria-label="Jeda rotasi otomatis" aria-pressed="false">Ⅱ</button><button id="nmc-next" type="button" aria-label="Kategori berikutnya">›</button></div><div class="nmc-timer" aria-hidden="true"><span id="nmc-timer-fill"></span></div></div>
+<article class="nmc-copy" aria-labelledby="nmc-title"><div class="nmc-kicker"><span id="nmc-category"></span><span id="nmc-kind"></span></div><h3 id="nmc-title"></h3><p id="nmc-summary"></p><p id="nmc-deadline" hidden></p><div class="nmc-meta"><span id="nmc-source" class="source"></span><span id="nmc-source-date"></span></div><div class="nmc-copy-actions"><a id="nmc-read" class="nmc-read" href="./intelligence-article.html">Baca selengkapnya</a><span id="nmc-read-status"></span></div></article>
+</div>
+<div class="nmc-tabs" aria-label="Pilih kategori berita"><button type="button" data-nmc-category="industry" aria-pressed="true"><span class="nmc-dot"></span>Industry &amp; Engineering</button><button type="button" data-nmc-category="environment" aria-pressed="false"><span class="nmc-dot"></span>Environment &amp; Sustainability</button><button type="button" data-nmc-category="human" aria-pressed="false"><span class="nmc-dot"></span>Human Development</button><button type="button" data-nmc-category="career" aria-pressed="false"><span class="nmc-dot"></span>Career &amp; Education</button></div>
+<span id="nmc-live" class="sr" role="status" aria-live="polite"></span></div>
+<p id="ndi-empty" role="status">Memuat edisi mingguan…</p><div class="nmc-bottom"><p id="nmc-data-note" class="nmc-note" role="status">Memuat edisi mingguan…</p><div class="nmc-archive" id="nmc-archive-row" aria-label="Arsip edisi" hidden><button type="button" data-ndi-action="prev" aria-label="Edisi sebelumnya" disabled>‹</button><button type="button" data-ndi-action="today" disabled>Terbaru</button><button type="button" data-ndi-action="next" aria-label="Edisi berikutnya" disabled>›</button></div><button id="nmc-refresh" class="refresh" type="button">Periksa edisi terbaru</button></div><noscript><p>Aktifkan JavaScript untuk memuat edisi mingguan.</p></noscript>
+</div></section>
 
 
 <span id="home-products" aria-hidden="true" style="display:block;height:0;padding:0;margin:0;scroll-margin-top:90px"></span>
@@ -731,69 +819,38 @@ toggle.addEventListener('click',()=>{paused=!paused;sync()});motion.addEventList
   small.addEventListener('change',closeMenu);
 })();
 </script>
+<script type="application/json" id="ndc-embedded-edition">{"schemaVersion":3,"revision":1,"trial":{"pilot":"2026-12-26","start":"2026-12-28","end":"2027-01-18","dates":["2026-12-28","2027-01-04","2027-01-11","2027-01-18"],"time":"06:00","timezone":"Asia/Makassar"},"editions":[{"date":"2026-12-26","cards":[{"category":"industry","type":"news","tag":"Industri maritim","title":"Galangan kapal yang lebih efisien","summary":"BRIN dan PT PAL mengembangkan riset galangan kapal ramah lingkungan untuk mengurangi penggunaan energi, material, dan limbah produksi.","more":"Kerja sama riset ditandatangani pada 22 Desember 2026. Bagi mahasiswa, topik ini memperlihatkan hubungan antara teknologi manufaktur, efisiensi material, keselamatan, dan daya saing industri. Riset sedang dikembangkan; hasil atau penghematan belum diklaim.","sourceName":"BRIN","sourceUrl":"https://brin.go.id/news/132337/kurangi-limbah-dan-penggunaan-energi-brin-pt-pal-kembangkan-galangan-kapal-ramah-lingkungan","sourceDate":"2026-12-24","deadline":null,"applicationUrl":null},{"category":"environment","type":"learning","tag":"Pengolahan air","title":"Mengapa pengolahan air limbah bertahap?","summary":"Tahap fisik dan biologis memiliki fungsi berbeda dalam mengurangi pencemar air limbah.","more":"Pengolahan awal memisahkan material kasar, pengendapan mengurangi padatan, dan proses biologis membantu menguraikan zat organik. Pemilihan unit proses bergantung pada karakteristik air limbah dan tujuan pengolahan, bukan satu skema untuk semua industri.","sourceName":"US Environmental Protection Agency","sourceUrl":"https://www.epa.gov/sites/production/files/2015-09/documents/primer.pdf","sourceDate":null,"deadline":null,"applicationUrl":null},{"category":"human","type":"learning","tag":"Kerja sama","title":"Komunikasi yang membangun tim","summary":"Kemampuan mendengarkan, menjelaskan informasi, dan menyepakati pembagian tugas dapat dilatih sejak kuliah.","more":"Dalam proyek kelompok, tetapkan tanggung jawab, dokumentasikan kemajuan, dan berikan umpan balik dengan hormat. Kerangka kompetensi kerja ILO mencakup komunikasi, kerja tim, pemecahan masalah, dan kapasitas untuk terus belajar.","sourceName":"International Labour Organization","sourceUrl":"https://www.ilo.org/media/439821/download","sourceDate":null,"deadline":null,"applicationUrl":null},{"category":"career","type":"opportunity","tag":"Beasiswa internasional","title":"Stipendium Hungaricum 2027/2028","summary":"Kemdiktisaintek mengumumkan kesempatan studi di Hongaria bagi WNI untuk jenjang S1, S2, S3, dan program non-gelar.","more":"Pengumuman resmi diterbitkan 22 Desember 2026. Batas pengajuan 15 Januari 2027 pukul 14.00 CET (21.00 WITA). Periksa syarat program, dokumen, dan ketentuan nominasi pada pengumuman resmi; pendaftaran tidak menjamin kelulusan seleksi.","sourceName":"Kemdiktisaintek","sourceUrl":"https://kemdiktisaintek.go.id/announcement/article/tawaran-beasiswa-stipendium-hungaricum-scholarship-programme-tahun-20272028","sourceDate":"2026-12-22","deadline":"2027-01-15T21:00:00+08:00","applicationUrl":"https://stipendiumhungaricum.hu/apply/"}],"reviewNote":"Sumber resmi diperiksa; riset yang sedang berjalan tidak disajikan sebagai hasil pasti. Pengantar teknik dan kompetensi diberi label materi edukasi. Beasiswa memiliki tautan dan tenggat resmi; bukan jaminan penerimaan.","id":"editorial-weekly-2026-12-26"}],"lastRun":{"editionDate":"2026-12-26","savedAt":"2026-12-26T02:34:04.458Z","kind":"pilot","roles":[{"name":"NOVA","result":"Empat konten dan referensi diterima"},{"name":"ATLAS","result":"Validasi kategori, struktur, tanggal dan domain sumber lulus"},{"name":"NEXUS","result":"Edisi awal disiapkan dari data yang telah diverifikasi"}]}}</script>
 <script id="ndc-weekly-featured-script">
-(()=>{'use strict';
-const root=document.querySelector('#ndc-daily-intelligence');if(!root)return;
-const $=id=>root.querySelector('#'+id),text=(id,v)=>{$(id).textContent=v};
-const labels={industry:'Industry & Engineering',environment:'Environment & Sustainability',human:'Human Development',career:'Career & Education'};
-const kinds={news:'Wawasan terkini',learning:'Materi edukasi',opportunity:'Peluang'};
-const dates=s=>new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(new Date(s+'T12:00:00+08:00'));
-const times=s=>new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'}).format(new Date(s))+' WITA';
-const el=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
-const motion=matchMedia('(prefers-reduced-motion: reduce)'),pointer=matchMedia('(hover:hover) and (pointer:fine)');
-const DURATION=5000;
-let data=null,index=0,cardIndex=0,read=new Set(),manualPause=motion.matches,hover=false,keyFocus=false,visible=true,elapsed=0,last=performance.now(),layer=-1;
-function restore(){try{const a=JSON.parse(localStorage.getItem('ndc.weekly.read.v3')||'[]');if(Array.isArray(a))read=new Set(a)}catch{}}
-restore();const entry=()=>data?.editions?.[index],card=()=>entry()?.cards?.[cardIndex];
-const link=(e,c)=>'./intelligence-article.html?edisi='+encodeURIComponent(e.date)+'&kategori='+encodeURIComponent(c.category);
+(()=>{"use strict";
+const root=document.getElementById("ndc-daily-intelligence"),$=id=>document.getElementById(id),text=(id,v)=>{$(id).textContent=v??""},base="./";
+const labels={industry:"Industry & Engineering",environment:"Environment & Sustainability",human:"Human Development",career:"Career & Education"},kinds={news:"Wawasan terkini",learning:"Materi edukasi",opportunity:"Peluang"},DURATION=8000;
+const dates=s=>new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Makassar"}).format(new Date(s+"T12:00:00+08:00"));
+const times=s=>new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Makassar"}).format(new Date(s))+" WITA";
+const motion=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover:hover) and (pointer:fine)");
+let data=null,index=0,cardIndex=0,read=new Set(),manualPause=motion.matches,hover=false,keyFocus=false,visible=true,elapsed=0,last=performance.now(),layer=-1,refreshing=false;
+const storageKey="ndc.media.v5.opened";try{const r=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(r))read=new Set(r)}catch{}
+const entry=()=>data?.editions?.[index],card=()=>entry()?.cards?.[cardIndex],key=()=>entry()?.date+"-"+card()?.category;
 const effective=()=>manualPause||hover||keyFocus||!visible||document.hidden;
-function syncPause(){
- const b=$('nmc-pause');b.setAttribute('aria-pressed',String(manualPause));b.setAttribute('aria-label',manualPause?'Lanjutkan rotasi otomatis':'Jeda rotasi otomatis');b.textContent=manualPause?'▶':'Ⅱ';
- root.classList.toggle('nmc-paused',effective());last=performance.now();
-}
-function syncRead(){const e=entry(),c=card();if(!e||!c)return;const yes=read.has(e.date+'-'+c.category);$('nmc-read').dataset.read=String(yes);text('nmc-read-status',yes?'✓ Sudah dibaca':'')}
-function resetTime(){elapsed=0;last=performance.now();$('nmc-timer-fill').style.setProperty('--progress','0')}
-function renderCard(announce=false){const e=entry(),c=card();if(!e||!c)return;
- const f=$('nmc-feature');f.dataset.active=c.category;const photos=[$('nmc-photo-a'),$('nmc-photo-b')];
- const old=layer;layer=layer===0?1:0;photos[layer].dataset.category=c.category;photos[layer].classList.add('on');if(old>=0)photos[old].classList.remove('on');
- $('nmc-photo-label').textContent='Ilustrasi kategori';text('nmc-category',labels[c.category]);text('nmc-kind',kinds[c.type]+' · '+c.tag);text('nmc-title',c.title);text('nmc-summary',c.summary);text('nmc-source',c.sourceName);text('nmc-source-date',c.sourceDate?dates(c.sourceDate):'');
- const op=c.type==='opportunity'&&c.deadline;$('nmc-deadline').hidden=!op;text('nmc-deadline',op?(Date.parse(c.deadline)>Date.now()?'Batas daftar: ':'Pendaftaran berakhir: ')+times(c.deadline):'');
- const a=$('nmc-read');a.href=link(e,c);a.setAttribute('aria-label','Baca selengkapnya: '+c.title);for(const b of root.querySelectorAll('[data-nmc-category]'))b.setAttribute('aria-pressed',String(b.dataset.nmcCategory===c.category));
- const copy=f.querySelector('.nmc-copy');copy.classList.remove('enter');void copy.offsetWidth;copy.classList.add('enter');syncRead();resetTime();if(announce)text('nmc-live',labels[c.category]+': '+c.title);
-}
-function render(){
- const e=entry();$('nmc-archive-row').hidden=!e||data.editions.length<2;$('ndi-edition-content').hidden=!e;$('ndi-empty').hidden=!!e;
- for(const b of root.querySelectorAll('[data-ndi-action]'))b.disabled=!e||(b.dataset.ndiAction==='prev'?index>=data.editions.length-1:index===0);
- if(!e){text('ndi-date','Belum ada edisi');text('ndi-date-type','');return}
- text('ndi-date',dates(e.date));text('ndi-date-type',e.date===data.trial.pilot?'Edisi awal':index===0?'Edisi terbaru':'Arsip edisi');cardIndex=0;renderCard();
-}
-async function refresh(){try{
- const r=await fetch('./ndc-weekly-content.json',{cache:'no-store'});if(!r.ok)throw Error('fetch');const next=await r.json();
- if(next.schemaVersion!==3||!Array.isArray(next.editions)||!next.trial?.dates||next.editions.some(e=>!Array.isArray(e.cards)||e.cards.length!==4||e.cards.some(c=>!labels[c.category])))throw Error('schema');
- const first=!data,change=data?.revision!==next.revision,selected=entry()?.date,wasLatest=index===0;
- if(data&&next.revision<data.revision){$('nmc-data-note').hidden=false;text('nmc-data-note','Koneksi data langsung tertunda. Edisi terbaru yang sudah dimuat dipertahankan.');return}
- data=next;
- if(change){const requested=first?new URLSearchParams(location.search).get('edisi'):null;index=first&&requested?Math.max(0,next.editions.findIndex(e=>e.date===requested)):wasLatest?0:Math.max(0,next.editions.findIndex(e=>e.date===selected));render()}
- $('nmc-data-note').hidden=true;text('nmc-data-note','');
- }catch{$('nmc-data-note').hidden=false;text('nmc-data-note','Data belum tersedia · edisi terakhir dipertahankan');if(!data)text('ndi-empty','Edisi belum dapat dimuat. Muat ulang halaman untuk mencoba lagi.')}}
-function choose(i,manual){if(!entry()||i<0)return;cardIndex=(i+4)%4;if(manual){manualPause=true;syncPause()}renderCard(manual)}
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='nmc-pause'){manualPause=!manualPause;resetTime();syncPause();return}
- if(!data)return;
- if(b.id==='nmc-prev'){choose(cardIndex-1+4,true);return}if(b.id==='nmc-next'){choose(cardIndex+1,true);return}
- if(b.dataset.nmcCategory){choose(entry()?.cards?.findIndex(c=>c.category===b.dataset.nmcCategory)??-1,true);return}
- if(b.dataset.ndiAction){const a=b.dataset.ndiAction;index=a==='today'?0:a==='prev'?Math.min(data.editions.length-1,index+1):Math.max(0,index-1);manualPause=true;syncPause();render()}
-});
-const area=$('ndi-edition-content');area.addEventListener('mouseenter',()=>{if(pointer.matches){hover=true;syncPause()}});area.addEventListener('mouseleave',()=>{hover=false;syncPause()});
-area.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button,a')){manualPause=true;syncPause()}});
-area.addEventListener('focusin',e=>{keyFocus=e.target.matches(':focus-visible');syncPause()});area.addEventListener('focusout',e=>{if(!area.contains(e.relatedTarget)){keyFocus=false;syncPause()}});
-document.addEventListener('visibilitychange',syncPause);motion.addEventListener('change',e=>{if(e.matches)manualPause=true;syncPause()});
-if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPause()},{threshold:.12}).observe(area);
-setInterval(()=>{const now=performance.now(),delta=Math.min(now-last,200);last=now;if(!card()||effective())return;elapsed+=delta;if(elapsed>=DURATION)choose(cardIndex+1,false);else $('nmc-timer-fill').style.setProperty('--progress',String(elapsed/DURATION))},100);
-window.addEventListener('pageshow',()=>{restore();syncRead()});window.addEventListener('storage',()=>{restore();syncRead()});
-syncPause();refresh();setInterval(refresh,60000);
+function syncPause(){const b=$("nmc-pause");b.setAttribute("aria-pressed",String(manualPause));b.setAttribute("aria-label",manualPause?"Lanjutkan rotasi otomatis":"Jeda rotasi otomatis");b.textContent=manualPause?"▶":"Ⅱ";root.classList.toggle("nmc-paused",effective());last=performance.now()}
+function resetTime(){elapsed=0;last=performance.now();$("nmc-timer-fill").style.setProperty("--progress","0")}
+function syncRead(){let marked=false;try{const a=JSON.parse(localStorage.getItem("ndc.weekly.read.v3")||"[]");marked=Array.isArray(a)&&a.includes(key())}catch{}const saved=read.has(key());text("nmc-read-status",marked?"✓ Sudah dibaca":saved?"✓ Sudah dibuka":"")}
+function renderCard(announce=false){const e=entry(),c=card();if(!e||!c)return;const f=$("nmc-feature");f.dataset.active=c.category;const photos=[$("nmc-photo-a"),$("nmc-photo-b")],old=layer;layer=layer===0?1:0;photos[layer].dataset.category=c.category;photos[layer].classList.remove("on");void photos[layer].offsetWidth;photos[layer].classList.add("on");if(old>=0)photos[old].classList.remove("on");
+text("nmc-category",labels[c.category]);text("nmc-kind",[kinds[c.type],c.tag].filter(Boolean).join(" · "));text("nmc-title",c.title);text("nmc-summary",c.summary);text("nmc-source",c.sourceName);text("nmc-source-date",c.sourceDate?dates(c.sourceDate):"");const op=c.type==="opportunity"&&c.deadline;$("nmc-deadline").hidden=!op;text("nmc-deadline",op?(Date.parse(c.deadline)>Date.now()?"Batas daftar: ":"Pendaftaran berakhir: ")+times(c.deadline):"");const a=$("nmc-read");a.href=base+"intelligence-article.html?edisi="+encodeURIComponent(e.date)+"&kategori="+encodeURIComponent(c.category);a.setAttribute("aria-label","Baca selengkapnya: "+c.title);root.querySelectorAll("[data-nmc-category]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.nmcCategory===c.category)));const copy=f.querySelector(".nmc-copy");copy.classList.remove("enter");void copy.offsetWidth;copy.classList.add("enter");syncRead();resetTime();if(announce)text("nmc-live",labels[c.category]+": "+c.title)}
+function render(){const e=entry();$("ndi-edition-content").hidden=!e;$("ndi-empty").hidden=!!e;$("nmc-archive-row").hidden=!e||data.editions.length<2;root.querySelectorAll("[data-ndi-action]").forEach(b=>b.disabled=!e||(b.dataset.ndiAction==="prev"?index>=data.editions.length-1:index===0));if(!e){text("ndi-date","Belum ada edisi");return}text("ndi-date",dates(e.date));text("ndi-date-type",e.date===data.trial?.pilot?"Edisi awal":index===0?"Edisi terbaru":"Arsip edisi");cardIndex=0;renderCard()}
+function valid(next){return next&&next.schemaVersion===3&&Number.isFinite(next.revision)&&Array.isArray(next.editions)&&next.editions.every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&Array.isArray(e.cards)&&e.cards.length===4&&new Set(e.cards.map(c=>c.category)).size===4&&e.cards.every(c=>Boolean(labels[c.category])&&typeof c.title==="string"&&typeof c.summary==="string"))}
+function load(next,first=false){if(!valid(next))throw Error("Format edisi tidak sesuai");if(data&&next.revision<data.revision)return false;const selected=entry()?.date,wasLatest=index===0,change=!data||data.revision!==next.revision;data=next;if(change){const requested=first?new URLSearchParams(location.search).get("edisi"):null;index=requested?Math.max(0,next.editions.findIndex(e=>e.date===requested)):wasLatest?0:Math.max(0,next.editions.findIndex(e=>e.date===selected));render()}return true}
+function choose(i,manual){if(!entry()||i<0)return;cardIndex=(i+entry().cards.length)%entry().cards.length;if(manual){manualPause=true;syncPause()}renderCard(manual)}
+async function refresh(manual=false){if(refreshing)return;refreshing=true;$("nmc-refresh").disabled=true;if(manual)text("nmc-data-note","Memeriksa data publik…");try{const r=await fetch(base+"ndc-weekly-content.json",{cache:"no-store",signal:typeof AbortSignal!=="undefined"&&AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!r.ok)throw Error("Respons data gagal");const next=await r.json();if(!load(next))throw Error("Edisi lebih lama");text("nmc-data-note","Data publik terverifikasi · pembaruan edisi terhubung")}catch{if(manual)text("nmc-data-note","Koneksi data publik tidak tersedia · edisi tersimpan tetap dapat dibaca");else text("nmc-data-note","Data edisi tersimpan · koneksi belum tersedia")}finally{refreshing=false;$("nmc-refresh").disabled=false}}
+root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="nmc-refresh"){refresh(true);return}if(b.id==="nmc-pause"){manualPause=!manualPause;resetTime();syncPause();return}if(!entry())return;if(b.id==="nmc-prev"){choose(cardIndex-1+4,true);return}if(b.id==="nmc-next"){choose(cardIndex+1,true);return}if(b.dataset.nmcCategory){choose(entry().cards.findIndex(c=>c.category===b.dataset.nmcCategory),true);return}if(b.dataset.ndiAction){index=b.dataset.ndiAction==="today"?0:b.dataset.ndiAction==="prev"?Math.min(data.editions.length-1,index+1):Math.max(0,index-1);manualPause=true;syncPause();render()}});
+$("nmc-read").addEventListener("click",()=>{if(!entry())return;read.add(key());try{localStorage.setItem(storageKey,JSON.stringify([...read]))}catch{}syncRead()});
+const area=$("ndi-edition-content"),feature=$("nmc-feature");area.addEventListener("mouseenter",()=>{if(fine.matches){hover=true;syncPause()}});area.addEventListener("mouseleave",()=>{hover=false;syncPause()});area.addEventListener("focusin",e=>{keyFocus=e.target.matches(":focus-visible");syncPause()});area.addEventListener("focusout",e=>{if(!area.contains(e.relatedTarget)){keyFocus=false;syncPause()}});area.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"&&!e.target.closest("button,a")){manualPause=true;syncPause()}});
+feature.addEventListener("pointermove",e=>{if(!fine.matches||motion.matches)return;const r=feature.getBoundingClientRect();feature.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");feature.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%")});feature.addEventListener("pointerleave",()=>{feature.style.removeProperty("--mx");feature.style.removeProperty("--my")});
+document.addEventListener("visibilitychange",syncPause);motion.addEventListener?.("change",e=>{if(e.matches)manualPause=true;syncPause()});if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPause()},{threshold:.12}).observe(area);
+setInterval(()=>{const now=performance.now(),delta=Math.min(now-last,200);last=now;if(!card()||effective())return;elapsed+=delta;if(elapsed>=DURATION)choose(cardIndex+1,false);else $("nmc-timer-fill").style.setProperty("--progress",String(elapsed/DURATION))},100);
+try{load(JSON.parse($("ndc-embedded-edition").textContent),true);text("nmc-data-note","Data edisi tersimpan · dapat dibaca offline")}catch{text("ndi-empty","Edisi belum dapat dimuat. Periksa edisi terbaru.")}
+window.addEventListener?.("pageshow",syncRead);window.addEventListener?.("storage",syncRead);
+syncPause();if(location.protocol==="http:"||location.protocol==="https:"){refresh();setInterval(()=>refresh(),60000)}
 })();
-
 </script>
 </body></html>
 
