@@ -5,7 +5,7 @@
 <title>NDC Virtual Industrial Tour | NDC Learning</title>
 <meta name="description" content="Jelajahi kawasan industri secara virtual bersama NDC Learning.">
 <link rel="icon" href="./ndc-logo.png">
-<link rel="stylesheet" href="./ndc-industrial-gateway-v1/gateway.css">
+<link rel="stylesheet" href="./ndc-industrial-gateway-v11/gateway.css">
 </head>
 <body>
 <a class="skip" href="#destinations">Lewati ke daftar kawasan industri</a>
@@ -17,35 +17,33 @@
  <section class="gateway" aria-labelledby="intro-title">
    <div class="hero-copy">
     <p class="eyebrow"><span></span> NDC Virtual Industrial Tour</p>
-    <h1 id="intro-title">Explore Industry.<br><em>Experience<br class="desktop-break"> Engineering.</em></h1>
+    <h1 id="intro-title">Explore Industry.<br><em>Experience Engineering.</em></h1>
     <p class="intro">Jelajahi fasilitas industri secara virtual, pahami perjalanan bahan baku hingga menjadi produk, dan hubungkan prosesnya dengan ilmu yang Anda pelajari.</p>
     <div class="stats" aria-label="Status kawasan industri"><div><strong id="total">06</strong><span>Kawasan industri</span></div><div><strong id="available">04</strong><span>Siap dikunjungi</span></div></div>
-    <a href="#destinations" class="primary">Jelajahi kawasan <span aria-hidden="true">↓</span></a>
+    <a href="#destinations" class="primary">Jelajahi kawasan</a>
    </div>
-   <div class="map-card" aria-labelledby="map-title">
-    <div class="map-head"><div><span class="map-kicker">PETA INTERAKTIF</span><h2 id="map-title">Industrial Gateway</h2></div><button type="button" class="motion-toggle" id="motion" aria-pressed="false"><span class="pause-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Jeda animasi</span></button></div>
-    <div class="map-scene" id="map-scene">
-      <div class="landscape" aria-hidden="true"></div><div class="map-shade" aria-hidden="true"></div>
-      <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="map-labels" id="pins" role="group" aria-label="Pilih fasilitas pada peta"></div>
-      <div class="illustration"><span aria-hidden="true">◈</span> Ilustrasi kawasan virtual</div>
-    </div>
-    <div class="selection" aria-live="polite" aria-atomic="true">
-      <div class="selection-info"><span id="selected-status" class="selected-status ready">Tersedia</span><h3 id="selected-name">NDC Oil Refinery</h3><p id="selected-description">Jelajahi proses pengolahan minyak mentah hingga menjadi produk energi bersama Arka.</p></div>
-      <div class="selection-actions"><a id="selected-visit" class="map-cta" href="./oil-refinery-v4/">Mulai kunjungan</a><button id="selected-unavailable" class="map-cta" type="button" disabled hidden>Dalam pengembangan</button><a id="selected-details" class="more" href="#oil-refinery">Lihat detail</a></div>
-    </div>
-   </div>
+   <figure class="immersive" id="immersive" aria-label="Ilustrasi pengalaman kunjungan industri virtual">
+     <div class="immersive-visual" id="immersive-visual">
+       <img class="immersive-image" src="./ndc-industrial-gateway-v11/industrial-immersive.webp" alt="Mahasiswa dan pemandu ber-APD mengamati peralatan industri serta hologram pembelajaran virtual." width="1672" height="941" fetchpriority="high">
+       <div class="visual-shade" aria-hidden="true"></div>
+       <div class="visual-light" aria-hidden="true"></div>
+       <div class="visual-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+       <div class="visual-corners" aria-hidden="true"></div>
+       <button type="button" class="motion-toggle" id="motion" aria-pressed="false"><span class="pause-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Jeda animasi</span></button>
+       <figcaption>Virtual Industrial Experience</figcaption>
+     </div>
+   </figure>
  </section>
  <section class="catalog" id="destinations" aria-labelledby="catalog-title">
    <div class="section-head"><div><h2 id="catalog-title">Pilih kawasan industri</h2><p id="catalog-summary">4 destinasi tersedia · 2 dalam pengembangan.</p></div><div class="filters" role="group" aria-label="Saring destinasi"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Semua</button><button type="button" class="filter" data-filter="ready" aria-pressed="false">Tersedia</button><button type="button" class="filter" data-filter="soon" aria-pressed="false">Coming Soon</button></div></div>
-   <div class="grid" id="catalog-grid"><article id="oil-refinery" class="tour ready" style="--x:0%;--y:15.2174%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D kilang minyak dengan kolom distilasi dan jaringan pipa"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC Oil Refinery</h3><p>Jelajahi proses pengolahan minyak mentah hingga menjadi produk energi bersama Arka.</p><div class="details"><span>10 zona</span><span>235 peralatan</span><span>Tur 3D</span></div><a class="cta" href="./oil-refinery-v4/">Mulai kunjungan virtual <span aria-hidden="true">→</span></a></div></article>
-<article id="lng-plant" class="tour ready" style="--x:50%;--y:15.2174%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D terminal LNG dan tangki kriogenik"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC LNG Plant</h3><p>Jelajahi pencairan gas alam dari bahan baku hingga pengiriman LNG di kawasan pesisir bersama Naira.</p><div class="details"><span>14 zona</span><span>185 peralatan</span><span>Tur 3D</span></div><a class="cta" href="./lng-plant-v2/">Mulai kunjungan virtual <span aria-hidden="true">→</span></a></div></article>
-<article id="petrochemical" class="tour ready" style="--x:100%;--y:15.2174%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D kompleks petrokimia dengan reaktor dan kolom proses"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC Petrochemical Complex</h3><p>Jelajahi alur etana dan propana hingga produk petrokimia bersama Naira.</p><div class="details"><span>12 zona</span><span>219 peralatan</span><span>Tur 3D</span></div><a class="cta" href="./petrochemical-complex/">Mulai kunjungan virtual <span aria-hidden="true">→</span></a></div></article>
-<article id="fertilizer" class="tour ready" style="--x:0%;--y:84.7826%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D pabrik amonia dan urea dengan silo dan fasilitas proses"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC Fertilizer Plant</h3><p>Ikuti perjalanan gas alam hingga pupuk amonia dan urea bersama Davin dan pekerja virtual.</p><div class="details"><span>20 zona</span><span>263 peralatan</span><span>50 pekerja virtual</span></div><a class="cta" href="./fertilizer-plant/">Mulai kunjungan virtual <span aria-hidden="true">→</span></a></div></article>
+   <div class="grid" id="catalog-grid"><article id="oil-refinery" class="tour ready" style="--x:0%;--y:15.2174%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D kilang minyak dengan kolom distilasi dan jaringan pipa"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC Oil Refinery</h3><p>Jelajahi proses pengolahan minyak mentah hingga menjadi produk energi bersama Arka.</p><div class="details"><span>10 zona</span><span>235 peralatan</span><span>Tur 3D</span></div><a class="cta" href="./oil-refinery-v4/">Mulai kunjungan virtual</a></div></article>
+<article id="lng-plant" class="tour ready" style="--x:50%;--y:15.2174%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D terminal LNG dan tangki kriogenik"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC LNG Plant</h3><p>Jelajahi pencairan gas alam dari bahan baku hingga pengiriman LNG di kawasan pesisir bersama Naira.</p><div class="details"><span>14 zona</span><span>185 peralatan</span><span>Tur 3D</span></div><a class="cta" href="./lng-plant-v2/">Mulai kunjungan virtual</a></div></article>
+<article id="petrochemical" class="tour ready" style="--x:100%;--y:15.2174%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D kompleks petrokimia dengan reaktor dan kolom proses"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC Petrochemical Complex</h3><p>Jelajahi alur etana dan propana hingga produk petrokimia bersama Naira.</p><div class="details"><span>12 zona</span><span>219 peralatan</span><span>Tur 3D</span></div><a class="cta" href="./petrochemical-complex/">Mulai kunjungan virtual</a></div></article>
+<article id="fertilizer" class="tour ready" style="--x:0%;--y:84.7826%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D pabrik amonia dan urea dengan silo dan fasilitas proses"></div><div class="scan" aria-hidden="true"></div><span class="status"><i aria-hidden="true"></i>Tersedia</span></div><div class="body"><h3>NDC Fertilizer Plant</h3><p>Ikuti perjalanan gas alam hingga pupuk amonia dan urea bersama Davin dan pekerja virtual.</p><div class="details"><span>20 zona</span><span>263 peralatan</span><span>50 pekerja virtual</span></div><a class="cta" href="./fertilizer-plant/">Mulai kunjungan virtual</a></div></article>
 <article id="wastewater" class="tour" style="--x:50%;--y:84.7826%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D instalasi pengolahan air limbah dengan kolam aerasi dan klarifier"></div><span class="status"><i aria-hidden="true"></i>Coming Soon</span></div><div class="body"><h3>NDC Wastewater Treatment Plant</h3><p>Telusuri pengolahan air limbah dan peran teknologi dalam menjaga lingkungan.</p><div class="details"><span>Pengolahan air &amp; lingkungan</span></div><button class="cta disabled" type="button" disabled>Coming Soon</button></div></article>
 <article id="power" class="tour" style="--x:100%;--y:84.7826%"><div class="media"><div class="scene" role="img" aria-label="Visual 3D pembangkit listrik dengan infrastruktur turbin dan gardu"></div><span class="status"><i aria-hidden="true"></i>Coming Soon</span></div><div class="body"><h3>NDC Power Plant</h3><p>Pahami konversi energi dan peralatan utama pada pembangkitan listrik.</p><div class="details"><span>Energi &amp; pembangkitan</span></div><button class="cta disabled" type="button" disabled>Coming Soon</button></div></article></div>
  </section>
 </main>
 <footer class="footer"><div class="wrap"><span>© 2027 NDC Learning · Learn. Prepare. Succeed.</span><span>Fasilitas virtual fiktif untuk pembelajaran. <a href="./index.html">NDC Career Academy</a></span></div></footer>
-<script src="./ndc-industrial-gateway-v1/gateway.js" defer></script>
+<script src="./ndc-industrial-gateway-v11/gateway.js" defer></script>
 </body></html>
