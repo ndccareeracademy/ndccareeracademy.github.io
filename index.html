@@ -521,28 +521,17 @@
 #ndc-daily-intelligence .nfw-edition{display:flex;flex-direction:column;gap:4px;align-items:flex-end;text-align:right;color:var(--nfw-muted);font-size:.875rem;line-height:1.4;flex:none}
 #ndc-daily-intelligence .nfw-date{display:flex;align-items:center;gap:8px;color:var(--nfw-ice);font-weight:700}
 #ndc-daily-intelligence .nfw-status-dot{width:8px;height:8px;background:#a2e6ff;border-radius:50%;box-shadow:0 0 12px #83d5ff77}
-#ndc-daily-intelligence .nfw-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid #577a959c;border-radius:17px;overflow:hidden;box-shadow:0 12px 38px #050d1880;background:linear-gradient(125deg,#142d45,#101e31);min-height:365px}
-#ndc-daily-intelligence .nfw-image{position:relative;isolation:isolate;min-height:340px;overflow:hidden;background:#193650}
-#ndc-daily-intelligence .nfw-image::before,#ndc-daily-intelligence .nfw-thumb::before{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-image:url("./industrial-tour-atlas.webp");background-size:300% 200%;background-position:0 0}
-#ndc-daily-intelligence .nfw-image[data-visual=environment]::before,#ndc-daily-intelligence [data-category=environment] .nfw-thumb::before{background-position:50% 100%}
-#ndc-daily-intelligence .nfw-image[data-visual=human]::before,#ndc-daily-intelligence [data-category=human] .nfw-thumb::before{background-image:url("./ndc-living-career-scenes.webp");background-size:200% 200%;background-position:0 100%}
-#ndc-daily-intelligence .nfw-image[data-visual=career]::before,#ndc-daily-intelligence [data-category=career] .nfw-thumb::before{background-image:url("./ndc-living-career-scenes.webp");background-size:200% 200%;background-position:100% 0}
-#ndc-daily-intelligence .nfw-image::before{animation:nfw-scale 10s ease-out both;transform-origin:center}
-#ndc-daily-intelligence .nfw-image-shade{position:absolute;inset:0;background:linear-gradient(180deg,#06152666 0%,transparent 35%,#071526de 100%);pointer-events:none}
-#ndc-daily-intelligence .nfw-image-label{position:absolute;left:16px;top:16px;border:1px solid #c1def870;background:#071b2dbb;padding:6px 10px;border-radius:6px;font-size:.8125rem;color:#e8f6ff}
-#ndc-daily-intelligence .nfw-image-footer{position:absolute;inset:auto 18px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#ndc-daily-intelligence .nfw-feature{display:grid;grid-template-columns:minmax(0,0.76fr) minmax(0,1.24fr);border:1px solid #577a959c;border-radius:17px;overflow:hidden;box-shadow:0 12px 38px #050d1880;background:linear-gradient(125deg,#142d45,#101e31);min-height:310px}
 #ndc-daily-intelligence #nfw-image-category{font-family:Georgia,serif;font-size:clamp(1.1rem,1.8vw,1.65rem);color:#fff;text-shadow:0 2px 10px #07131f;line-height:1.3;overflow-wrap:anywhere}
 #ndc-daily-intelligence .nfw-slide-controls{display:flex;gap:6px;flex:none}
 #ndc-daily-intelligence button{font-family:inherit;cursor:pointer}
 #ndc-daily-intelligence .nfw-slide-controls button,#ndc-daily-intelligence .nfw-archive button{border:1px solid #7696b0;background:#11263dca;color:#edf7ff;border-radius:9px;min-height:44px;min-width:44px;font-size:1.25rem;font-weight:650;padding:0 10px;line-height:1}
-#ndc-daily-intelligence .nfw-track{position:absolute;inset:auto 0 0;background:#b6d5ed35;height:3px}
-#ndc-daily-intelligence #nfw-track-fill{height:100%;width:0%;background:linear-gradient(90deg,#70b3e8,#d5f4ff)}
-#ndc-daily-intelligence .nfw-copy{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center;min-width:0;gap:14px}
+#ndc-daily-intelligence .nfw-copy{padding:clamp(18px,2.3vw,31px);display:flex;flex-direction:column;justify-content:center;min-width:0;gap:14px}
 #ndc-daily-intelligence .nfw-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;font-size:.875rem;color:var(--nfw-ice);font-weight:650;line-height:1.4}
 #ndc-daily-intelligence .nfw-separator{height:4px;width:4px;background:#91c5eb;border-radius:50%}
 #ndc-daily-intelligence #nfw-tag{color:var(--nfw-muted);font-weight:500}
-#ndc-daily-intelligence #nfw-title{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.8vw,2.65rem);letter-spacing:-.025em;line-height:1.15;margin:0;overflow-wrap:anywhere;color:#f5faff}
-#ndc-daily-intelligence #nfw-summary{font-size:1.0625rem;line-height:1.65;color:#d4e0ee;margin:0;overflow-wrap:anywhere}
+#ndc-daily-intelligence #nfw-title{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2.2rem);letter-spacing:-.025em;line-height:1.15;margin:0;overflow-wrap:anywhere;color:#f5faff}
+#ndc-daily-intelligence #nfw-summary{font-size:1rem;line-height:1.55;color:#d4e0ee;margin:0;overflow-wrap:anywhere}
 #ndc-daily-intelligence #nfw-deadline{font-size:.9rem;color:#d2edff;margin:0;line-height:1.45}
 #ndc-daily-intelligence .nfw-source-line{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:.875rem;line-height:1.45;color:#b9cada}
 #ndc-daily-intelligence .nfw-source-line a,#ndc-daily-intelligence .nfw-apply{color:var(--nfw-ice);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
@@ -554,7 +543,7 @@
 #ndc-daily-intelligence .nfw-detail{border-top:1px solid #527087;padding-top:13px;color:#d5e3ef;font-size:1rem;line-height:1.65}
 #ndc-daily-intelligence .nfw-detail p{margin:0 0 9px;overflow-wrap:anywhere}
 #ndc-daily-intelligence .nfw-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0}
-#ndc-daily-intelligence .nfw-category{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;position:relative;text-align:left;border:1px solid #49647c;background:#122439;color:var(--nfw-text);border-radius:11px;min-width:0;padding:10px;min-height:90px;transition:background .2s,border-color .2s}
+#ndc-daily-intelligence .nfw-category{display:grid;grid-template-columns:7px minmax(0,1fr);gap:10px;align-items:center;position:relative;text-align:left;border:1px solid #49647c;background:#122439;color:var(--nfw-text);border-radius:11px;min-width:0;padding:10px;min-height:78px;transition:background .2s,border-color .2s}
 #ndc-daily-intelligence .nfw-category[aria-pressed=true]{border-color:#a5d5f9;background:linear-gradient(125deg,#284c6b,#17314a);box-shadow:inset 0 0 0 1px #a5d5f94d}
 #ndc-daily-intelligence .nfw-thumb{display:block;position:relative;width:56px;height:56px;border-radius:7px;overflow:hidden;background:#34516a}
 #ndc-daily-intelligence .nfw-category-copy{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere;padding-right:3px}
@@ -574,26 +563,52 @@
 #ndc-daily-intelligence #ndi-editorial-roles>div{border:1px solid #46627b;border-radius:9px;padding:12px;background:#112538;overflow-wrap:anywhere}
 #ndc-daily-intelligence .nfw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ndc-daily-intelligence .nfw-enter .nfw-copy{animation:nfw-fade .36s ease-out both}
-#ndc-daily-intelligence .nfw-paused .nfw-image::before{animation-play-state:paused}
-@keyframes nfw-scale{from{transform:scale(1)}to{transform:scale(1.04)}}
 @keyframes nfw-fade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:960px){#ndc-daily-intelligence .nfw-categories{grid-template-columns:repeat(2,minmax(0,1fr))}#ndc-daily-intelligence .nfw-wrap{width:calc(100% - 40px)}}
-@media(max-width:720px){#ndc-daily-intelligence .nfw-wrap{width:calc(100% - 28px)}#ndc-daily-intelligence .nfw-header{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:15px}#ndc-daily-intelligence .nfw-edition{align-items:flex-start;text-align:left;flex:auto}#ndc-daily-intelligence .nfw-feature{grid-template-columns:minmax(0,1fr);min-height:0}#ndc-daily-intelligence .nfw-image{min-height:0;aspect-ratio:1.65}#ndc-daily-intelligence .nfw-image-footer{inset:auto 12px 12px;gap:8px}#ndc-daily-intelligence .nfw-copy{padding:20px;gap:12px}#ndc-daily-intelligence .nfw-categories{gap:8px}#ndc-daily-intelligence .nfw-category{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px;align-content:start}#ndc-daily-intelligence .nfw-thumb{width:100%;height:65px}#ndc-daily-intelligence .nfw-image-label{left:10px;top:10px}#ndc-daily-intelligence #ndi-editorial-roles{grid-template-columns:1fr}}
-@media(max-width:370px){#ndc-daily-intelligence .nfw-copy{padding:15px}#ndc-daily-intelligence .nfw-slide-controls{gap:3px}#ndc-daily-intelligence .nfw-slide-controls button{min-width:36px;padding:0 5px}#ndc-daily-intelligence .nfw-image-footer{inset:auto 8px 9px}#ndc-daily-intelligence .nfw-category-copy span{font-size:.875rem}}
 @media(prefers-reduced-motion:reduce){#ndc-daily-intelligence *,#ndc-daily-intelligence *::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#ndc-daily-intelligence .nexus-scene{position:relative;display:flex;flex-direction:column;min-width:0;min-height:310px;background:radial-gradient(ellipse at 50% 55%,#19405c 0,#0b2238 44%,#08182a 87%);border-right:1px solid #52758b60;overflow:hidden;isolation:isolate}
+#ndc-daily-intelligence .nexus-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(#8fc7f809 1px,transparent 1px),linear-gradient(90deg,#8fc7f809 1px,transparent 1px);background-size:25px 25px;pointer-events:none}
+#ndc-daily-intelligence .nexus-scene-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 4px;z-index:2;color:#c7e8ff;font-size:.68rem;font-weight:700;letter-spacing:.12em}
+#ndc-daily-intelligence #nfw-pause{background:#10273c;border:1px solid #60849e;color:#d8eaff;border-radius:7px;font-size:.76rem;letter-spacing:0;min-height:36px;padding:5px 9px;white-space:nowrap}
+#ndc-daily-intelligence .nexus-field{position:relative;flex:1;min-height:232px;isolation:isolate}
+#ndc-daily-intelligence #nexus-globe{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#ndc-daily-intelligence .nexus-node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:center;z-index:3;width:29%;max-width:144px;min-height:78px;text-align:center;padding:6px 4px;border:1px solid #4f7893;background:linear-gradient(145deg,#1d3b53e8,#0b2337ee);border-radius:11px;color:#c7ddf0;font-size:clamp(.66rem,.85vw,.79rem);font-weight:650;line-height:1.18;overflow-wrap:normal;transition:box-shadow .3s,border-color .3s,background .3s}
+#ndc-daily-intelligence .nexus-node[data-category=industry]{top:7%;left:3%;--node:#a9ddff}
+#ndc-daily-intelligence .nexus-node[data-category=environment]{top:7%;right:3%;--node:#a4e9cd}
+#ndc-daily-intelligence .nexus-node[data-category=human]{bottom:7%;left:3%;--node:#d4c1ff}
+#ndc-daily-intelligence .nexus-node[data-category=career]{bottom:7%;right:3%;--node:#ffe1a4}
+#ndc-daily-intelligence .nexus-symbol{font-size:1.52rem;line-height:1;color:var(--node);text-shadow:0 0 13px var(--node)}
+#ndc-daily-intelligence .nexus-node[aria-pressed=true]{border-color:var(--node);color:#fff;background:linear-gradient(145deg,#315975,#17374e);box-shadow:0 0 18px color-mix(in srgb,var(--node) 25%,transparent),inset 0 0 14px #8bcaff16}
+#ndc-daily-intelligence .nexus-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;color:#dbf5ff;font-weight:900;font-size:.83rem;letter-spacing:.23em;text-shadow:0 0 12px #78d1ff;background:#0a2137d9;border:1px solid #a3d9f788;border-radius:50%;width:51px;height:51px;display:grid;place-content:center;pointer-events:none;box-shadow:0 0 20px #69c5f55e}
+#ndc-daily-intelligence .nexus-core span{position:absolute;border-radius:50%;inset:-6px;border:1px solid #b3e6ff55;animation:nexusPulse 3s ease-out infinite}
+@keyframes nexusPulse{0%,100%{transform:scale(.95);opacity:.8}65%{transform:scale(1.24);opacity:.15}}
+#ndc-daily-intelligence .nexus-scene-foot{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px 13px;color:#b7cfdf;font-size:.76rem}
+#ndc-daily-intelligence .nexus-live-dot{width:6px;height:6px;border-radius:50%;background:#9be0ff;box-shadow:0 0 10px #9be0ff}
+#ndc-daily-intelligence .nfw-paused .nexus-core span{animation-play-state:paused}
+#ndc-daily-intelligence .nfw-thumb{width:5px;height:100%;min-height:30px;background:#7898b3;border-radius:3px}
+#ndc-daily-intelligence .nfw-category[data-category=environment] .nfw-thumb{background:#83c9b0}
+#ndc-daily-intelligence .nfw-category[data-category=human] .nfw-thumb{background:#b6a5ef}
+#ndc-daily-intelligence .nfw-category[data-category=career] .nfw-thumb{background:#d6b779}
+#ndc-daily-intelligence .nfw-category-copy strong{font-size:.76rem}
+#ndc-daily-intelligence .nfw-category-copy span{font-size:.83rem}
+@media(max-width:850px){#ndc-daily-intelligence .nfw-feature{grid-template-columns:minmax(0,1fr)}#ndc-daily-intelligence .nexus-scene{border-right:0;border-bottom:1px solid #52758b60;min-height:290px}#ndc-daily-intelligence .nexus-field{min-height:218px}#ndc-daily-intelligence .nexus-node{font-size:.79rem;max-width:155px}}
+@media(max-width:600px){#ndc-daily-intelligence .nfw-wrap{width:calc(100% - 28px)}#ndc-daily-intelligence .nfw-header{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}#ndc-daily-intelligence .nfw-edition{align-items:flex-start;text-align:left}#ndc-daily-intelligence .nfw-copy{padding:18px;gap:12px}#ndc-daily-intelligence .nexus-node{font-size:.68rem;width:30%;min-height:78px}#ndc-daily-intelligence .nfw-categories{gap:8px}#ndc-daily-intelligence .nfw-category{padding:8px;gap:7px;align-items:start}#ndc-daily-intelligence .nfw-category-copy span{font-size:.78rem}#ndc-daily-intelligence #ndi-editorial-roles{grid-template-columns:1fr}}
+@media(max-width:370px){#ndc-daily-intelligence .nfw-copy{padding:14px}#ndc-daily-intelligence .nexus-node{font-size:.63rem;width:31%}#ndc-daily-intelligence .nexus-scene-top{padding:10px;font-size:.62rem}}
+#ndc-daily-intelligence .nfw-archive button{border:1px solid #7696b0;background:#11263dca;color:#edf7ff;border-radius:8px;min-height:40px;min-width:40px;padding:0 10px;font-weight:650}
+#ndc-daily-intelligence{scroll-margin-top:90px}
 </style></head><body class="home-v09"><a class="skip" href="#main" data-local="main">Lewati ke konten</a><div class="preview-label"><strong>Preview internal V0.12</strong> · Belum menerima transaksi</div><header class="top"><div class="wrap nav"><a class="brand" href="./index.html" aria-label="NDC Career Academy Home"><span class="monogram">NDC</span><span class="brand-name">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a><button class="menu-toggle" id="ndcMenuToggle" type="button" aria-expanded="false" aria-controls="ndcNavlinks">Menu</button><nav class="navlinks" id="ndcNavlinks" aria-label="Navigasi utama"><a data-nav="home" class="active" aria-current="page" href="./index.html">Home</a><a data-nav="about" href="./about.html">Tentang Kami</a><div class="dropdown ndc-group" data-group="learning"><button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="learningPanel">NDC Learning<span class="caret" aria-hidden="true"></span></button><div class="dropdown-panel ndc-panel" id="learningPanel" hidden><div class="ndc-panel-heading"><strong>NDC Learning</strong><small>Pusat pembelajaran gratis</small></div><a class="ndc-nav-item" href="./library.html"><span class="nav-symbol book" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Digital Library</strong><small>Buku digital dan materi belajar</small></span></a><a class="ndc-nav-item" href="./virtual-industrial-tour.html"><span class="nav-symbol tour" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Virtual Industrial Tour</strong><small>Jelajahi dunia industri secara virtual</small></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol quiz" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Knowledge Challenge</strong><small>Kuis dan penguatan pengetahuan</small><span class="ndc-status">Dalam pengembangan</span></span></div></div></div><div class="dropdown ndc-group" data-group="career"><button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="careerPanel">NDC Career Academy<span class="caret" aria-hidden="true"></span></button><div class="dropdown-panel ndc-panel" id="careerPanel" hidden><div class="ndc-panel-heading"><strong>NDC Career Academy</strong><small>Pengembangan karier · Gratis & premium</small></div><a class="ndc-nav-item" href="./ai-consultant.html"><span class="nav-symbol engineer" aria-hidden="true"></span><span class="nav-copy"><strong>NDC AI Engineer</strong><small>Pembelajaran teknik dan industri</small></span></a><a class="ndc-nav-item" href="./interview.html"><span class="nav-symbol interview" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span></a><a class="ndc-nav-item" href="./career-consultant.html"><span class="nav-symbol consult" aria-hidden="true"></span><span class="nav-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span></a><a class="ndc-nav-item" href="./training-center.html"><span class="nav-symbol training" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol cv" aria-hidden="true"></span><span class="nav-copy"><strong>NDC CV & Resume Review</strong><small>Pengembangan CV dan resume</small><span class="ndc-status">Dalam pengembangan</span></span></div></div></div><a data-nav="contact" href="./contact.html">Virtual Office</a></nav><a class="btn primary nav-cta" href="./library.html">Mulai belajar →</a></div></header><main id="main" tabindex="-1">
-<section id="ndc-daily-intelligence" class="section dark" aria-labelledby="ndi-title" data-ndi-preview="true">
+<section id="ndc-daily-intelligence" class="section dark" aria-labelledby="ndi-title" data-nexus-version="3.0">
  <div class="wrap nfw-wrap">
   <header class="nfw-header">
-   <div class="nfw-heading"><h2 id="ndi-title">NDC Weekly <em>Intelligence.</em></h2><p>Wawasan industri, lingkungan, pengembangan diri, dan karier untuk minggu Anda.</p></div>
+   <div class="nfw-heading"><h2 id="ndi-title">NDC Living <em>Intelligence Nexus.</em></h2><p>Empat perspektif. Satu pusat wawasan mingguan.</p></div>
    <div class="nfw-edition"><span class="nfw-date"><span class="nfw-status-dot" aria-hidden="true"></span><span id="ndi-date">Memuat edisi…</span></span><span id="ndi-date-type"></span><span class="nfw-schedule">Setiap Senin · 06.00 WITA</span></div>
   </header>
   <div id="ndi-edition-content" hidden>
    <div class="nfw-feature" id="nfw-feature" data-category="industry">
-    <div class="nfw-image" id="nfw-image">
-     <span class="nfw-sr" id="nfw-visual-description">Ilustrasi kategori Industry &amp; Engineering</span><div class="nfw-image-shade"></div><span class="nfw-image-label">Ilustrasi kategori</span>
-     <div class="nfw-image-footer"><span id="nfw-image-category">Industry &amp; Engineering</span><div class="nfw-slide-controls"><button type="button" id="nfw-prev" aria-label="Kategori sebelumnya">‹</button><button type="button" id="nfw-pause" aria-pressed="false" aria-label="Jeda rotasi berita">Ⅱ</button><button type="button" id="nfw-next" aria-label="Kategori berikutnya">›</button></div></div>
-     <div class="nfw-track" aria-hidden="true"><div id="nfw-track-fill"></div></div>
+    <div class="nexus-scene" aria-label="Jaringan empat kategori pengetahuan">
+      <div class="nexus-scene-top"><span>NDC · NEXUS V3.0</span><button type="button" id="nfw-pause" aria-pressed="false" aria-label="Jeda animasi hologram">Ⅱ Jeda</button></div>
+      <div class="nexus-field"><canvas id="nexus-globe" aria-hidden="true"></canvas><button type="button" class="nexus-node" data-nfw-index="0" data-category="industry" aria-pressed="true"><span class="nexus-symbol" aria-hidden="true">▥</span><span>Industry &amp; Engineering</span></button><button type="button" class="nexus-node" data-nfw-index="1" data-category="environment" aria-pressed="false"><span class="nexus-symbol" aria-hidden="true">⌁</span><span>Environment &amp; Sustainability</span></button><button type="button" class="nexus-node" data-nfw-index="2" data-category="human" aria-pressed="false"><span class="nexus-symbol" aria-hidden="true">✧</span><span>Human Development</span></button><button type="button" class="nexus-node" data-nfw-index="3" data-category="career" aria-pressed="false"><span class="nexus-symbol" aria-hidden="true">▤</span><span>Career &amp; Education</span></button><div class="nexus-core" aria-hidden="true"><span></span>NDC</div></div>
+      <div class="nexus-scene-foot"><span class="nexus-live-dot"></span> Pilih pusat pengetahuan</div>
     </div>
     <article class="nfw-copy" aria-labelledby="nfw-title">
      <div class="nfw-kicker"><span id="nfw-category">Industry &amp; Engineering</span><span class="nfw-separator"></span><span id="nfw-tag"></span></div>
@@ -852,8 +867,8 @@ const kinds={news:'Wawasan terkini',learning:'Materi edukasi',opportunity:'Pelua
 const dateShort=s=>new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(new Date(s+'T12:00:00+08:00'));
 const dateTime=s=>new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'}).format(new Date(s))+' WITA';
 const media=matchMedia('(prefers-reduced-motion: reduce)');
-const interval=11000;
-let data=null,editionIndex=0,cardIndex=0,paused=media.matches,hover=false,focus=false,expanded=false,elapsed=0,priorTick=performance.now(),read=new Set();
+
+let data=null,editionIndex=0,cardIndex=0,paused=media.matches,expanded=false,read=new Set();
 try{const a=JSON.parse(localStorage.getItem('ndc.weekly.read.v3')||'[]');if(Array.isArray(a))read=new Set(a.filter(k=>typeof k==='string'))}catch{}
 const entry=()=>data?.editions?.[editionIndex];
 const card=()=>entry()?.cards?.[cardIndex];
@@ -864,17 +879,17 @@ function syncRead(){
  text('ndi-progress',e.cards.filter(x=>read.has(readKey(x))).length+' dari 4 konten dibaca');
 }
 function syncPause(){
- $('nfw-pause').setAttribute('aria-pressed',String(paused));$('nfw-pause').setAttribute('aria-label',paused?'Lanjutkan rotasi berita':'Jeda rotasi berita');text('nfw-pause',paused?'▶':'Ⅱ');
- root.classList.toggle('nfw-paused',paused||hover||focus||expanded||document.hidden);
+ $('nfw-pause').setAttribute('aria-pressed',String(paused));$('nfw-pause').setAttribute('aria-label',paused?'Lanjutkan animasi hologram':'Jeda animasi hologram');text('nfw-pause',paused?'▶ Gerak':'Ⅱ Jeda');
+ root.classList.toggle('nfw-paused',paused||document.hidden);
 }
 function detail(open){
  expanded=open;$('nfw-detail').hidden=!open;$('nfw-expand').setAttribute('aria-expanded',String(open));text('nfw-expand',open?'Tutup penjelasan':'Baca selengkapnya');syncPause();
 }
 function renderCard(announce=false){
- const c=card();if(!c)return;elapsed=0;priorTick=performance.now();detail(false);
- const feature=$('nfw-feature'),img=$('nfw-image');
- feature.dataset.category=c.category;img.dataset.visual=c.category;
- text('nfw-visual-description','Ilustrasi kategori '+labels[c.category]);text('nfw-image-category',labels[c.category]);
+ const c=card();if(!c)return;detail(false);
+ const feature=$('nfw-feature');
+ feature.dataset.category=c.category;
+
  text('nfw-category',labels[c.category]);text('nfw-tag',kinds[c.type]+' · '+c.tag);
  text('nfw-title',c.title);text('nfw-summary',c.summary);text('nfw-more',c.more);
  const source=$('nfw-source');source.href=c.sourceUrl;source.textContent='Sumber: '+c.sourceName;text('nfw-source-date',c.sourceDate?dateShort(c.sourceDate):'');
@@ -883,7 +898,7 @@ function renderCard(announce=false){
  apply.hidden=!active;if(active)apply.href=c.applicationUrl;else apply.removeAttribute('href');
  for(const b of root.querySelectorAll('[data-nfw-index]'))b.setAttribute('aria-pressed',String(Number(b.dataset.nfwIndex)===cardIndex));
  feature.classList.remove('nfw-enter');void feature.offsetWidth;feature.classList.add('nfw-enter');
- $('nfw-track-fill').style.width='0%';syncRead();if(announce)text('nfw-announcement',labels[c.category]+': '+c.title);
+ syncRead();if(announce)text('nfw-announcement',labels[c.category]+': '+c.title);
 }
 function renderEdition(){
  const e=entry();$('ndi-edition-content').hidden=!e;$('ndi-empty').hidden=!!e;
@@ -892,7 +907,7 @@ function renderEdition(){
  root.querySelector('[data-ndi-action="today"]').disabled=!e||editionIndex===0;
  if(!e){text('ndi-date','Belum ada edisi');text('ndi-date-type','');return}
  text('ndi-date',dateShort(e.date));text('ndi-date-type',e.date===data.trial.pilot?'Edisi pengujian awal':editionIndex===0?'Edisi terbaru':'Arsip edisi');
- for(const b of root.querySelectorAll('[data-nfw-index]')){const c=e.cards[Number(b.dataset.nfwIndex)];b.querySelector('[data-nfw-title]').textContent=c.title}
+ for(const b of root.querySelectorAll('[data-nfw-index]')){const c=e.cards[Number(b.dataset.nfwIndex)];const title=b.querySelector('[data-nfw-title]');if(title)title.textContent=c.title}
  renderCard();
 }
 function roles(){
@@ -918,14 +933,48 @@ root.addEventListener('click',e=>{
  else if(b.hasAttribute('data-nfw-index'))move(Number(b.dataset.nfwIndex));
  else if(b.dataset.ndiAction&&data){const a=b.dataset.ndiAction;editionIndex=a==='today'?0:a==='prev'?Math.min(data.editions.length-1,editionIndex+1):Math.max(0,editionIndex-1);cardIndex=0;renderEdition()}
 });
-root.addEventListener('mouseenter',()=>{hover=true;syncPause()});root.addEventListener('mouseleave',()=>{hover=false;syncPause()});
-root.addEventListener('focusin',()=>{focus=true;syncPause()});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focus=false;syncPause()}});
 document.addEventListener('visibilitychange',syncPause);
 media.addEventListener('change',e=>{if(e.matches){paused=true;syncPause()}});
-setInterval(()=>{const now=performance.now(),delta=Math.min(now-priorTick,300);priorTick=now;if(!card()||paused||hover||focus||expanded||document.hidden)return;elapsed+=delta;if(elapsed>=interval)move(cardIndex+1,false);else $('nfw-track-fill').style.width=100*elapsed/interval+'%'},150);
+
+// Project a rotating 3D sphere onto a lightweight canvas. The globe is schematic.
+const canvas=$('nexus-globe'),ctx=canvas.getContext('2d');
+if(ctx){
+const land=[
+[[-168,68],[-135,72],[-105,72],[-78,57],[-55,47],[-80,25],[-98,17],[-118,30],[-135,48]],
+[[-81,10],[-62,12],[-35,-6],[-45,-24],[-58,-55],[-72,-40],[-80,-10]],
+[[-11,36],[0,61],[28,72],[55,70],[75,56],[120,74],[170,62],[145,43],[120,20],[104,8],[85,19],[73,8],[58,28],[40,35],[30,44],[14,38]],
+[[-17,34],[20,37],[43,12],[50,-15],[32,-35],[16,-34],[0,-12]],
+[[111,-11],[134,-10],[155,-25],[149,-41],[115,-35]],
+[[-55,82],[-25,78],[-20,63],[-45,60],[-62,72]]
+];
+function inside(x,y,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [a,b]=poly[i],[c,d]=poly[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)yes=!yes}return yes}
+const dots=[];for(let lat=-82;lat<=82;lat+=4.2){for(let lon=-180;lon<180;lon+=4.8/Math.max(.21,Math.cos(lat*Math.PI/180))){if(land.some(p=>inside(lon,lat,p)))dots.push([lon,lat]);}}
+let W=1,H=1,angle=.42,last=0,visible=true;
+const pal={industry:'#a9ddff',environment:'#a4e9cd',human:'#d4c1ff',career:'#ffe1a4'};
+function resize(){const b=canvas.getBoundingClientRect();W=b.width;H=b.height;let d=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0);draw(0)}
+function project(lon,lat,R,cx,cy){let a=lon*Math.PI/180+angle,b=lat*Math.PI/180;let x=Math.sin(a)*Math.cos(b),y=Math.sin(b),z=Math.cos(a)*Math.cos(b);let yy=y*.94-z*.342,zz=y*.342+z*.94;return [cx+x*R,cy-yy*R,zz]}
+function draw(t){
+if(W<2||H<2)return;
+const cx=W/2,cy=H/2,R=Math.min(W*.238,H*.425),active=$('nfw-feature').dataset.category||'industry';
+ctx.clearRect(0,0,W,H);
+const halo=ctx.createRadialGradient(cx,cy,R*.16,cx,cy,R*1.55);halo.addColorStop(0,'#2b739e30');halo.addColorStop(.65,'#72d5ff16');halo.addColorStop(1,'#72d5ff00');ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+for(let i=0;i<4;i++){let x=i%2?W*.82:W*.18,y=i<2?H*.24:H*.76;const cat=Object.keys(pal)[i],selected=cat===active;ctx.strokeStyle=selected?pal[cat]:'#47769170';ctx.lineWidth=selected?1.8:1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+(x-cx)*.63,y);ctx.lineTo(x,y);ctx.stroke();if(selected){let u=(t/1550)%1;ctx.fillStyle=pal[cat];ctx.shadowBlur=10;ctx.shadowColor=pal[cat];ctx.beginPath();ctx.arc(cx+(x-cx)*u,cy+(y-cy)*u,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}}
+ctx.strokeStyle='#9fdcff45';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,R*1.19,R*1.19,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([2,5]);ctx.beginPath();ctx.arc(cx,cy,R*1.29,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#0c2b43';ctx.strokeStyle='#9ce4ff';ctx.shadowColor='#65bbef';ctx.shadowBlur=15;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+function curve(points){for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i];if(a[2]<0||b[2]<0)continue;ctx.strokeStyle='rgba(123,207,250,'+(.14+.20*b[2])+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}
+for(let lat=-60;lat<=60;lat+=30){let p=[];for(let lon=-180;lon<=180;lon+=4)p.push(project(lon,lat,R,cx,cy));curve(p)}
+for(let lon=-180;lon<180;lon+=30){let p=[];for(let lat=-90;lat<=90;lat+=4)p.push(project(lon,lat,R,cx,cy));curve(p)}
+for(const [lon,lat] of dots){let [x,y,z]=project(lon,lat,R,cx,cy);if(z<=0)continue;ctx.fillStyle='rgba(159,226,255,'+(.22+z*.72)+')';ctx.beginPath();ctx.arc(x,y,Math.max(.55,R*.009)*(.7+z*.5),0,Math.PI*2);ctx.fill()}
+ctx.strokeStyle='#8ddeff65';ctx.beginPath();ctx.ellipse(cx,cy,R*1.55,R*.25,-.32,0,Math.PI*2);ctx.stroke();
+for(let i=0;i<3;i++){let a=t/2100+i*2.094;let x=Math.cos(a)*R*1.55,y=Math.sin(a)*R*.25;ctx.fillStyle='#d5f6ff';ctx.beginPath();ctx.arc(cx+x*Math.cos(-.32)-y*Math.sin(-.32),cy+x*Math.sin(-.32)+y*Math.cos(-.32),1.8,0,Math.PI*2);ctx.fill()}
+}
+let elapsedScene=0;
+function frame(now){if(now-last>=33){if(!paused&&!document.hidden&&visible){let delta=last?Math.min(now-last,100):0;angle+=delta*.00015;elapsedScene+=delta;draw(elapsedScene)}last=now}requestAnimationFrame(frame)}
+new ResizeObserver(resize).observe(canvas);new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(canvas);root.addEventListener('click',()=>draw(elapsedScene));resize();requestAnimationFrame(frame);
+}
+
 syncPause();refresh();setInterval(refresh,60000);
 })();
-
 </script>
 </body></html>
 
