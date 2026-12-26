@@ -440,93 +440,145 @@
 .top #learningPanel .ndc-discovery-items{padding:5px 0 0 8px;min-width:0;border-left:1px solid #6a9ccb40;margin:4px 0 0 8px}
 @media(max-width:1250px){.top #learningPanel{max-height:none;overflow:visible;overscroll-behavior:auto}.top #learningPanel .ndc-learning-discovery>summary{min-height:60px}}
 @media(max-width:360px){.top #learningPanel .ndc-discovery-items{padding-left:4px;margin-left:4px}}
-</style><style id="ndc-living-career-journey-v1">
-/* NDC Living Career Journey V1.0 — exclusively scoped */
-.home-v09 #ndc-career-journey {position:relative;isolation:isolate;padding:46px 0 44px;background:radial-gradient(ellipse at 50% -20%,#244c6b91,transparent 67%),linear-gradient(155deg,#142c46,#0b192b 84%);color:#edf6ff}
-#ndc-career-journey .lcj-wrap{max-width:960px}
-#ndc-career-journey .lcj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:23px}
-#ndc-career-journey .lcj-intro{min-width:0}
-#ndc-career-journey .lcj-head .eyebrow{color:#abd9f9}
-#ndc-career-journey .lcj-head h2{font-family:inherit;font-size:clamp(29px,3.2vw,38px);font-weight:650;line-height:1.15;color:#f1f7ff;letter-spacing:-.8px;margin:9px 0 9px;overflow-wrap:break-word}
-#ndc-career-journey .lcj-head h2 em{font-style:normal;color:#a8d9ff}
-#ndc-career-journey .lcj-head p{max-width:640px;font-size:15px;line-height:1.58;margin:0;color:#c5d8e9}
-#ndc-career-journey .lcj-motion{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:8px;border:1px solid #507a9c;border-radius:9px;background:#193b58a0;color:#e1f3ff;padding:9px 12px;min-height:40px;font-family:inherit;font-size:13px;cursor:pointer}
-#ndc-career-journey .lcj-motion[hidden],#ndc-career-journey .lcj-panel[hidden]{display:none!important}
-#ndc-career-journey .lcj-motion-symbol{width:13px;height:13px;border-left:4px solid #b9e6ff;border-right:4px solid #b9e6ff}
-#ndc-career-journey.is-paused .lcj-motion-symbol{border:0;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid #b9e6ff}
-#ndc-career-journey .lcj-rail{height:22px;margin:0 16.1% 10px;display:flex;justify-content:space-between;align-items:center;position:relative}
-#ndc-career-journey .lcj-rail:before{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,#7bd9ff,#436d94,#f1d7a0);box-shadow:0 0 11px #80dcff66}
-#ndc-career-journey .lcj-rail i{width:11px;height:11px;background:#b5eaff;border:2px solid #284e70;border-radius:50%;box-shadow:0 0 10px #78ddff;z-index:2}
-#ndc-career-journey .lcj-rail i:last-child{background:#f2ddb2;box-shadow:0 0 10px #e4bd6c99}
-#ndc-career-journey .lcj-beam{position:absolute;z-index:3;width:9px;height:9px;border-radius:50%;top:6px;left:0;background:#e9fcff;box-shadow:0 0 6px 1px #fff,0 0 18px 6px #5bcbff;animation:lcj-flow 5s ease-in-out infinite;pointer-events:none}
-@keyframes lcj-flow {0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
-#ndc-career-journey .lcj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;isolation:isolate}
-#ndc-career-journey .lcj-card{position:relative;display:flex;flex-direction:column;text-align:left;min-width:0;padding:0;border:1px solid #86b8e15c;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#234463,#132b45 70%,#0f2138);color:#e9f5ff;box-shadow:0 7px 17px #0004;cursor:pointer;transition:transform .24s ease,border-color .24s,box-shadow .24s;font-family:inherit;--lcj-accent:#a9dfff}
-#ndc-career-journey .lcj-card[data-lcj-stage="succeed"]{--lcj-accent:#e8d5a9}
-#ndc-career-journey .lcj-card.is-active{border-color:#a5ddff;box-shadow:0 0 0 1px #7fd8ff55,0 8px 20px #0006,0 0 25px #60baff22}
-#ndc-career-journey .lcj-photo{display:block;position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;border-bottom:1px solid #86b8e150;background:#1b3856}
-#ndc-career-journey .lcj-photo>span{position:absolute;inset:0;display:block;background:url('./ndc-living-career-scenes.webp') no-repeat;background-size:200% 200%;transition:transform .5s cubic-bezier(.2,.7,.3,1);transform:scale(1.001)}
-#ndc-career-journey .lcj-photo-learn>span{background-position:0 0}
-#ndc-career-journey .lcj-photo-prepare>span{background-position:100% 0}
-#ndc-career-journey .lcj-photo-succeed>span{background-position:0 100%}
-#ndc-career-journey .lcj-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#10233765);pointer-events:none}
-#ndc-career-journey .lcj-card.is-active .lcj-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#b1e9ff30 48%,transparent 64%);z-index:2;transform:translateX(-110%);animation:lcj-sweep 7s ease-in-out infinite;pointer-events:none}
-@keyframes lcj-sweep{0%,65%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
-#ndc-career-journey .lcj-card-copy{display:flex;flex-direction:column;flex:1;gap:4px;padding:14px 16px 16px;width:100%;min-width:0}
-#ndc-career-journey .lcj-stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-#ndc-career-journey .lcj-stage-head strong{color:var(--lcj-accent);font-family:inherit;font-size:clamp(25px,2.5vw,32px);font-weight:700;line-height:1.07;letter-spacing:-.6px}
-#ndc-career-journey .lcj-selection{display:inline-block;flex:none;width:17px;height:17px;border:1px solid #79a8ca;border-radius:50%;background:#18334d}
-#ndc-career-journey .is-active .lcj-selection{background:#91dcff;border:4px solid #234763;box-shadow:0 0 0 1px #a0dcff,0 0 12px #7fcbff66}
-#ndc-career-journey .lcj-sub{font-size:13px;font-weight:650;line-height:1.4;color:#e6f2ff}
-#ndc-career-journey .lcj-description{font-size:14px;line-height:1.5;color:#bcd1e4;overflow-wrap:break-word}
-#ndc-career-journey .lcj-recommend{margin-top:19px;padding:17px 18px;border-radius:12px;border:1px solid #79b9ee50;background:linear-gradient(105deg,#1e425f8a,#112a43);box-shadow:inset 0 1px 0 #bce8ff13}
-#ndc-career-journey .lcj-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:20px}
-#ndc-career-journey .lcj-panel h3{font-family:inherit;font-size:17px;font-weight:650;line-height:1.35;margin:0 0 4px;color:#e9f5ff}
-#ndc-career-journey .lcj-panel p{font-size:13px;line-height:1.5;margin:0;color:#bdd0e3}
-#ndc-career-journey .lcj-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#ndc-career-journey .lcj-products a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:44px;padding:10px 11px;border:1px solid #7cbde772;border-radius:8px;background:linear-gradient(145deg,#305c83,#214362);color:#f4faff;font-size:13px;font-weight:650;line-height:1.35;text-decoration:none;transition:background .2s,border-color .2s}
-#ndc-career-journey .lcj-products a>span:first-child{min-width:0;overflow-wrap:break-word}
-#ndc-career-journey .lcj-link-icon{flex:none;color:#bceaff}
-#ndc-career-journey .lcj-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;font-size:13px;line-height:1.4;color:#b8cde1}
-#ndc-career-journey .lcj-footer>span{color:#a3c8e5;font-weight:650}
-#ndc-career-journey .lcj-footer a{color:#d5eaff;text-decoration:none;padding:7px 0;white-space:normal}
-#ndc-career-journey :is(button,a):focus-visible{outline:2px solid #d0ecff;outline-offset:3px}
-@media(hover:hover) and (pointer:fine){
- #ndc-career-journey .lcj-card:hover{transform:translateY(-4px);border-color:#a8e0ff;box-shadow:0 12px 24px #0006,0 0 18px #70caff30}
- #ndc-career-journey .lcj-card:hover .lcj-photo>span{transform:scale(1.035)}
- #ndc-career-journey .lcj-products a:hover,#ndc-career-journey .lcj-motion:hover{background:#365f86;border-color:#b8e6ff}
-}
-#ndc-career-journey.is-paused .lcj-beam,#ndc-career-journey.is-paused .lcj-card .lcj-photo:before,#ndc-career-journey.is-offscreen .lcj-beam,#ndc-career-journey.is-offscreen .lcj-card .lcj-photo:before{animation-play-state:paused}
-@media(max-width:760px){
- .home-v09 #ndc-career-journey{padding:35px 0}
- #ndc-career-journey .lcj-head{gap:12px;margin-bottom:17px;flex-wrap:wrap}
- #ndc-career-journey .lcj-head p{font-size:14px}
- #ndc-career-journey .lcj-grid{gap:10px}
- #ndc-career-journey .lcj-card-copy{padding:12px}
- #ndc-career-journey .lcj-panel{grid-template-columns:1fr;gap:12px}
-}
-@media(max-width:599px){
- #ndc-career-journey .lcj-head h2{font-size:clamp(26px,6vw,32px)}
- #ndc-career-journey .lcj-motion{min-height:40px;padding:8px 10px}
- #ndc-career-journey .lcj-rail{margin:0 5% 9px;height:16px}
- #ndc-career-journey .lcj-beam{top:3px}
- #ndc-career-journey .lcj-grid{grid-template-columns:1fr;gap:11px}
- #ndc-career-journey .lcj-card{display:grid;grid-template-columns:35% minmax(0,1fr);gap:0;align-items:center}
- #ndc-career-journey .lcj-photo{margin:7px 0 7px 7px;width:calc(100% - 7px);aspect-ratio:1.25;border:0;border-radius:7px}
- #ndc-career-journey .lcj-photo>span{width:160%;left:-30%;right:auto}
- #ndc-career-journey .lcj-stage-head strong{font-size:25px}
- #ndc-career-journey .lcj-card-copy{padding:12px 10px;gap:3px}
- #ndc-career-journey .lcj-description{font-size:13px}
- #ndc-career-journey .lcj-sub{font-size:12px}
- #ndc-career-journey .lcj-recommend{margin-top:14px;padding:13px}
- #ndc-career-journey .lcj-products{grid-template-columns:1fr;gap:7px}
- #ndc-career-journey .lcj-footer{margin-top:13px;font-size:12px}
-}
-@media(prefers-reduced-motion:reduce){
- #ndc-career-journey .lcj-beam,#ndc-career-journey .lcj-photo:before{display:none!important;animation:none!important}
- #ndc-career-journey .lcj-motion{display:none!important}
- #ndc-career-journey .lcj-card,#ndc-career-journey .lcj-products a,#ndc-career-journey .lcj-photo>span{transition:none!important;transform:none!important}
-}
+</style><style id="ndc-living-career-journey-v2">
+/* NDC Living Career Journey V2.0 Rev.01 — component scoped */
+.home-v09 #ndc-career-journey{color-scheme:dark;--bg:#091526;--ink:#edf5ff;--muted:#adbed2;--accent:#a6d7ff;--atlas:url("./ndc-living-career-scenes.webp");--future:url("./ndc-future-career-gateway.webp");--navy:#10243a;font:15px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 63% 0,#25426370,transparent 50%),linear-gradient(145deg,#14263e,#0b1b2e 62%,#112b40);color:var(--ink);scroll-margin-top:95px}
+#ndc-career-journey *{box-sizing:border-box}
+#ndc-career-journey button,#ndc-career-journey a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ndc-career-journey button{cursor:pointer}
+#ndc-career-journey a{text-decoration:none}
+#ndc-career-journey button:focus-visible,#ndc-career-journey a:focus-visible{outline:2px solid #c9edff;outline-offset:4px}
+#ndc-career-journey [hidden]{display:none!important}
+#ndc-career-journey .lcj2-wrap{width:min(1190px,calc(100% - 64px));margin-inline:auto}
+.home-v09 #ndc-career-journey{padding:clamp(28px,4vw,51px) 0 30px;position:relative;isolation:isolate;overflow:hidden;--position:16.666%}
+#ndc-career-journey[data-stage=prepare]{--accent:#a6e5df;--position:50%}
+#ndc-career-journey[data-stage=succeed]{--accent:#eed19a;--position:83.333%}
+#ndc-career-journey .lcj2-journey-light{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at var(--position) 27%,#83b8fa16,transparent 48%);transition:background .7s}
+#ndc-career-journey .lcj2-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:24px}
+#ndc-career-journey .lcj2-eyebrow{font-size:11px;font-weight:650;letter-spacing:.14em;color:#b7cee6;text-transform:uppercase;display:flex;gap:9px;align-items:center;margin-bottom:10px}
+#ndc-career-journey .lcj2-eyebrow:before{content:"";width:28px;height:1px;background:#b9d7f6;box-shadow:0 0 12px #8ed0ff}
+#ndc-career-journey .lcj2-heading h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,4vw,56px);font-weight:400;letter-spacing:-.05em;line-height:1.06}
+#ndc-career-journey .lcj2-heading h2 em{font-style:normal;color:#b4d9ff}
+#ndc-career-journey .lcj2-heading p{margin:11px 0 0;font-size:15px;max-width:670px;line-height:1.55;color:#bdccdc}
+#ndc-career-journey .lcj2-actions{display:flex;gap:7px;flex:none}
+#ndc-career-journey .lcj2-action{font-size:12px;min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid #749ab67d;background:#203951;color:#ddedfb;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#ndc-career-journey .lcj2-action:hover{background:#33546d}
+#ndc-career-journey .lcj2-action[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#ndc-career-journey .lcj2-action .lcj2-symbol{width:17px;text-align:center;font-size:14px}
+#ndc-career-journey .lcj2-route{position:relative;height:26px;margin:4px 0 11px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
+#ndc-career-journey .lcj2-route::before{content:"";position:absolute;left:16.666%;right:16.666%;top:50%;height:2px;background:#698bab3b;transform:translateY(-50%)}
+#ndc-career-journey .lcj2-route .lcj2-trail{position:absolute;left:16.666%;width:calc(var(--position) - 16.666%);height:2px;top:50%;transform:translateY(-50%);background:linear-gradient(90deg,#98bdff,#a4e5d8,#f4d49a);box-shadow:0 0 15px #a8d7fda6;transition:width .65s cubic-bezier(.22,.8,.22,1)}
+#ndc-career-journey .lcj2-route .lcj2-pulse{position:absolute;top:50%;left:var(--position);width:18px;height:18px;border:1px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 18px var(--accent);transition:left .65s cubic-bezier(.22,.8,.22,1);animation:lcj2-pulse 2.8s ease-out infinite}
+#ndc-career-journey .lcj2-route i{position:relative;justify-self:center;width:9px;height:9px;border:1px solid #8ca5bf;border-radius:50%;background:#16304a;z-index:1}
+#ndc-career-journey .lcj2-route i.lcj2-current{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px var(--accent)}
+#ndc-career-journey .lcj2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#ndc-career-journey .lcj2-stage{--card:#a6d7ff;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;isolation:isolate;overflow:hidden;min-width:0;text-align:left;border:1px solid #6b89a259;border-radius:15px;background:linear-gradient(145deg,#1d344b,#11253a 72%);padding:0;display:flex;flex-direction:column;transition:border-color .35s,box-shadow .35s,transform .3s;transform:perspective(950px) rotateX(var(--rx)) rotateY(var(--ry));box-shadow:0 10px 28px #020b1666;color:var(--ink)}
+#ndc-career-journey .lcj2-stage[data-id=prepare]{--card:#a6e5df}
+#ndc-career-journey .lcj2-stage[data-id=succeed]{--card:#eed19a}
+#ndc-career-journey .lcj2-stage:hover{border-color:var(--card);box-shadow:0 14px 30px #030d1c75}
+#ndc-career-journey .lcj2-stage[aria-selected=true]{border-color:var(--card);box-shadow:0 14px 30px #030b1766,0 0 20px color-mix(in srgb,var(--card) 20%,transparent)}
+#ndc-career-journey .lcj2-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--mx) var(--my),#a8d9ff14,transparent 58%);pointer-events:none;z-index:3}
+#ndc-career-journey .lcj2-scene{position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:1.86;background:#18334d;border-bottom:1px solid #7c99b45c;container-type:size}
+#ndc-career-journey .lcj2-scene::before{content:"";position:absolute;inset:0;background-image:var(--atlas);background-repeat:no-repeat;background-size:200% 200%;background-position:0 0;transform:scale(1.025);filter:saturate(.95);transition:filter .35s}
+#ndc-career-journey .lcj2-stage[data-id=prepare] .lcj2-scene::before{background-position:100% 0}
+#ndc-career-journey .lcj2-stage[data-id=succeed] .lcj2-scene::before{background-image:var(--future);background-size:cover;background-position:50% 48%}
+#ndc-career-journey .lcj2-stage[aria-selected=true] .lcj2-scene::before{animation:lcj2-scene-motion 11s ease-in-out infinite alternate;filter:saturate(1.07)}
+#ndc-career-journey .lcj2-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07172cbd,transparent 31%),linear-gradient(145deg,#081d2e1c,transparent 50%);pointer-events:none}
+#ndc-career-journey .lcj2-scene .lcj2-glint{position:absolute;z-index:2;inset:0;background:linear-gradient(112deg,transparent 30%,#d0eaff16 47%,transparent 64%);transform:translateX(-130%);pointer-events:none}
+#ndc-career-journey .lcj2-stage[aria-selected=true] .lcj2-glint{animation:lcj2-glint 6.5s ease-in-out infinite}
+#ndc-career-journey .lcj2-scene .lcj2-corner{position:absolute;z-index:3;left:12px;top:12px;width:16px;height:16px;border-left:1px solid #edf8fbc0;border-top:1px solid #edf8fbc0;border-radius:3px 0 0 0}
+#ndc-career-journey .lcj2-scene .lcj2-corner:last-child{left:auto;top:auto;right:12px;bottom:12px;border:0;border-right:1px solid #edf8fbc0;border-bottom:1px solid #edf8fbc0;border-radius:0 0 3px 0}
+@supports(width:1cqw) and (container-type:size){#ndc-career-journey .lcj2-scene::before{--tile-w:max(100cqw,calc(100cqh*2));--tile-h:calc(var(--tile-w)/2);--x:calc((100cqw - var(--tile-w))/2);--y:calc((100cqh - var(--tile-h))/2);background-size:calc(var(--tile-w)*2) calc(var(--tile-h)*2);background-position:var(--x) var(--y)}
+#ndc-career-journey .lcj2-stage[data-id=prepare] .lcj2-scene::before{background-position:calc(var(--x) - var(--tile-w)) var(--y)}
+#ndc-career-journey .lcj2-stage[data-id=succeed] .lcj2-scene::before{background-size:cover;background-position:center 48%}}
+#ndc-career-journey .lcj2-stage-copy{padding:17px 18px 18px;display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;position:relative}
+#ndc-career-journey .lcj2-stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ndc-career-journey .lcj2-stage-head strong{font-size:clamp(26px,3vw,39px);line-height:1.15;font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--card);letter-spacing:-.035em}
+#ndc-career-journey .lcj2-indicator{width:26px;height:26px;border:1px solid #6a8aa98c;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#b4cbe0;flex:none;transition:background .2s,color .2s}
+#ndc-career-journey .lcj2-stage[aria-selected=true] .lcj2-indicator{background:var(--card);border-color:var(--card);color:#122a40}
+#ndc-career-journey .lcj2-subtitle{font-size:15px;font-weight:650;color:#e5effa}
+#ndc-career-journey .lcj2-desc{font-size:13px;color:#b1c4d7;line-height:1.46;overflow-wrap:anywhere}
+#ndc-career-journey .lcj2-detail-shell{position:relative;margin-top:17px;border:1px solid #7493af65;border-radius:14px;background:linear-gradient(145deg,#1d354bce,#11253be6);overflow:hidden;box-shadow:0 12px 24px #020d1a50}
+#ndc-career-journey .lcj2-detail-shell::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),#7a9abc16 80%);opacity:.8}
+#ndc-career-journey .lcj2-panel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr);gap:20px;padding:20px;align-items:center;min-height:140px}
+#ndc-career-journey .lcj2-panel.lcj2-in{animation:lcj2-panel-in .5s cubic-bezier(.2,.7,.3,1) both}
+#ndc-career-journey .lcj2-panel h3{margin:0 0 5px;font:400 clamp(21px,2.1vw,30px)/1.17 Georgia,serif;letter-spacing:-.025em;color:#eff7ff}
+#ndc-career-journey .lcj2-panel p{margin:0;color:#bfd0e1;font-size:14px;line-height:1.55;max-width:420px}
+#ndc-career-journey .lcj2-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ndc-career-journey .lcj2-link{min-width:0;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #6a8ca778;border-radius:9px;background:linear-gradient(125deg,#24425c,#172d43);padding:10px 12px;font-size:13px;line-height:1.3;color:#e7f3ff;transition:background .2s,border .2s}
+#ndc-career-journey .lcj2-link:not(.lcj2-planned):hover{background:#325773;border-color:var(--accent)}
+#ndc-career-journey .lcj2-link strong{font-size:13px;display:block;overflow-wrap:anywhere}
+#ndc-career-journey .lcj2-link small{font-size:10px;color:#c0cbd7;display:block;margin-top:3px}
+#ndc-career-journey .lcj2-arrow{font-size:15px;flex:none;color:var(--accent)}
+#ndc-career-journey .lcj2-planned{color:#aebed0;border-style:dashed;background:#16293b}
+#ndc-career-journey .lcj2-planned small{color:#e6cc99}
+#ndc-career-journey .lcj2-single .lcj2-link{grid-column:1/-1}
+#ndc-career-journey .lcj2-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9cb3ca;font-size:12px;padding:16px 0 0}
+#ndc-career-journey .lcj2-footer strong{font-weight:600;color:#b6cde1}
+#ndc-career-journey .lcj2-footer a{padding:8px 0;min-height:44px;display:flex;align-items:center;color:#c4e0f5}
+#ndc-career-journey .lcj2-footer a:hover{text-decoration:underline}
+#ndc-career-journey .lcj2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes lcj2-scene-motion{0%{transform:scale(1.025) translate(0,0)}100%{transform:scale(1.095) translate(-.65%,.4%)}}
+@keyframes lcj2-glint{0%,38%{transform:translateX(-130%)}68%,100%{transform:translateX(130%)}}
+@keyframes lcj2-pulse{0%,100%{opacity:.8;box-shadow:0 0 10px var(--accent)}50%{opacity:.45;box-shadow:0 0 22px var(--accent)}}
+@keyframes lcj2-panel-in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+#ndc-career-journey.lcj2-paused *,#ndc-career-journey.lcj2-paused *::before,#ndc-career-journey.lcj2-paused *::after,#ndc-career-journey.lcj2-offscreen *,#ndc-career-journey.lcj2-offscreen *::before,#ndc-career-journey.lcj2-offscreen *::after{animation-play-state:paused!important}
+@media(max-width:950px){#ndc-career-journey .lcj2-wrap{width:calc(100% - 40px)}
+#ndc-career-journey .lcj2-heading{align-items:flex-start}
+#ndc-career-journey .lcj2-cards{gap:10px}
+#ndc-career-journey .lcj2-stage-copy{padding:14px}
+#ndc-career-journey .lcj2-panel{grid-template-columns:1fr 1.3fr;gap:14px;padding:16px}
+#ndc-career-journey .lcj2-links{gap:7px}
+#ndc-career-journey .lcj2-link{padding:9px 10px}}
+@media(max-width:720px){#ndc-career-journey .lcj2-wrap{width:calc(100% - 30px)}
+#ndc-career-journey .lcj2-heading{display:block;margin-bottom:17px}
+#ndc-career-journey .lcj2-heading h2{font-size:clamp(32px,8vw,43px)}
+#ndc-career-journey .lcj2-heading p{font-size:14px;margin-top:9px}
+#ndc-career-journey .lcj2-actions{margin-top:14px;gap:8px;flex-wrap:wrap}
+#ndc-career-journey .lcj2-action{min-height:44px}
+#ndc-career-journey .lcj2-route{display:none}
+#ndc-career-journey .lcj2-cards{grid-template-columns:1fr;gap:9px}
+#ndc-career-journey .lcj2-stage{display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,.55fr);align-items:stretch;min-height:110px;border-radius:12px;transform:none!important}
+#ndc-career-journey .lcj2-scene{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid #7c99b45c}
+#ndc-career-journey .lcj2-stage-copy{padding:12px;justify-content:center;gap:4px}
+#ndc-career-journey .lcj2-stage-head strong{font-size:29px}
+#ndc-career-journey .lcj2-indicator{width:23px;height:23px;font-size:14px}
+#ndc-career-journey .lcj2-subtitle{font-size:12px}
+#ndc-career-journey .lcj2-desc{font-size:12px;line-height:1.45}
+#ndc-career-journey .lcj2-scene .lcj2-corner{width:12px;height:12px;top:8px;left:8px}
+#ndc-career-journey .lcj2-scene .lcj2-corner:last-child{right:8px;bottom:8px}
+#ndc-career-journey .lcj2-panel{display:block;padding:17px;min-height:0}
+#ndc-career-journey .lcj2-panel h3{font-size:25px}
+#ndc-career-journey .lcj2-panel p{font-size:14px}
+#ndc-career-journey .lcj2-links{margin-top:14px}
+#ndc-career-journey .lcj2-link{min-height:56px;padding:10px 9px;font-size:12px}
+#ndc-career-journey .lcj2-link strong{font-size:12px}
+#ndc-career-journey .lcj2-detail-shell{margin-top:13px}
+#ndc-career-journey .lcj2-footer{padding-top:9px}
+#ndc-career-journey .lcj2-footer a{min-height:44px}
+.home-v09 #ndc-career-journey{padding-top:25px;padding-bottom:17px}}
+@media(max-width:360px){#ndc-career-journey .lcj2-wrap{width:calc(100% - 24px)}
+#ndc-career-journey .lcj2-stage{grid-template-columns:minmax(0,.40fr) minmax(0,.60fr)}
+#ndc-career-journey .lcj2-stage-copy{padding:10px}
+#ndc-career-journey .lcj2-desc{font-size:12px}
+#ndc-career-journey .lcj2-subtitle{font-size:12px}
+#ndc-career-journey .lcj2-stage-head strong{font-size:27px}
+#ndc-career-journey .lcj2-links{grid-template-columns:1fr}
+#ndc-career-journey .lcj2-panel{padding:15px}
+#ndc-career-journey .lcj2-actions{gap:6px}
+#ndc-career-journey .lcj2-action{padding:9px 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#ndc-career-journey *,#ndc-career-journey *::before,#ndc-career-journey *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;transform:none!important}
+#ndc-career-journey .lcj2-route .lcj2-trail{transform:translateY(-50%)!important}
+#ndc-career-journey .lcj2-route .lcj2-pulse{display:none}}
+#ndc-career-journey .lcj2-link small{font-size:12px;line-height:1.35}
+#ndc-career-journey .lcj2-footer{font-size:13px}
+@media(max-width:720px){#ndc-career-journey .lcj2-eyebrow{font-size:12px}
+#ndc-career-journey .lcj2-subtitle,#ndc-career-journey .lcj2-desc{font-size:13px}
+#ndc-career-journey .lcj2-link strong{font-size:13px}
+#ndc-career-journey .lcj2-link small{font-size:12px}
+#ndc-career-journey .lcj2-stage-copy{gap:5px}
+#ndc-career-journey .lcj2-link{min-height:58px}}
+@media(max-width:360px){#ndc-career-journey .lcj2-action{font-size:12px}}
 </style>
 <style id="ndc-media-v50-style">
 /* NDC Intelligence Media Center V5.0 Rev.01 — homepage only */
@@ -690,68 +742,36 @@
  </div>
 </section>
 </template>
-<section class="section dark" id="ndc-career-journey" aria-labelledby="evolution-title">
-  <div class="wrap lcj-wrap">
-    <header class="lcj-head">
-      <div class="lcj-intro">
-        <div class="eyebrow">The NDC Learning Experience</div>
-        <h2 id="evolution-title">Your Journey. <em>Your Future.</em></h2>
-        <p>Setiap pengetahuan adalah awal. Setiap persiapan adalah langkah. Pilih tahap yang sesuai dengan perjalanan Anda.</p>
-      </div>
-      <button class="lcj-motion" type="button" aria-pressed="false" aria-label="Jeda animasi perjalanan karier" hidden><span class="lcj-motion-symbol" aria-hidden="true"></span><span class="lcj-motion-text">Jeda animasi</span></button>
-    </header>
-    <div class="lcj-rail" aria-hidden="true"><span class="lcj-beam"></span><i></i><i></i><i></i></div>
-    <div class="lcj-grid" role="group" aria-label="Pilih tahapan perjalanan karier">
-      <button type="button" class="lcj-card is-active" data-lcj-stage="learn" aria-pressed="true" aria-controls="lcj-learn">
-        <span class="lcj-photo lcj-photo-learn" aria-hidden="true"><span></span></span>
-        <span class="lcj-card-copy">
-          <span class="lcj-stage-head"><strong>Learn.</strong><span class="lcj-selection" aria-hidden="true"></span></span>
-          <span class="lcj-sub">Discover Your Potential</span>
-          <span class="lcj-description">Bangun pengetahuan dan kenali dunia industri.</span>
-        </span>
-      </button>
-      <button type="button" class="lcj-card" data-lcj-stage="prepare" aria-pressed="false" aria-controls="lcj-prepare">
-        <span class="lcj-photo lcj-photo-prepare" aria-hidden="true"><span></span></span>
-        <span class="lcj-card-copy">
-          <span class="lcj-stage-head"><strong>Prepare.</strong><span class="lcj-selection" aria-hidden="true"></span></span>
-          <span class="lcj-sub">Build Your Readiness</span>
-          <span class="lcj-description">Latih kompetensi dan kesiapan memasuki dunia kerja.</span>
-        </span>
-      </button>
-      <button type="button" class="lcj-card" data-lcj-stage="succeed" aria-pressed="false" aria-controls="lcj-succeed">
-        <span class="lcj-photo lcj-photo-succeed" aria-hidden="true"><span></span></span>
-        <span class="lcj-card-copy">
-          <span class="lcj-stage-head"><strong>Succeed.</strong><span class="lcj-selection" aria-hidden="true"></span></span>
-          <span class="lcj-sub">Shape Your Future</span>
-          <span class="lcj-description">Rencanakan langkah karier dan terus kembangkan diri.</span>
-        </span>
-      </button>
-    </div>
-    <div class="lcj-recommend" aria-live="polite">
-      <div class="lcj-panel" id="lcj-learn" data-lcj-panel="learn">
-        <div><h3>Mulai dari pengetahuan.</h3><p>Pelajari konsep, lalu hubungkan dengan praktik industri.</p></div>
-        <div class="lcj-products">
-          <a href="./library.html"><span>NDC Digital Library</span><span aria-hidden="true" class="lcj-link-icon">↗</span></a>
-          <a href="./virtual-industrial-tour.html"><span>NDC Virtual Industrial Tour</span><span aria-hidden="true" class="lcj-link-icon">↗</span></a>
-        </div>
-      </div>
-      <div class="lcj-panel" id="lcj-prepare" data-lcj-panel="prepare" hidden>
-        <div><h3>Persiapkan kompetensi Anda.</h3><p>Perkuat keterampilan teknik dan latihan wawancara.</p></div>
-        <div class="lcj-products">
-          <a href="./ai-consultant.html"><span>NDC AI Engineer</span><span aria-hidden="true" class="lcj-link-icon">↗</span></a>
-          <a href="./interview.html"><span>NDC Interview Practice</span><span aria-hidden="true" class="lcj-link-icon">↗</span></a>
-        </div>
-      </div>
-      <div class="lcj-panel" id="lcj-succeed" data-lcj-panel="succeed" hidden>
-        <div><h3>Tentukan langkah berikutnya.</h3><p>Susun rencana karier dan pilih pelatihan yang relevan.</p></div>
-        <div class="lcj-products">
-          <a href="./career-consultant.html"><span>NDC AI Consultant</span><span aria-hidden="true" class="lcj-link-icon">↗</span></a>
-          <a href="./training-center.html"><span>NDC Training Center</span><span aria-hidden="true" class="lcj-link-icon">↗</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="lcj-footer"><span>Learn. Prepare. Succeed.</span><a href="./contact.html#contact">Hubungi kami <span aria-hidden="true">↗</span></a></div>
-  </div>
+<section class="section dark" id="ndc-career-journey" data-journey-version="2.0" data-journey-revision="01" data-stage="learn" aria-labelledby="evolution-title">
+<div class="lcj2-journey-light" aria-hidden="true"></div>
+<div class="lcj2-wrap">
+<header class="lcj2-heading"><div><div class="lcj2-eyebrow">The NDC Learning Experience</div><h2 id="evolution-title">Your Journey. <em>Your Future.</em></h2><p>Mulai dari rasa ingin tahu, bangun kesiapan, dan temukan langkah karier Anda. Pilih tahap perjalanan yang sesuai.</p></div><div class="lcj2-actions"><button class="lcj2-action" id="lcj2-tour" type="button" aria-pressed="false"><span class="lcj2-symbol" aria-hidden="true">▶</span><span class="lcj2-label">Putar perjalanan</span></button><button class="lcj2-action" id="lcj2-motion" type="button" aria-pressed="false"><span class="lcj2-symbol" aria-hidden="true">Ⅱ</span><span class="lcj2-label">Jeda animasi</span></button></div></header>
+<div class="lcj2-route" aria-hidden="true"><span class="lcj2-trail"></span><i class="lcj2-current"></i><i></i><i></i><span class="lcj2-pulse"></span></div>
+<div class="lcj2-cards" role="tablist" aria-label="Tahapan perjalanan karier">
+<button class="lcj2-stage" role="tab" id="lcj2-tab-learn" data-id="lcj2-learn" aria-selected="true" aria-controls="lcj2-panel-learn" tabindex="0"><span class="lcj2-scene" aria-hidden="true"><span class="lcj2-glint"></span><span class="lcj2-corner"></span><span class="lcj2-corner"></span></span><span class="lcj2-stage-copy"><span class="lcj2-stage-head"><strong>Learn.</strong><span class="lcj2-indicator" aria-hidden="true">✓</span></span><span class="lcj2-subtitle">Discover Your Potential</span><span class="lcj2-desc">Bangun pengetahuan, jelajahi profesi, dan kenali dunia industri.</span></span></button>
+<button class="lcj2-stage" role="tab" id="lcj2-tab-prepare" data-id="lcj2-prepare" aria-selected="false" aria-controls="lcj2-panel-prepare" tabindex="-1"><span class="lcj2-scene" aria-hidden="true"><span class="lcj2-glint"></span><span class="lcj2-corner"></span><span class="lcj2-corner"></span></span><span class="lcj2-stage-copy"><span class="lcj2-stage-head"><strong>Prepare.</strong><span class="lcj2-indicator" aria-hidden="true">›</span></span><span class="lcj2-subtitle">Build Your Readiness</span><span class="lcj2-desc">Latih kompetensi dan persiapkan diri menghadapi dunia kerja.</span></span></button>
+<button class="lcj2-stage" role="tab" id="lcj2-tab-succeed" data-id="lcj2-succeed" aria-selected="false" aria-controls="lcj2-panel-succeed" tabindex="-1"><span class="lcj2-scene" aria-hidden="true"><span class="lcj2-glint"></span><span class="lcj2-corner"></span><span class="lcj2-corner"></span></span><span class="lcj2-stage-copy"><span class="lcj2-stage-head"><strong>Succeed.</strong><span class="lcj2-indicator" aria-hidden="true">›</span></span><span class="lcj2-subtitle">Shape Your Future</span><span class="lcj2-desc">Susun arah karier dan terus bertumbuh secara profesional.</span></span></button>
+</div>
+<div class="lcj2-detail-shell">
+<section class="lcj2-panel lcj2-in" role="tabpanel" id="lcj2-panel-learn" aria-labelledby="lcj2-tab-learn" tabindex="0"><div><h3>Mulai dari pengetahuan.</h3><p>Pelajari konsep lintas jurusan, pahami praktik industri, dan eksplorasi pilihan profesi.</p></div><div class="lcj2-links">
+<a class="lcj2-link" href="./library.html"><strong>NDC Digital Library</strong><span class="lcj2-arrow" aria-hidden="true">↗</span></a>
+<a class="lcj2-link" href="./ai-consultant.html"><strong>NDC AI Engineer</strong><span class="lcj2-arrow" aria-hidden="true">↗</span></a>
+<a class="lcj2-link" href="./career-discovery/"><span><strong>NDC Career Discovery</strong><small>Eksplorasi profesi</small></span><span class="lcj2-arrow" aria-hidden="true">↗</span></a>
+<a class="lcj2-link" href="./virtual-industrial-tour.html"><strong>NDC Virtual Industrial Tour</strong><span class="lcj2-arrow" aria-hidden="true">↗</span></a>
+</div></section>
+<section class="lcj2-panel" role="tabpanel" id="lcj2-panel-prepare" aria-labelledby="lcj2-tab-prepare" tabindex="0" hidden><div><h3>Persiapkan kompetensi Anda.</h3><p>Praktikkan wawancara dan tingkatkan kompetensi untuk menghadapi dunia profesional.</p></div><div class="lcj2-links">
+<a class="lcj2-link" href="./interview.html"><strong>NDC Interview Simulator</strong><span class="lcj2-arrow" aria-hidden="true">↗</span></a>
+<a class="lcj2-link" href="./training-center.html"><strong>NDC Training Center</strong><span class="lcj2-arrow" aria-hidden="true">↗</span></a>
+<div class="lcj2-link lcj2-planned" aria-label="NDC CV dan Resume Review: dalam pengembangan"><span><strong>NDC CV &amp; Resume Review</strong><small>Dalam pengembangan</small></span></div>
+</div></section>
+<section class="lcj2-panel" role="tabpanel" id="lcj2-panel-succeed" aria-labelledby="lcj2-tab-succeed" tabindex="0" hidden><div><h3>Tentukan langkah berikutnya.</h3><p>Susun rencana karier, kenali prioritas pengembangan diri dan langkah profesional berikutnya.</p></div><div class="lcj2-links lcj2-single">
+<a class="lcj2-link" href="./career-consultant.html"><span><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span><span class="lcj2-arrow" aria-hidden="true">↗</span></a>
+</div></section>
+</div>
+<span class="lcj2-sr" id="lcj2-announce" role="status" aria-live="polite"></span>
+<noscript><p>Aktifkan JavaScript untuk memilih tahapan dan memutar perjalanan.</p></noscript>
+<footer class="lcj2-footer"><strong>Learn. Prepare. Succeed.</strong><a href="./contact.html#contact">Hubungi kami ↗</a></footer>
+</div>
 </section>
 </main><footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="./index.html" aria-label="NDC Career Academy Home"><span class="monogram">NDC</span><span class="brand-name">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a><p>Platform pembelajaran dan pengembangan karier berbasis teknologi AI.</p></div><div><strong>Produk</strong><div class="footer-links"><a href="./library.html">NDC Digital Library</a><a data-nav="interview" href="./interview.html">NDC Interview Practice</a><a data-nav="ai-consultant" href="./ai-consultant.html">NDC AI Engineer</a><a data-nav="career-consultant" href="./career-consultant.html">NDC AI Consultant</a><a data-nav="training" href="./training-center.html">NDC Training Center</a></div></div><div><strong>NDC Career Academy</strong><div class="footer-links"><a data-nav="home" href="./index.html">Home</a><a data-nav="about" href="./about.html">Tentang Kami</a><a data-nav="contact" href="./contact.html#contact">Kontak Kami</a></div></div></div><div class="footer-bottom"><span>© 2027 NDC Career Academy</span><span>Preview internal · NCA 03.3 V0.12</span></div></div></footer><script src="./app.js?v=014" defer></script><script>(()=>{const root=document.querySelector('.ndc-living');const button=root.querySelector('.ndc-living-toggle');const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=false;function sync(){button.hidden=reduced.matches;root.classList.toggle('is-paused',paused);button.setAttribute('aria-pressed',String(paused));button.title=paused?'Lanjutkan animasi pilar':'Jeda animasi pilar';button.setAttribute('aria-label',button.title)}button.addEventListener('click',()=>{paused=!paused;sync()});if(reduced.addEventListener)reduced.addEventListener('change',sync);sync()})();</script><script type="text/plain" data-disabled-feature="ndc-philosophy">
 (()=>{const root=document.querySelector('.synergy-visual'),canvas=root?.querySelector('canvas'),btn=root?.querySelector('button');if(!canvas||!btn)return;
@@ -796,12 +816,23 @@ btn.addEventListener('click',()=>{paused=!paused;sync()});if(m.addEventListener)
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(root);else window.addEventListener('resize',resize);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(root);resize();sync();
 })();
-</script><script>
-(()=>{const root=document.getElementById('ndc-career-journey');if(!root)return;const buttons=[...root.querySelectorAll('[data-lcj-stage]')],panels=[...root.querySelectorAll('[data-lcj-panel]')],toggle=root.querySelector('.lcj-motion'),motion=matchMedia('(prefers-reduced-motion: reduce)');let paused=false;
-function select(stage){buttons.forEach(b=>{const active=b.dataset.lcjStage===stage;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});panels.forEach(p=>{p.hidden=p.dataset.lcjPanel!==stage})}
-buttons.forEach((button,i)=>{button.addEventListener('click',()=>select(button.dataset.lcjStage));button.addEventListener('keydown',e=>{let index=i;if(e.key==='ArrowRight'||e.key==='ArrowDown')index=(i+1)%buttons.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')index=(i+buttons.length-1)%buttons.length;else if(e.key==='Home')index=0;else if(e.key==='End')index=buttons.length-1;else return;e.preventDefault();buttons[index].focus();select(buttons[index].dataset.lcjStage)})});
-function sync(){root.classList.toggle('is-paused',paused);toggle.hidden=motion.matches;toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Lanjutkan animasi perjalanan karier':'Jeda animasi perjalanan karier');toggle.querySelector('.lcj-motion-text').textContent=paused?'Lanjutkan animasi':'Jeda animasi'}
-toggle.addEventListener('click',()=>{paused=!paused;sync()});motion.addEventListener?.('change',sync);if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>root.classList.toggle('is-offscreen',!entry.isIntersecting),{threshold:.05}).observe(root);select('learn');sync();
+</script><script id="ndc-living-career-journey-v2-js">
+(()=>{"use strict";
+const root=document.getElementById("ndc-career-journey");if(!root)return;const tabs=[...root.querySelectorAll("[role=tab]")],panels=[...root.querySelectorAll("[role=tabpanel]")],nodes=[...root.querySelectorAll(".lcj2-route i")],tour=document.getElementById("lcj2-tour"),motion=document.getElementById("lcj2-motion"),announce=document.getElementById("lcj2-announce"),pref=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover:hover) and (pointer:fine)");
+let index=0,playing=false,paused=pref.matches,visible=true,hover=false,focused=false,elapsed=0,last=performance.now();
+const labels=["Learn","Prepare","Succeed"];
+function select(i,manual=false){index=(i+tabs.length)%tabs.length;root.dataset.stage=tabs[index].dataset.id;tabs.forEach((b,j)=>{const active=j===index;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;b.querySelector(".lcj2-indicator").textContent=active?"✓":"›"});panels.forEach((p,j)=>{p.hidden=j!==index;p.classList.remove("lcj2-in");if(j===index){void p.offsetWidth;p.classList.add("lcj2-in")}});nodes.forEach((n,j)=>n.classList.toggle("lcj2-current",j===index));elapsed=0;last=performance.now();if(manual)announce.textContent=labels[index]+" dipilih"}
+function sync(){root.classList.toggle("lcj2-paused",paused||pref.matches||document.hidden);root.classList.toggle("lcj2-offscreen",!visible);tour.setAttribute("aria-pressed",String(playing));tour.querySelector(".lcj2-symbol").textContent=playing?"Ⅱ":"▶";tour.querySelector(".lcj2-label").textContent=playing?"Jeda perjalanan":"Putar perjalanan";motion.setAttribute("aria-pressed",String(paused||pref.matches));motion.querySelector(".lcj2-symbol").textContent=paused||pref.matches?"▶":"Ⅱ";motion.querySelector(".lcj2-label").textContent=pref.matches?"Gerak dikurangi":paused?"Lanjutkan animasi":"Jeda animasi";motion.disabled=pref.matches;motion.setAttribute("aria-label",pref.matches?"Pengaturan perangkat mengurangi animasi":paused?"Lanjutkan animasi":"Jeda animasi");last=performance.now()}
+function manual(i){playing=false;select(i,true);sync()}
+tabs.forEach((b,i)=>{b.addEventListener("click",()=>manual(i));b.addEventListener("keydown",e=>{let n=i;if(e.key==="ArrowRight"||e.key==="ArrowDown")n=(i+1)%tabs.length;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")n=(i+tabs.length-1)%tabs.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=tabs.length-1;else return;e.preventDefault();manual(n);tabs[n].focus()});b.addEventListener("pointermove",e=>{if(!fine.matches||pref.matches||paused)return;let r=b.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));b.style.setProperty("--rx",((.5-y)*4).toFixed(2)+"deg");b.style.setProperty("--ry",((x-.5)*4).toFixed(2)+"deg");b.style.setProperty("--mx",(x*100).toFixed(1)+"%");b.style.setProperty("--my",(y*100).toFixed(1)+"%")});b.addEventListener("pointerleave",()=>["--rx","--ry","--mx","--my"].forEach(k=>b.style.removeProperty(k)))});
+tour.addEventListener("click",()=>{playing=!playing;if(playing){if(paused&&!pref.matches)paused=false;elapsed=0;announce.textContent="Perjalanan otomatis dimulai"}else announce.textContent="Perjalanan dijeda";sync()});
+motion.addEventListener("click",()=>{if(pref.matches)return;paused=!paused;if(paused)playing=false;tabs.forEach(b=>["--rx","--ry","--mx","--my"].forEach(k=>b.style.removeProperty(k)));sync()});
+const content=root.querySelector(".lcj2-cards"),details=root.querySelector(".lcj2-detail-shell");
+[content,details].forEach(area=>{area.addEventListener("mouseenter",()=>{if(fine.matches){hover=true;last=performance.now()}});area.addEventListener("mouseleave",()=>{hover=false;last=performance.now()});area.addEventListener("focusin",e=>{focused=e.target.matches(":focus-visible");last=performance.now()});area.addEventListener("focusout",e=>{if(!area.contains(e.relatedTarget)){focused=false;last=performance.now()}})});
+document.addEventListener("visibilitychange",sync);pref.addEventListener?.("change",e=>{if(e.matches){playing=false;paused=true}sync()});
+if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.05}).observe(root);
+setInterval(()=>{let now=performance.now(),delta=Math.min(now-last,250);last=now;if(!playing||!visible||document.hidden||hover||focused)return;elapsed+=delta;if(elapsed>=7000)select(index+1)},100);
+select(0);sync();
 })();
 </script><script>(()=>{const q=document.querySelector('#home-products .product-grid');if(!q)return;const m=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');for(const c of q.querySelectorAll('.product-card')){let frame=0;const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;for(const k of ['--rx','--ry','--mx','--my'])c.style.removeProperty(k)};c.addEventListener('pointermove',e=>{if(!m.matches||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');frame=0})});c.addEventListener('pointerleave',reset);m.addEventListener?.('change',reset)}})();</script><script id="ndc-nav-v1-js">
 (()=> {
