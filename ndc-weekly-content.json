@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 3,
+  "revision": 1,
+  "trial": {
+    "pilot": "2026-12-26",
+    "start": "2026-12-28",
+    "end": "2027-01-18",
+    "dates": [
+      "2026-12-28",
+      "2027-01-04",
+      "2027-01-11",
+      "2027-01-18"
+    ],
+    "time": "06:00",
+    "timezone": "Asia/Makassar"
+  },
+  "editions": [
+    {
+      "date": "2026-12-26",
+      "cards": [
+        {
+          "category": "industry",
+          "type": "news",
+          "tag": "Industri maritim",
+          "title": "Galangan kapal yang lebih efisien",
+          "summary": "BRIN dan PT PAL mengembangkan riset galangan kapal ramah lingkungan untuk mengurangi penggunaan energi, material, dan limbah produksi.",
+          "more": "Kerja sama riset ditandatangani pada 22 Desember 2026. Bagi mahasiswa, topik ini memperlihatkan hubungan antara teknologi manufaktur, efisiensi material, keselamatan, dan daya saing industri. Riset sedang dikembangkan; hasil atau penghematan belum diklaim.",
+          "sourceName": "BRIN",
+          "sourceUrl": "https://brin.go.id/news/132337/kurangi-limbah-dan-penggunaan-energi-brin-pt-pal-kembangkan-galangan-kapal-ramah-lingkungan",
+          "sourceDate": "2026-12-24",
+          "deadline": null,
+          "applicationUrl": null
+        },
+        {
+          "category": "environment",
+          "type": "learning",
+          "tag": "Pengolahan air",
+          "title": "Mengapa pengolahan air limbah bertahap?",
+          "summary": "Tahap fisik dan biologis memiliki fungsi berbeda dalam mengurangi pencemar air limbah.",
+          "more": "Pengolahan awal memisahkan material kasar, pengendapan mengurangi padatan, dan proses biologis membantu menguraikan zat organik. Pemilihan unit proses bergantung pada karakteristik air limbah dan tujuan pengolahan, bukan satu skema untuk semua industri.",
+          "sourceName": "US Environmental Protection Agency",
+          "sourceUrl": "https://www.epa.gov/sites/production/files/2015-09/documents/primer.pdf",
+          "sourceDate": null,
+          "deadline": null,
+          "applicationUrl": null
+        },
+        {
+          "category": "human",
+          "type": "learning",
+          "tag": "Kerja sama",
+          "title": "Komunikasi yang membangun tim",
+          "summary": "Kemampuan mendengarkan, menjelaskan informasi, dan menyepakati pembagian tugas dapat dilatih sejak kuliah.",
+          "more": "Dalam proyek kelompok, tetapkan tanggung jawab, dokumentasikan kemajuan, dan berikan umpan balik dengan hormat. Kerangka kompetensi kerja ILO mencakup komunikasi, kerja tim, pemecahan masalah, dan kapasitas untuk terus belajar.",
+          "sourceName": "International Labour Organization",
+          "sourceUrl": "https://www.ilo.org/media/439821/download",
+          "sourceDate": null,
+          "deadline": null,
+          "applicationUrl": null
+        },
+        {
+          "category": "career",
+          "type": "opportunity",
+          "tag": "Beasiswa internasional",
+          "title": "Stipendium Hungaricum 2027/2028",
+          "summary": "Kemdiktisaintek mengumumkan kesempatan studi di Hongaria bagi WNI untuk jenjang S1, S2, S3, dan program non-gelar.",
+          "more": "Pengumuman resmi diterbitkan 22 Desember 2026. Batas pengajuan 15 Januari 2027 pukul 14.00 CET (21.00 WITA). Periksa syarat program, dokumen, dan ketentuan nominasi pada pengumuman resmi; pendaftaran tidak menjamin kelulusan seleksi.",
+          "sourceName": "Kemdiktisaintek",
+          "sourceUrl": "https://kemdiktisaintek.go.id/announcement/article/tawaran-beasiswa-stipendium-hungaricum-scholarship-programme-tahun-20272028",
+          "sourceDate": "2026-12-22",
+          "deadline": "2027-01-15T21:00:00+08:00",
+          "applicationUrl": "https://stipendiumhungaricum.hu/apply/"
+        }
+      ],
+      "reviewNote": "Sumber resmi diperiksa; riset yang sedang berjalan tidak disajikan sebagai hasil pasti. Pengantar teknik dan kompetensi diberi label materi edukasi. Beasiswa memiliki tautan dan tenggat resmi; bukan jaminan penerimaan.",
+      "id": "editorial-weekly-2026-12-26"
+    }
+  ],
+  "lastRun": {
+    "editionDate": "2026-12-26",
+    "savedAt": "2026-12-26T02:34:04.458Z",
+    "kind": "pilot",
+    "roles": [
+      {
+        "name": "NOVA",
+        "result": "Empat konten dan referensi diterima"
+      },
+      {
+        "name": "ATLAS",
+        "result": "Validasi kategori, struktur, tanggal dan domain sumber lulus"
+      },
+      {
+        "name": "NEXUS",
+        "result": "Edisi awal disiapkan dari data yang telah diverifikasi"
+      }
+    ]
+  }
+}
