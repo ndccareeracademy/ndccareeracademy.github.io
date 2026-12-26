@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jelajahi enam bidang karier, temukan profesi dan kompetensi untuk mempersiapkan masa depan.">
+<meta name="theme-color" content="#0e1828">
+<title>NDC Career Discovery | NDC Career Academy</title>
+<link rel="icon" href="assets/ndc-logo.png"><link rel="stylesheet" href="style.css">
+<script defer src="careers.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#catalog">Lewati ke katalog</a>
+<header class="top"><div class="wrap top-inner">
+<a class="brand" href="#top" aria-label="NDC Career Academy, kembali ke atas"><img src="assets/ndc-logo.png" alt="Logo NDC" width="46" height="46"><span><strong>NDC Career Academy</strong><small>CAREER DISCOVERY</small></span></a>
+<nav aria-label="Navigasi"><a href="#fields">Bidang karier</a><a href="#catalog">Katalog profesi</a><button class="motion" id="motion" aria-pressed="false" type="button"><span aria-hidden="true">Ⅱ</span> Jeda animasi</button></nav>
+</div></header>
+<main id="top" class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow"><span></span> NDC CAREER DISCOVERY</p>
+<h1 id="hero-title">Discover your potential.<br><em>Explore your future.</em></h1>
+<p>Kenali dunia kerja dari berbagai bidang. Temukan profesi, aktivitas sehari-hari, kompetensi yang dibutuhkan, dan langkah pertama menuju masa depan Anda.</p>
+<div class="hero-actions"><a class="primary" href="#fields">Jelajahi bidang karier</a><a class="secondary" href="#catalog">Cari profesi</a></div>
+<div class="hero-stats"><div><strong id="field-count">06</strong><span>Bidang karier</span></div><div><strong id="career-count">36</strong><span>Profil profesi</span></div><div><strong class="free">Gratis</strong><span>Eksplorasi awal</span></div></div>
+</div>
+<div class="hero-scene"><div class="hero-image"></div><div class="hero-shade"></div><div class="hero-glow"></div><div class="scene-caption"><span class="live-dot"></span> <span>Human expertise × AI-supported learning</span></div><div class="scene-line"></div></div>
+</section>
+<section id="fields" class="section">
+<div class="section-heading"><div><h2>Temukan bidang karier Anda</h2><p>Enam bidang lintas jurusan. Pilih sesuai minat dan jelajahi peluangnya.</p></div><a class="text-link" href="#catalog" id="all-field-link">Lihat semua profesi</a></div>
+<div class="field-grid" id="field-grid"></div>
+</section>
+<section id="catalog" class="section catalog-section">
+<div class="section-heading"><div><h2>Jelajahi profesi</h2><p>Kenali peran, kompetensi dan persiapan praktis untuk memasuki dunia kerja.</p></div><button class="secondary saved-toggle" id="saved-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Tersimpan <span id="saved-count">0</span></button></div>
+<div class="filter-panel">
+<label class="search"><span aria-hidden="true" class="search-icon"></span><span class="sr-only">Cari profesi atau kompetensi</span><input id="search" type="search" placeholder="Cari profesi, jurusan, atau kompetensi…" autocomplete="off"><button type="button" id="clear-search" aria-label="Hapus pencarian" hidden>×</button></label>
+<label class="select-wrap"><span class="sr-only">Bidang karier</span><select id="category"><option value="all">Semua bidang</option></select></label>
+<label class="select-wrap sort"><span class="sr-only">Urutkan hasil</span><select id="sort"><option value="default">Urutan bidang</option><option value="az">Nama A–Z</option></select></label>
+</div>
+<div class="results-info"><span id="result-count" aria-live="polite"></span><button id="reset-filter" type="button" class="plain">Reset filter</button></div>
+<div class="career-grid" id="career-grid"></div>
+<div class="empty" id="empty" hidden><h3>Belum ada profesi yang cocok</h3><p>Ubah kata kunci atau gunakan filter bidang lain.</p><button type="button" id="empty-reset" class="secondary">Tampilkan semua</button></div>
+<div class="more-wrap"><button class="secondary" id="more" type="button" hidden>Muat lebih banyak profesi</button></div>
+</section>
+<section class="next-step section" aria-labelledby="next-title">
+<div><h2 id="next-title">Kenali. Persiapkan. Berkembang.</h2><p>Mulailah mengenali profesi yang menarik bagi Anda. Simpan pilihan, pelajari kompetensi dasarnya, lalu rencanakan langkah berikutnya sesuai kebutuhan dan kesempatan.</p></div>
+<div class="next-actions"><button class="primary" id="jump-saved" type="button">Lihat profesi tersimpan</button><a class="secondary" href="https://ndccareeracademy.github.io/" rel="noopener" target="_blank">NDC Career Academy</a></div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><div><strong>NDC Career Academy</strong><small>Learn. Prepare. Succeed.</small></div><small>Profil profesi bersifat panduan pengenalan, bukan jaminan pekerjaan atau persyaratan formal setiap perusahaan.</small></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="detail-frame"><button id="close-detail" class="close" type="button" aria-label="Tutup detail">×</button><div id="detail-content"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
