@@ -381,65 +381,107 @@
 #ndc-living-intelligence .ndi-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ndc-living-intelligence button:focus-visible,#ndc-living-intelligence a:focus-visible,#ndc-living-intelligence [tabindex]:focus-visible{outline:2px solid #a6e7ff;outline-offset:3px}
 @media(max-width:850px){#ndc-living-intelligence{padding-top:0;padding-bottom:22px}}
-</style><style id="ndc-nav-v1">
-/* Preview-only scoped NDC navigation. Existing homepage remains untouched. */
-.top .nav{gap:18px}
-.top .navlinks{gap:8px;align-items:center}
-.top .navlinks>a,.top .navlinks>.ndc-group>.dropdown-toggle{font-size:14px;min-height:44px;padding:10px 13px;white-space:nowrap}
-.top .ndc-group>.dropdown-toggle{gap:10px}
-.top .ndc-group[data-group="learning"]>.dropdown-toggle{border-top-color:#82bbe8}
-.top .ndc-panel{width:365px;max-width:calc(100vw - 36px);padding:8px;border-radius:13px;overflow:hidden}
-.top .ndc-panel[hidden]{display:none!important}
-.top .ndc-panel-heading{padding:13px 12px;margin:0 0 6px;border-bottom:1px solid #6a9ccb40;background:linear-gradient(120deg,#224868aa,#15314d40);border-radius:8px 8px 0 0;color:#d6edff}
-.ndc-panel-heading strong,.ndc-panel-heading small{display:block}
-.ndc-panel-heading strong{font-size:16px;line-height:1.25;letter-spacing:.1px}
-.ndc-panel-heading small{font-size:12px;color:#aac9e5;line-height:1.5;margin-top:4px}
-.top .ndc-panel .ndc-nav-item{display:flex;flex-direction:row;align-items:center;gap:12px;padding:11px 10px;min-height:64px;color:#eaf5ff;border:1px solid transparent;border-radius:8px}
-.top .ndc-panel a.ndc-nav-item:hover,.top .ndc-panel a.ndc-nav-item:focus-visible{background:linear-gradient(145deg,#33587b,#1a3757);border-color:#6b9ccd75;transform:none}
-.top .nav-copy{min-width:0;display:block;margin:0!important}
-.top .nav-copy strong{display:block;color:#f1f7ff;font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
-.top .nav-copy small{display:block;color:#adc4db;font-size:12px;font-weight:400;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
-.top .nav-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #5989b66b;border-radius:9px;background:linear-gradient(150deg,#2c5173,#142d49);font-size:21px;font-weight:400;color:#a4dcff;box-shadow:inset 0 1px 0 #b3dafe22;margin:0!important}
-.nav-symbol.book:before{content:"▤"}.nav-symbol.tour:before{content:"◈"}.nav-symbol.quiz:before{content:"✓"}.nav-symbol.engineer:before{content:"⚙"}.nav-symbol.interview:before{content:"◉"}.nav-symbol.consult:before{content:"☷"}.nav-symbol.training:before{content:"▱"}.nav-symbol.cv:before{content:"▧"}
-.top .ndc-planned .nav-symbol{color:#8da8c2;background:#1a314b;border-color:#536d85}
-.top .ndc-planned .nav-copy strong{color:#cad9e8}
-.top .ndc-status{display:inline-flex;align-items:center;margin-top:5px!important;color:#c2d8ec!important;background:#29445e;border:1px solid #52728a66;border-radius:5px;padding:3px 7px;font-size:11px!important;line-height:1.2;font-weight:600!important}
-.top .ndc-panel .ndc-planned{min-height:76px}
-.top .ndc-group[data-group="career"] .ndc-panel{left:auto;right:0;transform:none}
-.top .ndc-group[data-group="career"].open .ndc-panel{animation:ndc-career-enter .22s ease-out both}
-@keyframes ndc-career-enter{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media (min-width:1081px) and (max-width:1250px){.top .navlinks>a,.top .navlinks>.ndc-group>.dropdown-toggle{font-size:13px;padding:9px 10px}.top .nav{gap:12px}.top .nav-cta{display:none}}
-@media(max-width:1080px){
- .top .nav{min-height:68px;gap:12px}.top .nav-cta{display:none}.top .menu-toggle{display:inline-flex;min-height:44px;min-width:76px}
- .top .navlinks{display:none;position:absolute;left:0;right:0;top:100%;background:#102541fc;padding:14px max(16px,4vw) 20px;flex-direction:column;align-items:stretch;gap:8px;max-height:calc(100dvh - 105px);overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #527ca4}
- .top .navlinks.open{display:flex}
- .top .navlinks>a,.top .navlinks>.ndc-group>.dropdown-toggle{width:100%;justify-content:space-between;padding:11px 13px!important;min-height:46px;font-size:14px}
- .top .ndc-group{width:100%;min-width:0}
- .top .ndc-group .ndc-panel,.top .ndc-group[data-group="career"] .ndc-panel{position:static;transform:none;width:100%;max-width:100%;margin-top:7px;box-shadow:none;backdrop-filter:none;animation:none!important}
- .top .ndc-panel .ndc-nav-item{min-height:60px;padding:9px 8px;gap:9px}
- .top .navlinks>a:hover,.top .navlinks>.ndc-group>.dropdown-toggle:hover{transform:none}
+</style><style id="ndc-intelligent-nav-v2-style">
+#ndc-intelligent-nav{--in-ink:#eff7ff;--in-muted:#aabed2;--in-accent:#b5d7f3;--in-border:#35536c;position:sticky;top:0;z-index:50;background:linear-gradient(115deg,#0a1a2e,#10253c);border-block:1px solid #4a6b864d;box-shadow:0 7px 26px #020b1980;color:var(--in-ink);font:14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;isolation:isolate}
+#ndc-intelligent-nav *{box-sizing:border-box}
+#ndc-intelligent-nav [hidden]{display:none!important}
+#ndc-intelligent-nav .in-bar{max-width:1240px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:21px;position:relative}
+#ndc-intelligent-nav .in-brand{display:flex;align-items:center;gap:12px;color:var(--in-ink);text-decoration:none;flex:none}
+#ndc-intelligent-nav .in-brand img{width:49px;height:49px;object-fit:contain;border-radius:50%;box-shadow:0 0 17px #8fc7ff40}
+#ndc-intelligent-nav .in-brand-copy{font-size:16px;font-weight:710;line-height:1.2}
+#ndc-intelligent-nav .in-brand-copy small{display:block;font-size:9px;letter-spacing:.115em;margin-top:6px;font-weight:650;color:#b0d0eb}
+#ndc-intelligent-nav .in-menu{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-left:auto}
+#ndc-intelligent-nav .in-top-link,#ndc-intelligent-nav .in-trigger{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;color:#d9e7f4;text-decoration:none;white-space:nowrap;border:1px solid transparent;border-radius:8px;background:transparent;font:600 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+#ndc-intelligent-nav .in-trigger{font-family:inherit;font-weight:650;font-size:13px}
+#ndc-intelligent-nav .in-top-link[aria-current="page"]{color:#eaf7ff;background:#233e56;border-color:#6589a7a0;box-shadow:inset 0 1px 8px #9dcfff14}
+#ndc-intelligent-nav .in-top-link:hover,#ndc-intelligent-nav .in-trigger:hover,#ndc-intelligent-nav .in-trigger[aria-expanded=true]{border-color:#668aa5;background:#1d3a53;color:#eef8ff}
+#ndc-intelligent-nav .in-chevron{width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .24s;flex:none;opacity:.85;margin-top:-3px}
+#ndc-intelligent-nav [aria-expanded=true]>.in-chevron{transform:rotate(225deg);margin-top:3px}
+#ndc-intelligent-nav .in-group{position:static}
+#ndc-intelligent-nav .in-panel{position:absolute;top:calc(100% + 6px);right:24px;width:min(800px,calc(100vw - 48px));max-height:calc(100vh - 145px);max-height:calc(100dvh - 145px);overflow:auto;overscroll-behavior:contain;padding:20px;border:1px solid #6888a4a0;border-radius:15px;background:linear-gradient(135deg,#1b3048,#0c1b2d 65%);box-shadow:0 22px 60px #0008;transform-origin:top right;animation:inOpen .22s cubic-bezier(.2,.75,.25,1);scrollbar-color:#6986a3 #172c41;scrollbar-width:thin}
+#ndc-intelligent-nav .in-career-panel{width:min(580px,calc(100vw - 48px))}
+#ndc-intelligent-nav .in-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px;padding-bottom:12px;border-bottom:1px solid #45627b70}
+#ndc-intelligent-nav .in-panel-head strong{font-size:17px;color:#e6f3ff;display:block;letter-spacing:-.02em}
+#ndc-intelligent-nav .in-panel-head small{font-size:12px;color:#a8c2d9;display:block;margin-top:3px}
+#ndc-intelligent-nav .in-panel-close{width:44px;height:44px;flex:none;border:1px solid #54708a;border-radius:8px;background:#142b41;color:#cde5f9;font-size:24px;line-height:1;cursor:pointer}
+#ndc-intelligent-nav .in-panel-close:hover{background:#2b455d}
+#ndc-intelligent-nav .in-learning-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+#ndc-intelligent-nav .in-cardlist{display:grid;gap:7px}
+#ndc-intelligent-nav .in-item{display:flex;align-items:center;gap:12px;min-height:57px;padding:10px 11px;border:1px solid #35536b9c;border-radius:10px;color:var(--in-ink);text-decoration:none;background:#10263b;transition:background .18s,border-color .18s,transform .18s;min-width:0}
+#ndc-intelligent-nav a.in-item:hover{background:#203c55;border-color:#91b4d0;transform:translateY(-1px)}
+#ndc-intelligent-nav .in-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #6a91b26b;border-radius:9px;color:#b7daf5;background:linear-gradient(150deg,#294b69,#152e45);box-shadow:inset 0 1px 9px #b6e0ff0d;flex:none;font:600 19px/1 system-ui}
+#ndc-intelligent-nav .in-copy{flex:1;min-width:0;display:grid;gap:3px}
+#ndc-intelligent-nav .in-copy strong{font-size:13px;line-height:1.35;font-weight:680;overflow-wrap:anywhere}
+#ndc-intelligent-nav .in-copy small{font-size:12.5px;line-height:1.45;color:var(--in-muted);overflow-wrap:anywhere}
+#ndc-intelligent-nav .in-arrow{font-size:14px;color:#a5c9e6;flex:none;align-self:center}
+#ndc-intelligent-nav .in-status{width:fit-content;font-size:11px;line-height:1.4;color:#b7dac8;letter-spacing:.01em}
+#ndc-intelligent-nav .in-status.planned{color:#cbb98d}
+#ndc-intelligent-nav .in-planned{background:#0d2032;border-style:dashed;color:#b6c7da;cursor:default}
+#ndc-intelligent-nav .in-planned .in-icon{opacity:.67}
+#ndc-intelligent-nav .in-discovery{border:1px solid #52728d8a;border-radius:12px;overflow:hidden;background:#101e30}
+#ndc-intelligent-nav .in-discovery summary{display:flex;align-items:center;gap:10px;list-style:none;padding:13px 12px;min-height:52px;cursor:pointer;background:linear-gradient(105deg,#213c56,#152b42);border-bottom:1px solid transparent;color:#dcefff}
+#ndc-intelligent-nav .in-discovery summary::-webkit-details-marker{display:none}
+#ndc-intelligent-nav .in-discovery[open] summary{border-bottom-color:#46667e}
+#ndc-intelligent-nav .in-discovery summary>span:nth-child(2){flex:1;min-width:0}
+#ndc-intelligent-nav .in-discovery summary .in-chevron{margin-left:auto}
+#ndc-intelligent-nav .in-discovery[open] summary .in-chevron{transform:rotate(225deg)}
+#ndc-intelligent-nav .in-discovery summary strong{font-size:14px}
+#ndc-intelligent-nav .in-discovery summary small{display:block;color:#afc7db;font-size:12.5px;font-weight:400;overflow-wrap:anywhere}
+#ndc-intelligent-nav .in-discovery .in-cardlist{padding:9px}
+#ndc-intelligent-nav .in-discovery[open] .in-cardlist{animation:inOpen .18s ease-out}
+#ndc-intelligent-nav .in-career-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#ndc-intelligent-nav .in-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 14px;border-radius:8px;background:#b6d9f5;color:#092238;font-size:13px;font-weight:720;text-decoration:none;white-space:nowrap;transition:background .18s}
+#ndc-intelligent-nav .in-cta:hover{background:#e1f2ff}
+#ndc-intelligent-nav .in-mobile-toggle{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 13px;color:#e7f3ff;background:#1c374e;border:1px solid #5a7e9b;border-radius:8px;font:650 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+#ndc-intelligent-nav .in-bars{display:grid;gap:4px;width:17px}
+#ndc-intelligent-nav .in-bars i{height:1.5px;background:#c9e1f3;transition:transform .18s,opacity .18s;display:block}
+#ndc-intelligent-nav .in-mobile-toggle[aria-expanded=true] .in-bars i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+#ndc-intelligent-nav .in-mobile-toggle[aria-expanded=true] .in-bars i:nth-child(2){opacity:0}
+#ndc-intelligent-nav .in-mobile-toggle[aria-expanded=true] .in-bars i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+#ndc-intelligent-nav .in-mobile-cta{display:none}
+#ndc-intelligent-nav a:focus-visible,#ndc-intelligent-nav button:focus-visible,#ndc-intelligent-nav summary:focus-visible{outline:2px solid #addcff;outline-offset:3px}
+@keyframes inOpen{from{opacity:0;transform:translateY(-7px) scale(.986)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:1100px){
+#ndc-intelligent-nav .in-bar{padding:12px 20px;gap:12px}
+#ndc-intelligent-nav .in-mobile-toggle{display:flex}
+#ndc-intelligent-nav .in-desktop-cta{display:none}
+#ndc-intelligent-nav .in-menu{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain;padding:13px 20px 19px;background:linear-gradient(140deg,#152b41,#091b2d);border-bottom:1px solid #4e738e;box-shadow:0 15px 30px #0006;margin:0;animation:inOpen .2s ease-out;scrollbar-width:thin}
+#ndc-intelligent-nav .in-menu.in-open{display:grid;gap:7px}
+#ndc-intelligent-nav .in-top-link,#ndc-intelligent-nav .in-trigger{width:100%;justify-content:space-between;min-height:47px;padding:10px 13px;border:1px solid #3d5a706a;border-radius:9px;background:#142b40;text-align:left;white-space:normal;font-size:14px}
+#ndc-intelligent-nav .in-panel{position:static;width:100%;max-height:none;overflow:visible;box-shadow:none;padding:12px;margin-top:7px;border-radius:11px;animation:inOpen .18s ease-out}
+#ndc-intelligent-nav .in-panel-head{margin-bottom:9px;padding-bottom:10px}
+#ndc-intelligent-nav .in-panel-head strong{font-size:14px}
+#ndc-intelligent-nav .in-panel-close{display:none}
+#ndc-intelligent-nav .in-learning-grid{grid-template-columns:1fr;gap:13px}
+#ndc-intelligent-nav .in-cardlist{gap:5px}
+#ndc-intelligent-nav .in-menu{scroll-padding-block:12px;scrollbar-color:#6986a3 #172c41}
+#ndc-intelligent-nav .in-discovery summary{padding:10px;min-height:52px}
+#ndc-intelligent-nav .in-item{min-height:58px}
+#ndc-intelligent-nav .in-career-grid{grid-template-columns:1fr}
+#ndc-intelligent-nav .in-mobile-cta{display:flex;justify-content:center;margin-top:5px}
 }
-@media(max-width:360px){.top .nav{width:calc(100% - 24px)}.top .brand-name{font-size:14px}.top .brand-name small{font-size:8px;letter-spacing:1px}.top .brand{gap:7px}.top .navlinks{padding-inline:12px}.top .nav-symbol{flex-basis:34px;width:34px;height:34px}}
-@media(prefers-reduced-motion:reduce){.top .ndc-group .ndc-panel,.top .ndc-panel a{animation:none!important;transition:none!important}}
-
-/* NDC Discovery: only the new navigation group and its responsive fit. */
-.top .ndc-group[data-group="discovery"] .ndc-panel{left:auto;right:0;transform:none;max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain}
-.top .ndc-group[data-group="discovery"].open .ndc-panel{animation:ndc-career-enter .22s ease-out both}
-@media(min-width:1251px) and (max-width:1450px){.top .nav-cta{display:none}.top .nav{gap:12px}.top .navlinks>a,.top .navlinks>.ndc-group>.dropdown-toggle{padding:9px 10px;font-size:13px}}
-@media(max-width:1250px){.top .nav{min-height:68px;gap:12px}.top .nav-cta{display:none}.top .menu-toggle{display:inline-flex;min-height:44px;min-width:76px}.top .navlinks{display:none;position:absolute;left:0;right:0;top:100%;background:#102541fc;padding:14px max(16px,4vw) 20px;flex-direction:column;align-items:stretch;gap:8px;max-height:calc(100dvh - 105px);overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #527ca4}.top .navlinks.open{display:flex}.top .navlinks>a,.top .navlinks>.ndc-group>.dropdown-toggle{width:100%;justify-content:space-between;padding:11px 13px!important;min-height:46px;font-size:14px}.top .ndc-group{width:100%;min-width:0}.top .ndc-group .ndc-panel,.top .ndc-group[data-group="career"] .ndc-panel,.top .ndc-group[data-group="discovery"] .ndc-panel{position:static;transform:none;width:100%;max-width:100%;max-height:none;margin-top:7px;box-shadow:none;backdrop-filter:none;animation:none!important}}
-
-/* Keep Discovery within Learning; the outer menu handles scroll on compact screens. */
-.top #learningPanel{max-height:calc(100dvh - 110px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
-.top #learningPanel .ndc-learning-discovery{margin-top:5px;border-top:1px solid #6a9ccb40;min-width:0}
-.top #learningPanel .ndc-learning-discovery>summary{list-style:none;cursor:pointer;min-height:64px;touch-action:manipulation;background:#22486845;border-color:#6b9ccd45}
-.top #learningPanel .ndc-learning-discovery>summary::-webkit-details-marker{display:none}
-.top #learningPanel .ndc-learning-discovery>summary:focus-visible{outline:2px solid #a6e7ff;outline-offset:-2px}
-.top #learningPanel .ndc-learning-discovery>summary .nav-copy{flex:1;min-width:0}
-.top #learningPanel .ndc-discovery-chevron{flex:0 0 auto;color:#a4dcff;font-size:20px;line-height:1;padding:2px 4px}
-.top #learningPanel .ndc-learning-discovery[open]>summary .ndc-discovery-chevron{transform:rotate(180deg)}
-.top #learningPanel .ndc-discovery-items{padding:5px 0 0 8px;min-width:0;border-left:1px solid #6a9ccb40;margin:4px 0 0 8px}
-@media(max-width:1250px){.top #learningPanel{max-height:none;overflow:visible;overscroll-behavior:auto}.top #learningPanel .ndc-learning-discovery>summary{min-height:60px}}
-@media(max-width:360px){.top #learningPanel .ndc-discovery-items{padding-left:4px;margin-left:4px}}
+@media(max-width:560px){
+#ndc-intelligent-nav .in-bar{padding:10px 12px;gap:8px}
+#ndc-intelligent-nav .in-brand{gap:8px}
+#ndc-intelligent-nav .in-brand img{width:43px;height:43px}
+#ndc-intelligent-nav .in-brand-copy{font-size:14px}
+#ndc-intelligent-nav .in-brand-copy small{font-size:8px;letter-spacing:.075em}
+#ndc-intelligent-nav .in-mobile-toggle{padding:8px 10px;gap:6px}
+#ndc-intelligent-nav .in-menu{padding:10px 12px 15px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px)}
+#ndc-intelligent-nav .in-panel{padding:9px}
+#ndc-intelligent-nav .in-item{padding:9px 8px;gap:8px}
+#ndc-intelligent-nav .in-icon{width:34px;height:34px;font-size:17px}
+#ndc-intelligent-nav .in-discovery .in-cardlist{padding:6px}
+#ndc-intelligent-nav .in-copy strong{font-size:12.5px}
+}
+@media(max-width:350px){
+#ndc-intelligent-nav .in-brand-copy{font-size:13px}
+#ndc-intelligent-nav .in-brand-copy small{font-size:7.5px;letter-spacing:.045em}
+#ndc-intelligent-nav .in-brand img{width:40px;height:40px}
+#ndc-intelligent-nav .in-menu{padding-inline:9px}
+#ndc-intelligent-nav .in-mobile-toggle{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#ndc-intelligent-nav *,#ndc-intelligent-nav *::before,#ndc-intelligent-nav *::after{animation:none!important;transition:none!important}}
 </style><style id="ndc-living-career-journey-v2">
 /* NDC Living Career Journey V2.0 Rev.01 — component scoped */
 .home-v09 #ndc-career-journey{color-scheme:dark;--bg:#091526;--ink:#edf5ff;--muted:#adbed2;--accent:#a6d7ff;--atlas:url("./ndc-living-career-scenes.webp");--future:url("./ndc-future-career-gateway.webp");--navy:#10243a;font:15px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 63% 0,#25426370,transparent 50%),linear-gradient(145deg,#14263e,#0b1b2e 62%,#112b40);color:var(--ink);scroll-margin-top:95px}
@@ -793,7 +835,35 @@
   #ndc-living-footer .lf-motion{bottom:10px;right:10px}
   #ndc-living-footer nav a{min-height:44px;padding-block:7px}
 }
-</style></head><body class="home-v09"><a class="skip" href="#main" data-local="main">Lewati ke konten</a><div class="preview-label"><strong>Preview internal V0.12</strong> · Belum menerima transaksi</div><header class="top"><div class="wrap nav"><a class="brand" href="./index.html" aria-label="NDC Career Academy Home"><span class="monogram">NDC</span><span class="brand-name">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a><button class="menu-toggle" id="ndcMenuToggle" type="button" aria-expanded="false" aria-controls="ndcNavlinks">Menu</button><nav class="navlinks" id="ndcNavlinks" aria-label="Navigasi utama"><a data-nav="home" class="active" aria-current="page" href="./index.html">Home</a><a data-nav="about" href="./about.html">Tentang Kami</a><div class="dropdown ndc-group" data-group="learning"><button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="learningPanel">NDC Learning<span class="caret" aria-hidden="true"></span></button><div class="dropdown-panel ndc-panel" id="learningPanel" hidden><div class="ndc-panel-heading"><strong>NDC Learning</strong><small>Pusat pembelajaran gratis</small></div><a class="ndc-nav-item" href="./library.html"><span class="nav-symbol book" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Digital Library</strong><small>Buku digital dan materi belajar</small></span></a><a class="ndc-nav-item" href="./virtual-industrial-tour.html"><span class="nav-symbol tour" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Virtual Industrial Tour</strong><small>Jelajahi dunia industri secara virtual</small></span></a><a class="ndc-nav-item" href="./ai-consultant.html"><span class="nav-symbol engineer" aria-hidden="true"></span><span class="nav-copy"><strong>NDC AI Engineer</strong><small>Pembelajaran teknik dan industri</small></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol quiz" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Knowledge Challenge</strong><small>Kuis dan penguatan pengetahuan</small><span class="ndc-status">Dalam pengembangan</span></span></div><details id="ndcLearningDiscovery" class="ndc-learning-discovery"><summary class="ndc-nav-item"><span class="nav-symbol tour" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Discovery</strong><small>Eksplorasi pengetahuan dan teknologi</small></span><span class="ndc-discovery-chevron" aria-hidden="true">⌄</span></summary><div class="ndc-discovery-items"><a class="ndc-nav-item" href="./industrial-equipment-discovery/"><span class="nav-symbol engineer" aria-hidden="true"></span><span class="nav-copy"><strong>Process Engineering Discovery</strong><small>125 peralatan proses industri</small><span class="ndc-status">Katalog tersedia</span></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol tour" aria-hidden="true"></span><span class="nav-copy"><strong>Petroleum Engineering Discovery</strong><small>Eksplorasi dan produksi migas</small><span class="ndc-status">Coming Soon</span></span></div><div class="ndc-nav-item ndc-planned"><span class="nav-symbol book" aria-hidden="true"></span><span class="nav-copy"><strong>Environmental Engineering Discovery</strong><small>Teknologi lingkungan dan keberlanjutan</small><span class="ndc-status">Coming Soon</span></span></div><div class="ndc-nav-item ndc-planned"><span class="nav-symbol engineer" aria-hidden="true"></span><span class="nav-copy"><strong>Laboratory Discovery</strong><small>Instrumen dan analisis laboratorium</small><span class="ndc-status">Coming Soon</span></span></div><a class="ndc-nav-item" href="./career-discovery/"><span class="nav-symbol consult" aria-hidden="true"></span><span class="nav-copy"><strong>Career Discovery</strong><small>Eksplorasi profesi dan dunia kerja</small><span class="ndc-status">Katalog tersedia</span></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol training" aria-hidden="true"></span><span class="nav-copy"><strong>Management Discovery</strong><small>Manajemen dan kepemimpinan</small><span class="ndc-status">Coming Soon</span></span></div></div></details></div></div><div class="dropdown ndc-group" data-group="career"><button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="careerPanel">NDC Career Academy<span class="caret" aria-hidden="true"></span></button><div class="dropdown-panel ndc-panel" id="careerPanel" hidden><div class="ndc-panel-heading"><strong>NDC Career Academy</strong><small>Pengembangan karier · Gratis & premium</small></div><a class="ndc-nav-item" href="./interview.html"><span class="nav-symbol interview" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span></a><a class="ndc-nav-item" href="./career-consultant.html"><span class="nav-symbol consult" aria-hidden="true"></span><span class="nav-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span></a><a class="ndc-nav-item" href="./training-center.html"><span class="nav-symbol training" aria-hidden="true"></span><span class="nav-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span></a><div class="ndc-nav-item ndc-planned"><span class="nav-symbol cv" aria-hidden="true"></span><span class="nav-copy"><strong>NDC CV & Resume Review</strong><small>Pengembangan CV dan resume</small><span class="ndc-status">Dalam pengembangan</span></span></div></div></div><a data-nav="contact" href="./contact.html">Virtual Office</a></nav><a class="btn primary nav-cta" href="./library.html">Mulai belajar →</a></div></header><main id="main" tabindex="-1">
+</style></head><body class="home-v09"><a class="skip" href="#main" data-local="main">Lewati ke konten</a><div class="preview-label"><strong>Preview internal V0.12</strong> · Belum menerima transaksi</div><header id="ndc-intelligent-nav" data-nav-version="2.0" data-nav-revision="01">
+<div class="in-bar">
+<a class="in-brand" href="./index.html" aria-label="NDC Career Academy — Beranda"><img src="./ndc-logo.png" alt="Logo NDC" width="49" height="49"><span class="in-brand-copy">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a>
+<button type="button" class="in-mobile-toggle" aria-controls="in-main-menu" aria-expanded="false"><span class="in-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="in-mobile-label">Menu</span></button>
+<nav class="in-menu" id="in-main-menu" aria-label="Navigasi utama">
+<a class="in-top-link" href="./index.html" aria-current="page">Home</a>
+<a class="in-top-link" href="./about.html">Tentang Kami</a>
+<div class="in-group" data-in-group="learning">
+<button class="in-trigger" type="button" aria-controls="in-learning-panel" aria-expanded="false">NDC Learning<span class="in-chevron" aria-hidden="true"></span></button>
+<div class="in-panel" id="in-learning-panel" hidden>
+<div class="in-panel-head"><div><strong>NDC Learning</strong><small>Pusat pembelajaran gratis</small></div><button type="button" class="in-panel-close" aria-label="Tutup NDC Learning">×</button></div>
+<div class="in-learning-grid"><div class="in-cardlist"><a class="in-item" href="./library.html"><span class="in-icon" aria-hidden="true">▤</span><span class="in-copy"><strong>NDC Digital Library</strong><small>Buku digital dan materi belajar</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./virtual-industrial-tour.html"><span class="in-icon" aria-hidden="true">◈</span><span class="in-copy"><strong>NDC Virtual Industrial Tour</strong><small>Jelajahi dunia industri secara virtual</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./ai-consultant.html"><span class="in-icon" aria-hidden="true">⚙</span><span class="in-copy"><strong>NDC AI Engineer</strong><small>Pembelajaran teknik dan industri</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">✓</span><span class="in-copy"><strong>NDC Knowledge Challenge</strong><small>Kuis dan penguatan pengetahuan</small><span class="in-status planned">Dalam pengembangan</span></span></div></div>
+<details class="in-discovery" open><summary><span class="in-icon" aria-hidden="true">⌕</span><span><strong>NDC Discovery</strong><small>Eksplorasi pengetahuan dan teknologi</small></span><span class="in-chevron" aria-hidden="true"></span></summary><div class="in-cardlist"><a class="in-item" href="./industrial-equipment-discovery/"><span class="in-icon" aria-hidden="true">⚙</span><span class="in-copy"><strong>Process Engineering Discovery</strong><small>125 peralatan proses industri</small><span class="in-status available">Katalog tersedia</span></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">◉</span><span class="in-copy"><strong>Petroleum Engineering Discovery</strong><small>Eksplorasi dan produksi migas</small><span class="in-status planned">Coming Soon</span></span></div><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">◈</span><span class="in-copy"><strong>Environmental Engineering Discovery</strong><small>Teknologi lingkungan dan keberlanjutan</small><span class="in-status planned">Coming Soon</span></span></div><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">⌕</span><span class="in-copy"><strong>Laboratory Discovery</strong><small>Instrumen dan analisis laboratorium</small><span class="in-status planned">Coming Soon</span></span></div><a class="in-item" href="./career-discovery/"><span class="in-icon" aria-hidden="true">➜</span><span class="in-copy"><strong>Career Discovery</strong><small>Eksplorasi profesi dan dunia kerja</small><span class="in-status available">Katalog tersedia</span></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">▥</span><span class="in-copy"><strong>Management Discovery</strong><small>Manajemen dan kepemimpinan</small><span class="in-status planned">Coming Soon</span></span></div></div></details>
+</div>
+</div>
+</div>
+<div class="in-group" data-in-group="career">
+<button class="in-trigger" type="button" aria-controls="in-career-panel" aria-expanded="false">NDC Career Academy<span class="in-chevron" aria-hidden="true"></span></button>
+<div class="in-panel in-career-panel" id="in-career-panel" hidden>
+<div class="in-panel-head"><div><strong>NDC Career Academy</strong><small>Pengembangan karier · Gratis &amp; premium</small></div><button type="button" class="in-panel-close" aria-label="Tutup NDC Career Academy">×</button></div>
+<div class="in-career-grid"><a class="in-item" href="./interview.html"><span class="in-icon" aria-hidden="true">◎</span><span class="in-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./career-consultant.html"><span class="in-icon" aria-hidden="true">◈</span><span class="in-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./training-center.html"><span class="in-icon" aria-hidden="true">▤</span><span class="in-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">▧</span><span class="in-copy"><strong>NDC CV &amp; Resume Review</strong><small>Pengembangan CV dan resume</small><span class="in-status planned">Dalam pengembangan</span></span></div></div>
+</div>
+</div>
+<a class="in-top-link" href="./contact.html">Virtual Office</a>
+<a class="in-cta in-mobile-cta" href="./library.html">Mulai belajar <span aria-hidden="true">↗</span></a>
+</nav>
+<a class="in-cta in-desktop-cta" href="./library.html">Mulai belajar <span aria-hidden="true">↗</span></a>
+</div>
+</header><main id="main" tabindex="-1">
 <section id="ndc-daily-intelligence" data-media-version="5.0" class="section dark" aria-labelledby="ndi-title"><div class="nmc-wrap">
 <header class="nmc-heading"><div><h2 id="ndi-title">NDC Intelligence <em>Media Center.</em></h2><p>Wawasan industri, lingkungan, pengembangan diri, dan karier.</p></div><div class="nmc-edition"><strong id="ndi-date">Memuat edisi…</strong><span id="ndi-date-type" class="edition-type"></span><span class="schedule">Setiap Senin · 06.00 WITA</span></div></header>
 <div id="ndi-edition-content" hidden>
@@ -990,20 +1060,49 @@ if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible
 setInterval(()=>{let now=performance.now(),delta=Math.min(now-last,250);last=now;if(!playing||!visible||document.hidden||hover||focused)return;elapsed+=delta;if(elapsed>=7000)select(index+1)},100);
 select(0);sync();
 })();
-</script><script>(()=>{const q=document.querySelector('#home-products .product-grid');if(!q)return;const m=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');for(const c of q.querySelectorAll('.product-card')){let frame=0;const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;for(const k of ['--rx','--ry','--mx','--my'])c.style.removeProperty(k)};c.addEventListener('pointermove',e=>{if(!m.matches||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');frame=0})});c.addEventListener('pointerleave',reset);m.addEventListener?.('change',reset)}})();</script><script id="ndc-nav-v1-js">
-(()=> {
-  const nav=document.getElementById('ndcNavlinks'), menu=document.getElementById('ndcMenuToggle');
-  const groups=[...nav.querySelectorAll('.ndc-group')];
-  const small=matchMedia('(max-width:1250px)');
-  function mode(group,open){const t=group.querySelector('button'),p=group.querySelector('.ndc-panel');group.classList.toggle('open',open);t.setAttribute('aria-expanded',String(open));p.hidden=!open;if(!open)group.querySelector('#ndcLearningDiscovery')?.removeAttribute('open')}
-  function closeGroups(except){for(const g of groups)if(g!==except)mode(g,false)}
-  function closeMenu(){closeGroups();nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
-  for(const g of groups){const t=g.querySelector('button');t.addEventListener('click',()=>{const open=!g.classList.contains('open');closeGroups(g);mode(g,open)});g.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu))}
-  menu.addEventListener('click',()=>{const open=!nav.classList.contains('open');if(!open)closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true')}});
-  document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu();else if(!groups.some(g=>g.contains(e.target)))closeGroups()});
-  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=groups.find(g=>g.classList.contains('open'));if(g){const detail=g.querySelector('#ndcLearningDiscovery[open]');if(detail){detail.open=false;detail.querySelector('summary').focus()}else{mode(g,false);g.querySelector('button').focus()}}else if(nav.classList.contains('open')){closeMenu();menu.focus()}});
-  nav.querySelectorAll(':scope > a').forEach(a=>a.addEventListener('click',closeMenu));
-  small.addEventListener('change',closeMenu);
+</script><script>(()=>{const q=document.querySelector('#home-products .product-grid');if(!q)return;const m=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');for(const c of q.querySelectorAll('.product-card')){let frame=0;const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;for(const k of ['--rx','--ry','--mx','--my'])c.style.removeProperty(k)};c.addEventListener('pointermove',e=>{if(!m.matches||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');frame=0})});c.addEventListener('pointerleave',reset);m.addEventListener?.('change',reset)}})();</script><script id="ndc-intelligent-nav-v2-js">
+(()=>{
+"use strict";
+const root=document.getElementById("ndc-intelligent-nav");if(!root)return;
+const menu=root.querySelector(".in-menu"),toggle=root.querySelector(".in-mobile-toggle"),label=toggle.querySelector(".in-mobile-label"),mobile=matchMedia("(max-width:1100px)"),groups=[...root.querySelectorAll(".in-group")].map(el=>({el,button:el.querySelector(".in-trigger"),panel:el.querySelector(".in-panel"),close:el.querySelector(".in-panel-close")}));
+const discovery=root.querySelector(".in-discovery"),desktopCta=root.querySelector(".in-desktop-cta"),mobileCta=root.querySelector(".in-mobile-cta"),home=root.querySelector(".in-top-link");
+let open=null,menuOpen=false;
+function syncDiscovery(){if(discovery)discovery.open=!mobile.matches;}
+function setGroup(next,focus=false){
+ const prev=open;
+ for(const g of groups){const selected=g===next;g.button.setAttribute("aria-expanded",String(selected));g.panel.hidden=!selected;}
+ open=next;
+ if(next&&mobile.matches&&Number.isFinite(next.button.offsetTop)){const top=next.button.offsetTop;const bottom=top+next.button.offsetHeight;if(top<menu.scrollTop||bottom>menu.scrollTop+menu.clientHeight)menu.scrollTop=Math.max(0,top-12);}
+ if(focus&&prev)prev.button.focus();
+}
+function setMenu(value,focus=false){
+ const wasOpen=menuOpen;
+ menuOpen=Boolean(value&&mobile.matches);
+ menu.classList.toggle("in-open",menuOpen);toggle.setAttribute("aria-expanded",String(menuOpen));label.textContent=menuOpen?"Tutup":"Menu";
+ if(menuOpen&&!wasOpen)menu.scrollTop=0;
+ if(!menuOpen)setGroup(null);
+ if(focus&&mobile.matches)toggle.focus();
+}
+for(const g of groups){
+ g.button.addEventListener("click",()=>setGroup(open===g?null:g));
+ g.close.addEventListener("click",()=>setGroup(null,true));
+}
+toggle.addEventListener("click",()=>setMenu(!menuOpen));
+document.addEventListener("pointerdown",e=>{if(!root.contains(e.target)){setGroup(null);if(menuOpen)setMenu(false);}});
+document.addEventListener("focusin",e=>{if(!root.contains(e.target)){if(open)setGroup(null);if(menuOpen)setMenu(false);}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(open){e.preventDefault();setGroup(null,true)}else if(menuOpen){e.preventDefault();setMenu(false,true)}});
+for(const a of root.querySelectorAll("a"))a.addEventListener("click",()=>{setGroup(null);if(menuOpen)setMenu(false)});
+mobile.addEventListener?.("change",()=>{
+ const active=document.activeElement,focusInMenu=menu.contains(active),owner=groups.find(g=>g.el.contains(active));
+ setGroup(null);setMenu(false);syncDiscovery();
+ if(mobile.matches&&(focusInMenu||active===desktopCta))toggle.focus();
+ else if(!mobile.matches){
+  if(owner)owner.button.focus();
+  else if(active===mobileCta)desktopCta?.focus();
+  else if(active===toggle)home?.focus();
+ }
+});
+syncDiscovery();setMenu(false);
 })();
 </script>
 <script type="application/json" id="ndc-embedded-edition">{"schemaVersion":3,"revision":1,"trial":{"pilot":"2026-12-26","start":"2026-12-28","end":"2027-01-18","dates":["2026-12-28","2027-01-04","2027-01-11","2027-01-18"],"time":"06:00","timezone":"Asia/Makassar"},"editions":[{"date":"2026-12-26","cards":[{"category":"industry","type":"news","tag":"Industri maritim","title":"Galangan kapal yang lebih efisien","summary":"BRIN dan PT PAL mengembangkan riset galangan kapal ramah lingkungan untuk mengurangi penggunaan energi, material, dan limbah produksi.","more":"Kerja sama riset ditandatangani pada 22 Desember 2026. Bagi mahasiswa, topik ini memperlihatkan hubungan antara teknologi manufaktur, efisiensi material, keselamatan, dan daya saing industri. Riset sedang dikembangkan; hasil atau penghematan belum diklaim.","sourceName":"BRIN","sourceUrl":"https://brin.go.id/news/132337/kurangi-limbah-dan-penggunaan-energi-brin-pt-pal-kembangkan-galangan-kapal-ramah-lingkungan","sourceDate":"2026-12-24","deadline":null,"applicationUrl":null},{"category":"environment","type":"learning","tag":"Pengolahan air","title":"Mengapa pengolahan air limbah bertahap?","summary":"Tahap fisik dan biologis memiliki fungsi berbeda dalam mengurangi pencemar air limbah.","more":"Pengolahan awal memisahkan material kasar, pengendapan mengurangi padatan, dan proses biologis membantu menguraikan zat organik. Pemilihan unit proses bergantung pada karakteristik air limbah dan tujuan pengolahan, bukan satu skema untuk semua industri.","sourceName":"US Environmental Protection Agency","sourceUrl":"https://www.epa.gov/sites/production/files/2015-09/documents/primer.pdf","sourceDate":null,"deadline":null,"applicationUrl":null},{"category":"human","type":"learning","tag":"Kerja sama","title":"Komunikasi yang membangun tim","summary":"Kemampuan mendengarkan, menjelaskan informasi, dan menyepakati pembagian tugas dapat dilatih sejak kuliah.","more":"Dalam proyek kelompok, tetapkan tanggung jawab, dokumentasikan kemajuan, dan berikan umpan balik dengan hormat. Kerangka kompetensi kerja ILO mencakup komunikasi, kerja tim, pemecahan masalah, dan kapasitas untuk terus belajar.","sourceName":"International Labour Organization","sourceUrl":"https://www.ilo.org/media/439821/download","sourceDate":null,"deadline":null,"applicationUrl":null},{"category":"career","type":"opportunity","tag":"Beasiswa internasional","title":"Stipendium Hungaricum 2027/2028","summary":"Kemdiktisaintek mengumumkan kesempatan studi di Hongaria bagi WNI untuk jenjang S1, S2, S3, dan program non-gelar.","more":"Pengumuman resmi diterbitkan 22 Desember 2026. Batas pengajuan 15 Januari 2027 pukul 14.00 CET (21.00 WITA). Periksa syarat program, dokumen, dan ketentuan nominasi pada pengumuman resmi; pendaftaran tidak menjamin kelulusan seleksi.","sourceName":"Kemdiktisaintek","sourceUrl":"https://kemdiktisaintek.go.id/announcement/article/tawaran-beasiswa-stipendium-hungaricum-scholarship-programme-tahun-20272028","sourceDate":"2026-12-22","deadline":"2027-01-15T21:00:00+08:00","applicationUrl":"https://stipendiumhungaricum.hu/apply/"}],"reviewNote":"Sumber resmi diperiksa; riset yang sedang berjalan tidak disajikan sebagai hasil pasti. Pengantar teknik dan kompetensi diberi label materi edukasi. Beasiswa memiliki tautan dan tenggat resmi; bukan jaminan penerimaan.","id":"editorial-weekly-2026-12-26"}],"lastRun":{"editionDate":"2026-12-26","savedAt":"2026-12-26T02:34:04.458Z","kind":"pilot","roles":[{"name":"NOVA","result":"Empat konten dan referensi diterima"},{"name":"ATLAS","result":"Validasi kategori, struktur, tanggal dan domain sumber lulus"},{"name":"NEXUS","result":"Edisi awal disiapkan dari data yang telah diverifikasi"}]}}</script>
