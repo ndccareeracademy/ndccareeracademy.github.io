@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NDC Offshore V3.1, Authentic Offshore Visitor Experience</title>
+<meta name="description" content="Kunjungan virtual 3D ke fasilitas produksi lepas pantai fiktif milik NDC Learning. Bersama Alex, ikuti minyak, gas, dan air dari sumur gas lift dan ESP sampai ke darat melalui 24 zona, 425 titik belajar, dan 20 simulasi.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04233f">
+<link rel="icon" href="assets/img/ndc-logo-asli.png">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body class="intro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 5h6v5H3zM15 14h6v5h-6zM9 7.500h3v9h3"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M7 16c3 0 3-8 6-8s3 5 7 5"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15 9c1.500 1.700 1.500 4.300 0 6M17.500 6.500c3 3.200 3 7.800 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+<symbol id="i-xray" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8M12 8v8"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><path d="M4 9l8-5 8 5-8 5zM4 15l8 5 8-5"/></symbol>
+<symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 9h8v7h10M3 13h4v7h14M17 13l3 3-3 3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.300 4M5 4v5h5"/></symbol>
+<symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 14h18l-3 5H6zM7 14V9h8l2 5M10 9V5M2 21c2-1 3-1 5 0s3 1 5 0 3-1 5 0 3 1 5 0"/></symbol>
+<symbol id="i-heli" viewBox="0 0 24 24"><path d="M3 5h16M11 5v3M5 12c0-2 3-4 7-4 4.500 0 7 2.500 7 5s-2 3-5 3H9c-2.500 0-4-2-4-4zM5 12H2M8 19h10M10 16v3M15 16v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="1.800"/><path d="M10 21l2-6-2.500-2.500L11 8l3 1 2 3h3M12 15l3 2 1 4M11 8L7.500 10 7 13.500"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4h9v17M3 21h18M12 12.500v.01M18 8l3 3-3 3"/></symbol><symbol id="i-fp" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></symbol><symbol id="i-air" viewBox="0 0 24 24"><path d="M12 3v8M8.500 7.500L12 11l3.500-3.500M4 15l8-3 8 3-8 5z"/></symbol><symbol id="i-sea" viewBox="0 0 24 24"><path d="M2 8c2-1.500 3-1.500 5 0s3 1.500 5 0 3-1.500 5 0 3 1.500 5 0M12 11v9M8.500 16.500L12 20l3.500-3.500"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/></symbol><symbol id="i-lay" viewBox="0 0 24 24"><path d="M4 18h5v-4h5v-4h5V6"/></symbol>
+<symbol id="i-tpagi" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 9V4M9.500 6.500L12 4l2.500 2.500M4 11l1.500 1.500M20 11l-1.500 1.500"/></symbol><symbol id="i-tsiang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></symbol><symbol id="i-tsenja" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 4v5M9.500 6.500L12 9l2.500-2.500M4 11l1.500 1.500M20 11l-1.500 1.500"/></symbol><symbol id="i-tmalam" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></symbol>
+</defs></svg>
+<canvas id="gl" tabindex="0" aria-label="Tampilan 3D platform. Geser untuk memutar, cubit atau gulir untuk memperbesar."></canvas>
+<div id="fade"></div>
+<div id="marks" aria-label="Titik belajar di zona ini"></div>
+<main id="intro">
+ <div class="in">
+  <img src="assets/img/ndc-logo-asli.png" width="84" height="84" alt="Logo NDC">
+  <h1>NDC Offshore</h1>
+  <p class="sub">Kunjungan resmi ke anjungan produksi. Daftar sebagai tamu, ikuti induksi, menyeberang, lalu telusuri aliran minyak bersama Alex.</p>
+  <div id="ldw"><div id="ld"><i></i></div><p id="ldt" role="status">Menyiapkan laut dan platform</p></div>
+  <div id="go" hidden>
+   <button class="big" id="gTour"><svg><use href="#i-walk"/></svg><b>Guided Tour</b><span>Dari penerimaan tamu sampai senja di helideck, sekitar 20 sampai 25 menit</span></button>
+   <button class="big" id="gFree"><svg><use href="#i-eye"/></svg><b>Free Exploration</b><span>Jelajahi deck dan ruangan sendiri</span></button>
+  </div>
+  <button class="big" id="gLearn"><svg><use href="#i-book"/></svg><b>Learning Mode</b><span>Seluruh materi tanpa 3D, cocok untuk HP ringan</span></button>
+  <div id="go2" hidden>
+   <p id="go2T"></p>
+   <button class="big" id="gBoat"><svg><use href="#i-boat"/></svg><b>Naik kapal</b><span>Perjalanan 40 detik</span></button>
+   <button class="big" id="gHeli"><svg><use href="#i-heli"/></svg><b>Naik helikopter</b><span>Perjalanan 30 detik</span></button>
+   <button class="lnk" id="gDir">Langsung masuk ke platform</button>
+   <label class="ck"><input type="checkbox" id="lowm"> Kurangi gerakan kamera</label>
+   <button class="lnk" id="gBk">Pilih cara lain</button>
+  </div>
+  <p class="fine">Simulasi edukatif — bukan prosedur operasi, pelatihan keselamatan tersertifikasi, desain teknik, atau izin lingkungan. Fasilitas, angka, dan orang di dalam tur ini fiktif.</p>
+ </div>
+</main>
+<div id="hud" hidden>
+ <header id="top"><a id="back" href="https://ndccareeracademy.github.io/virtual-industrial-tour.html" aria-label="Kembali ke daftar tur"><img src="assets/img/ndc-logo-asli.png" width="42" height="42" alt="NDC"></a><button id="zb" aria-expanded="false"><small id="zn"></small><b id="zt"></b></button></header>
+ <nav id="nav"><button id="nS" title="Cari alat"><svg><use href="#i-search"/></svg><span>Cari</span></button><button id="nP" title="Diagram alir"><svg><use href="#i-flow"/></svg><span>Diagram</span></button><button id="nM" title="Simulasi"><svg><use href="#i-sim"/></svg><span>Simulasi</span></button><button id="nQ" title="Misi engineer"><svg><use href="#i-flag"/></svg><span>Misi</span></button><button id="nA" title="Suara"><svg><use href="#i-snd"/></svg><span>Suara</span></button><button id="nO" title="Menu"><svg><use href="#i-menu"/></svg><span>Menu</span></button></nav>
+ <div id="views" role="group" aria-label="Pilihan tampilan"><button id="vB" aria-expanded="true"><svg><use href="#i-view"/></svg><span>Tampilan</span></button><button id="qC"><svg><use href="#i-eye"/></svg><span>Dari belakang</span></button><button id="qX" aria-label="X-Ray"><svg><use href="#i-xray"/></svg><span>X-Ray</span></button><div id="vl"></div></div>
+ <div id="mw"><canvas id="map" width="300" height="300" aria-label="Peta lantai"></canvas><button id="deck"><svg><use href="#i-lay"/></svg><span id="mapT">Pindah lantai</span></button></div>
+ <div id="gate"></div>
+ <button id="iB"><svg><use href="#i-info"/></svg><span id="iT"></span></button>
+ <aside id="info" aria-live="off"></aside>
+ <div id="cap" hidden><img src="assets/img/alex.jpg" width="56" height="56" alt=""><div><b id="capn">Alex</b><p id="capt" aria-live="polite"></p></div><button id="cpP" aria-label="Jeda narasi"><svg><use href="#i-pause"/></svg></button><button id="cpX" aria-label="Lewati narasi"><svg><use href="#i-next"/></svg></button></div>
+ <div id="bar"><button id="bB" aria-label="Zona sebelumnya"><svg><use href="#i-back"/></svg></button><button id="bT"><svg><use href="#i-play"/></svg><span>Ikuti Alex</span></button><button id="bN" aria-label="Zona berikutnya"><svg><use href="#i-next"/></svg></button></div>
+ <div id="ch" hidden><button id="chL" aria-label="Lihat rute kunjungan"><small id="chN"></small><b id="chT"></b><i><i id="chB"></i></i></button><button id="chP" aria-label="Tempat sebelumnya"><svg><use href="#i-back"/></svg></button><button id="chJ" aria-label="Jeda dan berkeliling"><svg><use href="#i-pause"/></svg></button><button id="chX" aria-label="Tempat berikutnya"><svg><use href="#i-next"/></svg></button><button id="chQ" aria-label="Hentikan tur"><svg><use href="#i-x"/></svg></button></div>
+ <div id="ask" hidden role="group" aria-live="polite"></div>
+ <div id="mis" hidden></div>
+ <div id="joy" hidden><i></i></div>
+ <p id="lab">Simulasi edukatif — bukan prosedur operasi, pelatihan keselamatan tersertifikasi, desain teknik, atau izin lingkungan</p>
+</div>
+<div id="trip" hidden><div class="tt"><b id="trT"></b><span id="trC"></span></div><div id="trB"><i></i></div><div class="tb"><p id="trS"></p><div class="ta"><button id="trP">Jeda</button><button id="trR">Ulangi</button><button id="trW"></button><button id="trV">Mata sendiri</button><button id="trM">Bisukan</button><button id="trK" class="pri">Lewati</button></div></div></div>
+<dialog id="dlg"><div class="dh"><h2 id="dT"></h2><button id="dX" aria-label="Tutup"><svg><use href="#i-x"/></svg></button></div><div id="dB"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript><p style="position:fixed;inset:0;background:#04233f;color:#fff;padding:40px;margin:0">Tur ini membutuhkan JavaScript. Daftar 425 titik belajar tetap tersedia di <a style="color:#9fd8ff" href="docs/DAFTAR_ALAT.csv">DAFTAR_ALAT.csv</a>.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body></html>
