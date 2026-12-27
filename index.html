@@ -867,7 +867,140 @@
 @media(min-width:651px) and (max-width:720px){#ndc-first-impression{width:calc(100% - 30px)}}
 @media(max-width:360px){#ndc-first-impression{width:calc(100% - 24px)}}
 #ndc-first-impression [hidden]{display:none!important}
-</style></head><body class="home-v09"><a class="skip" href="#main" data-local="main">Lewati ke konten</a><div class="preview-label"><strong>Preview internal V0.12</strong> · Belum menerima transaksi</div><header id="ndc-intelligent-nav" data-nav-version="2.0" data-nav-revision="01">
+</style><style id="ndc-seamless-v1-css">
+/* NDC Seamless Experience V1.0 — homepage-only harmony layer.
+   Existing section content, controls, and animation state remain independent. */
+body.home-v09 {
+  --se-gutter:32px; --se-max:1200px;
+  --se-width:min(var(--se-max),calc(100% - 2 * var(--se-gutter)));
+  --se-gap:clamp(30px,3.4vw,48px);
+  --se-radius:16px; --se-ink:#eff7ff; --se-muted:#b7c9db;
+  --se-ice:#b7dafa; --se-line:#54749163;
+  --se-shadow:0 14px 34px #020a193e, inset 0 1px 0 #c7e6ff0c;
+  background:#0b192b; color:var(--se-ink);
+}
+.home-v09 #main {
+  background:
+    radial-gradient(ellipse 70% 26% at 80% 5%,#24476950 0%,transparent 80%),
+    radial-gradient(ellipse 61% 30% at 10% 65%,#1f38554d 0%,transparent 82%),
+    linear-gradient(180deg,#0d1e33 0%,#0c1a2d 50%,#0b192b 100%);
+  display:flow-root;
+}
+/* Keep the tested mobile drawer full-width; align desktop content to the shared rail. */
+@media(min-width:1101px) {
+  .home-v09 #ndc-intelligent-nav .in-bar {max-width:none;width:var(--se-width);padding-inline:0}
+  .home-v09 #ndc-intelligent-nav .in-panel {right:0}
+}
+.home-v09 #ndc-intelligent-nav {
+  border-bottom-color:#54749166;
+  box-shadow:0 7px 24px #020b194d;
+}
+.home-v09 #ndc-first-impression,
+.home-v09 #ndc-daily-intelligence .nmc-wrap,
+.home-v09 #ndc-career-journey .lcj2-wrap,
+.home-v09 #ndc-living-footer .lf-container {
+  width:var(--se-width); max-width:none; margin-inline:auto;
+}
+.home-v09 #ndc-first-impression {
+  margin-top:clamp(20px,2.5vw,30px);
+  border-radius:var(--se-radius); border-color:var(--se-line); box-shadow:var(--se-shadow);
+}
+.home-v09 #ndc-daily-intelligence,
+.home-v09 #ndc-career-journey {
+  background:transparent; border:0; padding:var(--se-gap) 0;
+  position:relative; isolation:isolate;
+}
+.home-v09 #ndc-daily-intelligence {padding-bottom:0}
+.home-v09 #ndc-career-journey {padding-bottom:var(--se-gap)}
+.home-v09 #ndc-living-footer {
+  border:0;
+  background:linear-gradient(180deg,#0b192b,#081625 75%);
+}
+.home-v09 #ndc-living-footer .lf-container {padding:0 0 0}
+.home-v09 #ndc-daily-intelligence .nmc-heading,
+.home-v09 #ndc-career-journey .lcj2-heading {margin-bottom:clamp(16px,1.8vw,24px)}
+.home-v09 #ndc-daily-intelligence .nmc-heading h2,
+.home-v09 #ndc-career-journey .lcj2-heading h2,
+.home-v09 #ndc-living-footer .lf-banner h2 {
+  font:500 clamp(31px,3.35vw,47px)/1.12 Georgia,"Times New Roman",serif;
+  letter-spacing:-.04em; color:var(--se-ink);
+}
+.home-v09 #ndc-first-impression h1 {letter-spacing:-.04em}
+.home-v09 #ndc-daily-intelligence .nmc-heading h2 em,
+.home-v09 #ndc-career-journey .lcj2-heading h2 em,
+.home-v09 #ndc-living-footer .lf-banner h2 em {color:var(--se-ice)}
+.home-v09 #ndc-daily-intelligence .nmc-heading p,
+.home-v09 #ndc-career-journey .lcj2-heading p {color:var(--se-muted);margin-top:8px}
+.home-v09 #ndc-daily-intelligence .nmc-feature,
+.home-v09 #ndc-career-journey .lcj2-stage,
+.home-v09 #ndc-living-footer .lf-banner {
+  border-radius:var(--se-radius); box-shadow:var(--se-shadow);
+}
+.home-v09 #ndc-career-journey .lcj2-stage[aria-selected=true] {
+  box-shadow:0 12px 26px #020b164f,0 0 18px color-mix(in srgb,var(--card) 16%,transparent)
+}
+.home-v09 #ndc-daily-intelligence .nmc-feature,
+.home-v09 #ndc-living-footer .lf-banner {border-color:var(--se-line)}
+/* A narrow luminous seam connects sections; no additional boxes or scripts
+   interfere with the existing UI. The gradient is always static unless
+   its section is entering the viewport. */
+.home-v09 #ndc-career-journey::before {
+  content:""; position:absolute; pointer-events:none;
+  width:var(--se-width); height:1px; left:50%; top:calc(var(--se-gap) * .44);
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,#6489ae4d 16%,#b7dcfb69 50%,#6489ae4d 84%,transparent);
+  background-size:100% 100%;
+}
+.home-v09 #ndc-career-journey.se-enter::before {animation:se-seam 1.15s ease-out both}
+.home-v09 #ndc-daily-intelligence.se-enter .nmc-heading,
+.home-v09 #ndc-career-journey.se-enter .lcj2-heading {
+  animation:se-arrive .55s cubic-bezier(.22,.7,.3,1) both;
+}
+@keyframes se-arrive {from{transform:translateY(8px)}to{transform:translateY(0)}}
+@keyframes se-seam {from{opacity:.45}50%{opacity:1}to{opacity:.8}}
+@media(max-width:950px) {body.home-v09{--se-gutter:20px}}
+@media(max-width:720px) {
+  body.home-v09{--se-gutter:15px;--se-gap:32px;--se-radius:13px}
+  .home-v09 #ndc-first-impression{margin-top:16px}
+  .home-v09 #ndc-daily-intelligence .nmc-heading h2,
+  .home-v09 #ndc-career-journey .lcj2-heading h2,
+  .home-v09 #ndc-living-footer .lf-banner h2{font-size:clamp(28px,6.7vw,38px)}
+  .home-v09 #ndc-living-footer .lf-banner-copy{padding-inline:19px}
+  .home-v09 #ndc-daily-intelligence .nmc-heading p,
+  .home-v09 #ndc-career-journey .lcj2-heading p{font-size:14px}
+}
+@media(max-width:360px){
+  body.home-v09{--se-gutter:12px;--se-gap:28px}
+  .home-v09 #ndc-living-footer .lf-banner-copy{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-v09 #ndc-career-journey.se-enter::before,
+  .home-v09 #ndc-daily-intelligence.se-enter .nmc-heading,
+  .home-v09 #ndc-career-journey.se-enter .lcj2-heading {animation:none!important}
+}
+</style>
+<style id="ndc-seamless-v1-rev01">
+/* NDC Seamless Experience V1.0 Rev.01 — First Impression mobile refinement.
+   Preserve the approved desktop layout, image, controls and animation. */
+@media(max-width:650px){
+  .home-v09 #ndc-first-impression .fi-control{
+    top:auto;bottom:14px;right:16px;
+  }
+}
+@media(max-width:480px){
+  .home-v09 #ndc-first-impression .fi-visual{
+    height:clamp(130px,34vw,160px);
+  }
+  .home-v09 #ndc-first-impression .fi-visual img{
+    width:132%;max-width:none;margin-left:-32%;
+    object-position:50% 13%;
+  }
+}
+@media(max-width:350px){
+  .home-v09 #ndc-first-impression .fi-control{right:13px}
+}
+</style>
+</head><body class="home-v09"><a class="skip" href="#main" data-local="main">Lewati ke konten</a><div class="preview-label"><strong>Preview internal V0.12</strong> · Belum menerima transaksi</div><header id="ndc-intelligent-nav" data-nav-version="2.0" data-nav-revision="01">
 <div class="in-bar">
 <a class="in-brand" href="./index.html" aria-label="NDC Career Academy — Beranda"><img src="./ndc-logo.png" alt="Logo NDC" width="49" height="49"><span class="in-brand-copy">Career Academy<small>LEARN. PREPARE. SUCCEED.</small></span></a>
 <button type="button" class="in-mobile-toggle" aria-controls="in-main-menu" aria-expanded="false"><span class="in-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="in-mobile-label">Menu</span></button>
@@ -1213,6 +1346,21 @@ setInterval(()=>{const now=performance.now(),delta=Math.min(now-last,200);last=n
 try{load(JSON.parse($("ndc-embedded-edition").textContent),true);text("nmc-data-note","Data edisi tersimpan · dapat dibaca offline")}catch{text("ndi-empty","Edisi belum dapat dimuat. Periksa edisi terbaru.")}
 window.addEventListener?.("pageshow",syncRead);window.addEventListener?.("storage",syncRead);
 syncPause();if(location.protocol==="http:"||location.protocol==="https:"){refresh();setInterval(()=>refresh(),60000)}
+})();
+</script>
+<script id="ndc-seamless-v1-js">
+/* Optional progressive enhancement; sections are fully visible without JS. */
+(()=>{"use strict";
+ if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ const sections=["ndc-daily-intelligence","ndc-career-journey"].map(id=>document.getElementById(id)).filter(Boolean);
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+     if(!entry.isIntersecting) continue;
+     entry.target.classList.add("se-enter");
+     observer.unobserve(entry.target);
+   }
+ },{threshold:.12});
+ sections.forEach(section=>observer.observe(section));
 })();
 </script>
 </body></html>
