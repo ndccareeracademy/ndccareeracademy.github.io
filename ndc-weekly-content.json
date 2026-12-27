@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "revision": 1,
+  "revision": 2,
   "trial": {
     "pilot": "2026-12-26",
     "start": "2026-12-28",
@@ -15,6 +15,65 @@
     "timezone": "Asia/Makassar"
   },
   "editions": [
+    {
+      "date": "2026-12-28",
+      "id": "editorial-weekly-2026-12-28",
+      "cards": [
+        {
+          "category": "industry",
+          "type": "news",
+          "tag": "Teknologi migas",
+          "title": "Kendali elektrik zona reservoir diterapkan di lepas pantai Brasil",
+          "summary": "SLB dan Petrobras melaporkan pemasangan sistem completion elektrik di lapangan Búzios untuk mengendalikan zona reservoir melalui satu jalur listrik.",
+          "more": "Siaran resmi 9 Desember 2026 menjelaskan bahwa tiga katup pengendali aliran zona dan empat sensor permanen bawah sumur terhubung melalui satu jalur kontrol listrik. Teknologi ini menjadi contoh integrasi instrumentasi, kendali proses dan teknik perminyakan. Manfaat jangka panjang tidak dianggap sebagai hasil yang sudah terbukti.",
+          "sourceName": "SLB",
+          "sourceUrl": "https://www.slb.com/newsroom/press-release/2026/pr-2026-1209-slb-petrobras",
+          "sourceDate": "2026-12-09",
+          "deadline": null,
+          "applicationUrl": null
+        },
+        {
+          "category": "environment",
+          "type": "news",
+          "tag": "Energi terbarukan",
+          "title": "IEA memproyeksikan kapasitas energi terbarukan mendekati 9.700 GW pada 2030",
+          "summary": "Analisis IEA menyebut kapasitas pembangkit listrik terbarukan global diproyeksikan mencapai hampir 9.700 GW pada 2030, melampaui gabungan target nasional sekitar 17%.",
+          "more": "Laporan yang diumumkan pada 18 Desember 2026 membedakan target nasional dari proyeksi pembangunan aktual. Integrasi jaringan, pembiayaan dan perizinan tetap menjadi tantangan. Angka 9.700 GW merupakan proyeksi kapasitas terpasang, bukan produksi listrik atau kapasitas yang telah tercapai.",
+          "sourceName": "International Energy Agency (IEA)",
+          "sourceUrl": "https://www.iea.org/news/renewable-power-is-growing-faster-than-national-ambitions-but-stronger-action-is-needed-to-meet-cop28-tripling-goal",
+          "sourceDate": "2026-12-18",
+          "deadline": null,
+          "applicationUrl": null
+        },
+        {
+          "category": "human",
+          "type": "news",
+          "tag": "Kompetensi era AI",
+          "title": "ILO tekankan keterampilan manusia dalam menghadapi perubahan teknologi",
+          "summary": "ILO pada 1 Desember 2026 menekankan perlunya mempersiapkan pekerja menghadapi AI dengan kombinasi keterampilan digital, teknis dan kemampuan manusia.",
+          "more": "Berpikir kritis, pemecahan masalah dan komunikasi tetap penting saat tugas pekerjaan berubah. ILO juga mengingatkan bahwa peningkatan produktivitas melalui AI tidak otomatis memperbaiki kondisi kerja. Praktik bagi mahasiswa: gunakan AI untuk membantu tugas, periksa hasilnya secara mandiri, dan jelaskan alasan di balik keputusan.",
+          "sourceName": "International Labour Organization (ILO)",
+          "sourceUrl": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue",
+          "sourceDate": "2026-12-01",
+          "deadline": null,
+          "applicationUrl": null
+        },
+        {
+          "category": "career",
+          "type": "news",
+          "tag": "Kompetensi konstruksi",
+          "title": "96 pemuda Filipina selesaikan pelatihan digital dan hijau untuk konstruksi",
+          "summary": "ILO melaporkan 96 pemuda menyelesaikan program pelatihan BRIDGE Construction di Filipina yang menggabungkan kompetensi teknis, pengalaman kerja terbimbing dan bimbingan karier.",
+          "more": "Pengumuman 11 Desember 2026 mencatat kegiatan kelulusan pada 10 Desember. Salah satu materi utamanya adalah Building Information Modelling (BIM), yaitu pengelolaan representasi digital proyek bangunan. Mahasiswa dapat menjadikan keterampilan BIM sebagai bahan eksplorasi karier konstruksi. Ini berita kelulusan, bukan pengumuman pendaftaran atau jaminan pekerjaan.",
+          "sourceName": "International Labour Organization (ILO)",
+          "sourceUrl": "https://www.ilo.org/resource/news/ilo-and-korea-advance-digital-and-green-skills-youth-philippine",
+          "sourceDate": "2026-12-11",
+          "deadline": null,
+          "applicationUrl": null
+        }
+      ],
+      "reviewNote": "Empat halaman primer dibuka dan tanggal publikasi diperiksa pada 28 Desember 2026 WITA. Seluruh berita berusia 10–27 hari; URL berbeda dan belum digunakan pada arsip. Proyeksi IEA dibedakan dari capaian aktual, klaim teknologi SLB diatribusikan kepada perusahaan, dan berita kelulusan ILO tidak disajikan sebagai peluang pendaftaran."
+    },
     {
       "date": "2026-12-26",
       "cards": [
@@ -76,9 +135,9 @@
     }
   ],
   "lastRun": {
-    "editionDate": "2026-12-26",
-    "savedAt": "2026-12-26T02:34:04.458Z",
-    "kind": "pilot",
+    "editionDate": "2026-12-28",
+    "savedAt": "2026-12-28T06:02:41+08:00",
+    "kind": "trial",
     "roles": [
       {
         "name": "NOVA",
@@ -86,11 +145,11 @@
       },
       {
         "name": "ATLAS",
-        "result": "Validasi kategori, struktur, tanggal dan domain sumber lulus"
+        "result": "Empat sumber dan tanggal diperiksa; struktur valid"
       },
       {
         "name": "NEXUS",
-        "result": "Edisi awal disiapkan dari data yang telah diverifikasi"
+        "result": "Edisi tersimpan pada data publik NDC"
       }
     ]
   }
