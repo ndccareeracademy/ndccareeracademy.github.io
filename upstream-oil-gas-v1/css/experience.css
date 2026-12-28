@@ -1,0 +1,60 @@
+/* Learning Hub, pekerja, dan kartu belajar. Warna mengikuti panel lain: es terang dan navy. */
+.ndc-hub{display:grid;gap:14px;min-width:0;overflow-wrap:anywhere}#pB .ndc-hub h3,#pB .ndc-hub h4,.ndc-hub p{margin:0}#pB .ndc-hub h4{font:700 17px/1.25 var(--h);color:var(--navy)}
+.hub-hero{padding:16px 18px;border-radius:12px;background:var(--navy);color:#fff;display:grid;gap:6px}.hub-hero strong{font:700 21px/1.2 var(--h)}.hub-hero .hub-kicker{color:var(--ice2)}
+.hub-tabs,.hub-actions,.hub-eq-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hub-eq-actions{margin:0 0 12px}
+.ndc-hub button,.hub-eq-actions button{white-space:normal;overflow-wrap:anywhere;min-height:44px;max-width:100%;padding:8px 14px;border:1.5px solid #9dbcdc;border-radius:8px;color:var(--navy);background:#fff;text-align:left;font-weight:600}.ndc-hub button:hover,.hub-eq-actions button:hover{background:var(--ice)}
+.ndc-hub button[aria-pressed=true],.ndc-hub .hub-primary{background:var(--navy);color:#fff;border-color:var(--navy)}.ndc-hub .hub-primary:hover{background:#0a3a80}
+.ndc-hub label{display:block;margin-bottom:5px;font-weight:600;color:var(--navy)}.ndc-hub textarea{min-height:100px}
+.hub-form,.hub-card,.hub-body{display:grid;gap:10px;min-width:0}.hub-card{padding:14px 16px;border:1px solid #cfe1f1;border-radius:12px;background:#fff}.hub-card>button,.hub-form>button{justify-self:start}.hub-list{display:grid;gap:10px}
+.hub-kicker{font-size:14px;line-height:1.4;color:var(--mut)}.hub-result{background:var(--ice);border-color:#a9d4f7}
+#labels .work-label{background:var(--navy);color:#fff;border:1px solid var(--ice2);min-height:36px;z-index:2;max-width:90vw;white-space:normal}#labels .work-label::before{background:var(--ice2);border-color:#fff}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}.ndc-hub .work-person{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;min-height:76px}.work-person span:last-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.work-person small{font-size:14px;font-weight:400;color:var(--mut)}
+.work-avatar{flex:0 0 42px;height:42px;display:grid;place-items:center;background:var(--ice);border-radius:50%;color:var(--navy);font:700 18px var(--h)}.work-detail{background:var(--ice);border-color:#a9d4f7}
+@media(max-width:480px){.hub-tabs button{flex:1 1 42%}.hub-card,.hub-hero{padding:12px}.work-grid{grid-template-columns:1fr}.work-person{width:100%}}
+
+/* Pusat belajar */
+#ltab{flex-wrap:wrap}#ltab button{flex:1 1 30%;min-height:44px;padding:0 8px}
+#lab canvas#xcan{inset:auto 0 0 0;height:178px;background:rgba(244,249,254,.92);border-top:1px solid #a9c4dc}
+#lab[data-t=ccr] canvas#xcan,#lab[data-t=mik] canvas#xcan,#lab[data-t=gate] canvas#xcan,#lab[data-t=pan] canvas#xcan{inset:0;height:100%;border:0}
+#lab[data-t=lab] canvas#xcan{height:190px}
+#vslot{position:absolute;inset:0 0 178px 0}#lab[data-t=lab] #vslot{bottom:190px}#lab.nojar[data-t=air] #vslot{bottom:0}#lab.nojar[data-t=air] #xcan{display:none}
+#vslot img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+#lab[data-t=ind] #vslot{bottom:0}
+#lab[data-t=air]:not(.nojar) .lg{bottom:186px}#lab[data-t=lab] .lg{bottom:198px}#lab[data-t=ccr] .vw{background:#071a33}
+.ix{display:grid;gap:7px;margin:0 0 8px}.ix div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px;align-items:center}.ix dt{font-weight:500}.ix dd{margin:0}.ix i,.chips button i,.lgk i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(4,33,79,.25)}.ix meter{width:100%;height:16px}
+.lgk{display:flex;flex-wrap:wrap;gap:14px}.jr button[aria-current]{background:#cfe6fb;border-color:var(--navy)}
+#lPr{width:100%;height:12px;accent-color:var(--blue)}.act button:disabled,.chips button:disabled{opacity:.5;cursor:default}
+.alr{list-style:none;border-left:4px solid #9db2c6;background:#fff;border-radius:6px;padding:8px 12px;margin:0 0 8px}.alr.on{border-color:#d9482b}.alr strong,.alr small{display:block}
+@media(max-width:900px){#lab[data-t=air] canvas#xcan,#lab[data-t=lab] canvas#xcan{height:46%}#lab[data-t=air]:not(.nojar) #vslot,#lab[data-t=lab] #vslot{bottom:46%}#lab[data-t=air]:not(.nojar) .lg,#lab[data-t=lab] .lg,#lab[data-t=ind] .lg{display:none}}
+@media(max-height:480px){#ltab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px 6px}#ltab button{min-width:0;min-height:44px;font-size:13.5px;line-height:1.1;padding:0 3px;white-space:normal}#lab .ei header{padding-top:6px;padding-bottom:6px}#lT{font-size:18px}}
+
+/* Preview QA: all six learning tabs remain visible on narrow portrait screens. */
+@media(max-width:640px) and (min-height:481px){
+ #ltab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px 7px;overflow-x:visible;flex-shrink:0}
+ #ltab button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:5px 3px;font-size:14px;line-height:1.12}
+}
+
+/* Label bagian dalam pada penampil alat */
+.vlb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.vlb svg{position:absolute;inset:0;width:100%;height:100%}.vlb path{stroke:#04214f;stroke-width:1.4;fill:none;opacity:.75}.vlb circle{fill:#f0a500;stroke:#04214f;stroke-width:1.5}
+.vlb span{position:absolute;left:10px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.93);border-left:3px solid #2f7d4f;border-radius:4px;padding:2px 8px;line-height:1.15}.vlb span.r{left:auto;right:10px;border-left:0;border-right:3px solid #2f7d4f;text-align:right}.vlb b{display:block;font:600 13.5px/1.15 var(--f);color:var(--navy)}.vlb i{display:block;font-size:12px;color:#46607c}
+@media(max-width:900px){.vlb b{font-size:12px}.vlb i{font-size:11px}.vlb span{padding:1px 6px}}
+/* Jalur diagram dapat dipilih */
+.pfd .hz{stroke:transparent;stroke-width:16;pointer-events:stroke}.pfd .ln[data-a]{cursor:pointer}.pfd .ln.pick .ba{stroke-width:7}.pfd .ln:focus{outline:none}.pfd .ln:focus-visible .ba{stroke-width:7}.pfd .ln.off{display:none}.pfd .ln .ba,.pfd .ln .fl{pointer-events:none}
+.pth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:8px 0}.pth button{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid #9dbcdc;border-radius:8px;background:#fff;color:var(--navy);text-align:left;font-weight:600;line-height:1.2}.pth button[aria-pressed=false]{opacity:.55;text-decoration:line-through}.pth i{flex:none;width:26px;height:8px;border-radius:3px}
+.ptx summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--navy)}.ptx ul{margin:4px 0 10px;padding-left:20px}
+#lvm{display:contents}.dt{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 0;vertical-align:-1px}span.lgc{cursor:default}.ct button:disabled{opacity:.4}
+/* Aksen kawasan: hijau hutan untuk kemajuan, amber untuk perhatian */
+#prog i.v{background:#58b978}#intro .pf{color:#ffd27a}#intro .tg{color:#a8e0b8}
+.sul{margin:6px 0 12px;padding-left:20px;display:grid;gap:4px}
+@media(max-width:480px){#eqp .vb,#lab .vb{gap:6px;left:10px;right:10px;top:10px}#eqp .vb button,#lab .vb button{padding:0 11px}}
+
+/* Koreksi engineering: status aliran, gate, dan kejadian */
+.pfd .zz .ba{opacity:.42;stroke-dasharray:3 6}.pfd .zz .fl{display:none}.pfd .na .ba{opacity:.3}.pfd .k-x rect{fill:#fff;stroke:#7f9cbf;stroke-width:1.6;stroke-dasharray:6 4}.pfd .k-x text{fill:var(--ink)}.pfd .k-e rect{fill:#8a2f6b}
+.lgc .c-e{stroke-dasharray:12 6}.alr.ak{border-color:#17803f}.alr.j-abn{border-color:#e8a013}.alr.j-abn:not(.on){border-color:#9db2c6}.alr.j-hh.on{border-color:#8a1010;background:#fdeceb}.alr.j-itl.on{border-color:#6a4fd0}.alr.j-trp.on{border-color:#20262b;background:#fdeceb}.alr.j-op{border-color:#0a7fe0}
+.ix2{margin:0 0 10px;display:grid;gap:8px}.ix2 div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;border-bottom:1px solid #dbe7f2;padding-bottom:7px}.ix2 dt{font-weight:600;color:var(--navy)}.ix2 dd{margin:0}
+.gt .chips button{padding:6px 12px}@media(max-width:480px){.ix2 div{grid-template-columns:1fr;gap:2px}.gt{align-items:flex-start;flex-direction:column}}
+
+/* Rev.03: status efektif */
+.pfd .ts .fl{opacity:.5;animation-duration:6s!important}.rs{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}.rs li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #dbe7f2;padding:5px 0}.rs b{font-weight:600;text-align:right;color:#4a6076}.rs .y b{color:#0f6a3a}.rs .n b{color:#a3221a}
+/* Rev.04: waktu model dan status heater */
+.pfd.jd .fl{animation-play-state:paused!important;opacity:.45}.pfd .nd.dg rect{stroke:#ffc13b;stroke-width:3;stroke-dasharray:7 4}.jm b{font-variant-numeric:tabular-nums}
