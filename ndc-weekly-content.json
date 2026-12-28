@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "revision": 2,
+  "revision": 3,
   "trial": {
     "pilot": "2026-12-26",
     "start": "2026-12-28",
@@ -30,7 +30,13 @@
           "sourceUrl": "https://www.slb.com/newsroom/press-release/2026/pr-2026-1209-slb-petrobras",
           "sourceDate": "2026-12-09",
           "deadline": null,
-          "applicationUrl": null
+          "applicationUrl": null,
+          "editorialVisual": {
+            "edition": "2026-12-28",
+            "category": "industry",
+            "title": "Kendali elektrik zona reservoir diterapkan di lepas pantai Brasil",
+            "path": "ndc-media-holographic-v1/editions/2026-12-28/industry.webp"
+          }
         },
         {
           "category": "environment",
@@ -43,7 +49,13 @@
           "sourceUrl": "https://www.iea.org/news/renewable-power-is-growing-faster-than-national-ambitions-but-stronger-action-is-needed-to-meet-cop28-tripling-goal",
           "sourceDate": "2026-12-18",
           "deadline": null,
-          "applicationUrl": null
+          "applicationUrl": null,
+          "editorialVisual": {
+            "edition": "2026-12-28",
+            "category": "environment",
+            "title": "IEA memproyeksikan kapasitas energi terbarukan mendekati 9.700 GW pada 2030",
+            "path": "ndc-media-holographic-v1/editions/2026-12-28/environment.webp"
+          }
         },
         {
           "category": "human",
@@ -56,7 +68,13 @@
           "sourceUrl": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue",
           "sourceDate": "2026-12-01",
           "deadline": null,
-          "applicationUrl": null
+          "applicationUrl": null,
+          "editorialVisual": {
+            "edition": "2026-12-28",
+            "category": "human",
+            "title": "ILO tekankan keterampilan manusia dalam menghadapi perubahan teknologi",
+            "path": "ndc-media-holographic-v1/editions/2026-12-28/human.webp"
+          }
         },
         {
           "category": "career",
@@ -69,7 +87,13 @@
           "sourceUrl": "https://www.ilo.org/resource/news/ilo-and-korea-advance-digital-and-green-skills-youth-philippine",
           "sourceDate": "2026-12-11",
           "deadline": null,
-          "applicationUrl": null
+          "applicationUrl": null,
+          "editorialVisual": {
+            "edition": "2026-12-28",
+            "category": "career",
+            "title": "96 pemuda Filipina selesaikan pelatihan digital dan hijau untuk konstruksi",
+            "path": "ndc-media-holographic-v1/editions/2026-12-28/career.webp"
+          }
         }
       ],
       "reviewNote": "Empat halaman primer dibuka dan tanggal publikasi diperiksa pada 28 Desember 2026 WITA. Seluruh berita berusia 10–27 hari; URL berbeda dan belum digunakan pada arsip. Proyeksi IEA dibedakan dari capaian aktual, klaim teknologi SLB diatribusikan kepada perusahaan, dan berita kelulusan ILO tidak disajikan sebagai peluang pendaftaran."
@@ -88,7 +112,13 @@
           "sourceUrl": "https://brin.go.id/news/132337/kurangi-limbah-dan-penggunaan-energi-brin-pt-pal-kembangkan-galangan-kapal-ramah-lingkungan",
           "sourceDate": "2026-12-24",
           "deadline": null,
-          "applicationUrl": null
+          "applicationUrl": null,
+          "editorialVisual": {
+            "edition": "2026-12-26",
+            "category": "industry",
+            "title": "Galangan kapal yang lebih efisien",
+            "path": "ndc-media-holographic-v1/editions/2026-12-26/industry.webp"
+          }
         },
         {
           "category": "environment",
@@ -101,7 +131,13 @@
           "sourceUrl": "https://www.epa.gov/sites/production/files/2015-09/documents/primer.pdf",
           "sourceDate": null,
           "deadline": null,
-          "applicationUrl": null
+          "applicationUrl": null,
+          "editorialVisual": {
+            "edition": "2026-12-26",
+            "category": "environment",
+            "title": "Mengapa pengolahan air limbah bertahap?",
+            "path": "ndc-media-holographic-v1/editions/2026-12-26/environment.webp"
+          }
         },
         {
           "category": "human",
@@ -114,7 +150,13 @@
           "sourceUrl": "https://www.ilo.org/media/439821/download",
           "sourceDate": null,
           "deadline": null,
-          "applicationUrl": null
+          "applicationUrl": null,
+          "editorialVisual": {
+            "edition": "2026-12-26",
+            "category": "human",
+            "title": "Komunikasi yang membangun tim",
+            "path": "ndc-media-holographic-v1/editions/2026-12-26/human.webp"
+          }
         },
         {
           "category": "career",
@@ -127,7 +169,13 @@
           "sourceUrl": "https://kemdiktisaintek.go.id/announcement/article/tawaran-beasiswa-stipendium-hungaricum-scholarship-programme-tahun-20272028",
           "sourceDate": "2026-12-22",
           "deadline": "2027-01-15T21:00:00+08:00",
-          "applicationUrl": "https://stipendiumhungaricum.hu/apply/"
+          "applicationUrl": "https://stipendiumhungaricum.hu/apply/",
+          "editorialVisual": {
+            "edition": "2026-12-26",
+            "category": "career",
+            "title": "Stipendium Hungaricum 2027/2028",
+            "path": "ndc-media-holographic-v1/editions/2026-12-26/career.webp"
+          }
         }
       ],
       "reviewNote": "Sumber resmi diperiksa; riset yang sedang berjalan tidak disajikan sebagai hasil pasti. Pengantar teknik dan kompetensi diberi label materi edukasi. Beasiswa memiliki tautan dan tenggat resmi; bukan jaminan penerimaan.",
