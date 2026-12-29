@@ -1360,9 +1360,9 @@ body.home-v09 {
 </div>
 </div>
 <a class="in-top-link" href="./contact.html">Virtual Office</a>
-<a class="in-cta in-mobile-cta" href="./library.html">Mulai belajar <span aria-hidden="true">↗</span></a>
+
 </nav>
-<a class="in-cta in-desktop-cta" href="./library.html">Mulai belajar <span aria-hidden="true">↗</span></a>
+
 </div>
 </header><main id="main" tabindex="-1">
 <section id="ndc-first-impression" data-fi-version="1.0" data-fi-revision="01" aria-labelledby="fi-title">
@@ -1606,7 +1606,7 @@ select(0);sync();
 "use strict";
 const root=document.getElementById("ndc-intelligent-nav");if(!root)return;
 const menu=root.querySelector(".in-menu"),toggle=root.querySelector(".in-mobile-toggle"),label=toggle.querySelector(".in-mobile-label"),mobile=matchMedia("(max-width:1100px)"),groups=[...root.querySelectorAll(".in-group")].map(el=>({el,button:el.querySelector(".in-trigger"),panel:el.querySelector(".in-panel"),close:el.querySelector(".in-panel-close")}));
-const desktopCta=root.querySelector(".in-desktop-cta"),mobileCta=root.querySelector(".in-mobile-cta"),home=root.querySelector(".in-top-link");
+const home=root.querySelector(".in-top-link");
 let open=null,menuOpen=false;
 function setGroup(next,focus=false){
  const prev=open;
@@ -1635,10 +1635,9 @@ for(const a of root.querySelectorAll("a"))a.addEventListener("click",()=>{setGro
 mobile.addEventListener?.("change",()=>{
  const active=document.activeElement,focusInMenu=menu.contains(active),owner=groups.find(g=>g.el.contains(active));
  setGroup(null);setMenu(false);
- if(mobile.matches&&(focusInMenu||active===desktopCta))toggle.focus();
+ if(mobile.matches&&focusInMenu)toggle.focus();
  else if(!mobile.matches){
   if(owner)owner.button.focus();
-  else if(active===mobileCta)desktopCta?.focus();
   else if(active===toggle)home?.focus();
  }
 });
