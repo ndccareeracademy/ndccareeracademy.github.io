@@ -123,6 +123,23 @@
 .agent-orbit{top:67%;width:18%;height:6%}
 @media(max-width:760px){.learning-space{aspect-ratio:auto}.learning-space .hub-symbols{inset:auto;margin:5px 5px 0;gap:3px}.learning-space .hub-node{min-height:40px}.learning-space .learning-caption{font-size:11px;bottom:14px}.learning-space .motion{min-height:34px}.learning-space .learning-brand{top:7px;left:7px}}
 
+/* NDC Partnership Inquiry — scoped to the partnership dialog only. */
+#partnership-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,26px)}
+#partnership-dialog .dialog-head{align-items:flex-start;gap:12px}
+#partnership-dialog .dialog-head h2{font-size:clamp(19px,4.5vw,24px);overflow-wrap:anywhere}
+#partnership-dialog .dialog-head button{min-height:44px;flex-shrink:0}
+#partnership-dialog .dialog-note{line-height:1.55;margin:12px 0 18px}
+#partnership-form{gap:12px}
+#partnership-form .inquiry-field{display:grid;gap:5px;min-width:0}
+#partnership-form input:not([type=hidden]),#partnership-form select,#partnership-form textarea{min-height:46px;margin:0;font-size:16px}
+#partnership-form textarea{min-height:110px}
+#partnership-form input[type=hidden]{display:none}
+#partnership-form .inquiry-submit{width:100%;min-height:48px;white-space:normal;background:linear-gradient(135deg,#168d76,#10745f);color:#fff;border-color:#61bba6;box-shadow:0 5px 18px #0a987b26}
+#partnership-form .inquiry-submit:hover{background:#106c59;border-color:#a3f1d5}
+#partnership-form .inquiry-help{font-size:12px;line-height:1.5;color:var(--muted)}
+#partnership-status{font-size:13px;color:#b2eddf;overflow-wrap:anywhere}
+#partnership-status:empty{display:none}
+@media(max-width:380px){#partnership-dialog{padding:14px}#partnership-dialog .dialog-head button{padding-inline:9px}}
 </style>
 
 <link rel="stylesheet" href="./ndc-unified-navigation.css?v=20261230-03">
@@ -149,7 +166,7 @@
 <details class="nav-group"><summary>NDC Career Academy <svg><use href="#chevron"/></svg></summary><div class="dropdown"><a href="./ai-consultant.html">NDC AI Engineer</a><a href="./interview.html">NDC Interview Simulator</a><a href="./career-consultant.html">NDC AI Consultant</a><a href="./training-center.html">NDC Training Center</a><span>NDC CV &amp; Resume Review <small>Dalam pengembangan</small></span></div></details>
 <a href="#main" aria-current="page">Kontak Kami</a></nav></div></header>
 <main id="main" class="wrap">
-<div class="preview-note">Informasi kontak resmi menunggu konfirmasi</div>
+<div class="preview-note">Telepon &amp; WhatsApp resmi NDC tersedia</div>
 <section class="hero" aria-labelledby="hero-title">
  <div class="hero-copy"><p class="eyebrow">NDC Digital Contact Center</p><h1 id="hero-title">Let's Connect.<br><span>Let's Grow Together.</span></h1><p>Terhubung dengan NDC Career Academy untuk informasi pembelajaran, pengembangan karier, dan peluang kolaborasi.</p><div class="hero-actions"><a class="button primary" href="#contact">Informasi kontak</a><a class="button secondary" href="#partnership">Jalin kerja sama</a></div></div>
  <div class="hero-visual learning-space" aria-label="NDC Future Learning Experience V2.0">
@@ -182,11 +199,50 @@
  
 </div>
 </section>
-<section id="partnership" class="partnership"><div class="partner-copy"><div class="iconbox"><svg><use href="#partner"/></svg></div><h2>Berkolaborasi untuk masa depan.</h2><p>Mari membangun sumber daya manusia yang kompeten melalui kolaborasi antara pendidikan, pengalaman industri, dan teknologi AI.</p><ul><li>Kolaborasi kampus dan komunitas mahasiswa</li><li>Pengembangan materi dan pelatihan profesional</li><li>Kolaborasi edukasi serta kunjungan industri virtual</li></ul><button type="button" class="button primary" data-channel="partnership">Siapkan proposal kerja sama</button></div>
-<div class="partner-side"><h3>Informasi &amp; dukungan</h3><details open><summary>Bagaimana cara menghubungi NDC?</summary><p>Kontak resmi sedang menunggu konfirmasi. Sementara itu, Anda dapat menyiapkan pesan dan menyalinnya melalui fitur di halaman ini.</p></details><details><summary>Di mana saya dapat melihat layanan NDC?</summary><p>Jelajahi <a href="./library.html">NDC Learning</a> atau <a href="./interview.html">NDC Career Academy</a> melalui menu di atas.</p></details><div class="social"><div class="social-icon"><svg><use href="#globe"/></svg></div><div><strong>Media sosial resmi</strong><p>Belum dipublikasikan.</p></div></div></div></section>
+<section id="partnership" class="partnership"><div class="partner-copy"><div class="iconbox"><svg><use href="#partner"/></svg></div><h2>Berkolaborasi untuk masa depan.</h2><p>Mari membangun sumber daya manusia yang kompeten melalui kolaborasi antara pendidikan, pengalaman industri, dan teknologi AI.</p><ul><li>Kolaborasi kampus dan komunitas mahasiswa</li><li>Pengembangan materi dan pelatihan profesional</li><li>Kolaborasi edukasi serta kunjungan industri virtual</li></ul><button type="button" class="button primary" id="partnership-open" aria-haspopup="dialog" aria-controls="partnership-dialog">Ajukan kerja sama</button></div>
+<div class="partner-side"><h3>Informasi &amp; dukungan</h3><details open><summary>Bagaimana cara menghubungi NDC?</summary><p>Hubungi NDC melalui <a href="#contact">telepon &amp; WhatsApp resmi</a> di 0823-5398-2240. Untuk mengajukan kerja sama, gunakan formulir NDC Partnership Inquiry. Email resmi dan alamat kantor akan diumumkan setelah dikonfirmasi.</p></details><details><summary>Di mana saya dapat melihat layanan NDC?</summary><p>Jelajahi <a href="./library.html">NDC Learning</a> atau <a href="./interview.html">NDC Career Academy</a> melalui menu di atas.</p></details><div class="social"><div class="social-icon"><svg><use href="#globe"/></svg></div><div><strong>Media sosial resmi</strong><p>Belum dipublikasikan.</p></div></div></div></section>
 </main>
 <footer><div class="wrap footer-inner"><a class="brand" href="./index.html"><img src="./ndc-logo.png" alt="" width="38" height="38"><span><strong>NDC Career Academy</strong><small>Learn. Prepare. Succeed.</small></span></a><span>© 2026 NDC Career Academy</span><a href="./about.html">Tentang NDC</a></div></footer>
-<dialog id="message-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Siapkan pesan</h2><button type="button" id="close-dialog" aria-label="Tutup dialog">Tutup</button></div><p id="dialog-note" class="dialog-note">Pesan hanya disiapkan di perangkat Anda, belum dikirim karena kontak resmi belum tersedia.</p><form id="message-form"><label for="name">Nama</label><input id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Nama Anda"><label for="topic">Keperluan</label><select id="topic" name="topic"><option>Informasi layanan</option><option>Materi pembelajaran</option><option>Pengembangan karier</option><option>Kerja sama</option><option>Lainnya</option></select><label for="message">Pesan</label><textarea id="message" name="message" rows="4" required maxlength="1500" placeholder="Tuliskan kebutuhan Anda"></textarea><button class="button primary" type="submit"><svg><use href="#copy"/></svg> Salin pesan</button><p id="feedback" role="status" aria-live="polite"></p><textarea id="copy-fallback" readonly hidden aria-label="Pesan siap disalin"></textarea></form></dialog>
+<dialog id="message-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Siapkan pesan</h2><button type="button" id="close-dialog" aria-label="Tutup dialog">Tutup</button></div><p id="dialog-note" class="dialog-note">Pesan email hanya disiapkan di perangkat Anda. Alamat email resmi NDC belum dipublikasikan.</p><form id="message-form"><label for="name">Nama</label><input id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Nama Anda"><label for="topic">Keperluan</label><select id="topic" name="topic"><option>Informasi layanan</option><option>Materi pembelajaran</option><option>Pengembangan karier</option><option>Kerja sama</option><option>Lainnya</option></select><label for="message">Pesan</label><textarea id="message" name="message" rows="4" required maxlength="1500" placeholder="Tuliskan kebutuhan Anda"></textarea><button class="button primary" type="submit"><svg><use href="#copy"/></svg> Salin pesan</button><p id="feedback" role="status" aria-live="polite"></p><textarea id="copy-fallback" readonly hidden aria-label="Pesan siap disalin"></textarea></form></dialog>
+<dialog id="partnership-dialog" aria-labelledby="partnership-title" aria-describedby="partnership-note">
+  <div class="dialog-head"><h2 id="partnership-title">NDC Partnership Inquiry</h2><button type="button" id="partnership-close" aria-label="Tutup formulir kerja sama">Tutup</button></div>
+  <p id="partnership-note" class="dialog-note">Ajukan rencana kolaborasi bersama NDC Career Academy melalui WhatsApp resmi.</p>
+  <form id="partnership-form" action="https://wa.me/6282353982240" method="get" target="_blank" rel="noopener noreferrer">
+    <div class="inquiry-field"><label for="inquiry-name">Nama lengkap</label><input id="inquiry-name" type="text" autocomplete="name" required maxlength="100" placeholder="Nama lengkap Anda"></div>
+    <div class="inquiry-field"><label for="inquiry-institution">Institusi / Perusahaan</label><input id="inquiry-institution" type="text" autocomplete="organization" required maxlength="150" placeholder="Nama institusi atau perusahaan"></div>
+    <div class="inquiry-field"><label for="inquiry-type">Jenis kerja sama</label><select id="inquiry-type" required><option value="" disabled selected>Pilih jenis kerja sama</option><option>Kolaborasi perguruan tinggi</option><option>Komunitas mahasiswa</option><option>Pelatihan dan pengembangan SDM</option><option>Kolaborasi industri</option><option>Sponsorship dan event</option><option>Lainnya</option></select></div>
+    <div class="inquiry-field"><label for="inquiry-description">Deskripsi rencana kerja sama</label><textarea id="inquiry-description" rows="4" required maxlength="1500" placeholder="Jelaskan rencana kerja sama Anda..."></textarea></div>
+    <input type="hidden" name="text" id="inquiry-whatsapp-text">
+    <button class="button inquiry-submit" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11.3A8 8 0 0 1 8.1 18.5L4 20l1.5-4.1A8 8 0 1 1 20 11.3Z"/><path d="m9 8 1 3-1 1c1 2 2 3 4 4l1-1 3 1"/></svg>Kirim melalui WhatsApp</button>
+    <p class="inquiry-help">WhatsApp akan terbuka dengan pesan siap dikirim ke 0823-5398-2240. Tekan Kirim di WhatsApp untuk menyelesaikan pengajuan. Data formulir tidak disimpan di website NDC.</p>
+    <p id="partnership-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<script>
+(() => {
+  "use strict";
+  const modal=document.getElementById("partnership-dialog");
+  const trigger=document.getElementById("partnership-open");
+  const inquiry=document.getElementById("partnership-form");
+  const name=document.getElementById("inquiry-name");
+  const institution=document.getElementById("inquiry-institution");
+  const type=document.getElementById("inquiry-type");
+  const description=document.getElementById("inquiry-description");
+  const status=document.getElementById("partnership-status");
+  trigger.addEventListener("click",()=>{status.textContent="";modal.showModal();name.focus()});
+  document.getElementById("partnership-close").addEventListener("click",()=>modal.close());
+  modal.addEventListener("close",()=>trigger.focus());
+  modal.addEventListener("click",e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+  const textFields=[name,institution,description];
+  textFields.forEach(field=>field.addEventListener("input",()=>field.setCustomValidity("")));
+  inquiry.addEventListener("submit",e=>{
+    for(const field of textFields){if(!field.value.trim()){e.preventDefault();field.setCustomValidity("Mohon lengkapi kolom ini.");field.reportValidity();return}}
+    const message=["Halo NDC Career Academy,","Saya ingin mengajukan kerja sama melalui NDC Partnership Inquiry.","Nama: "+name.value.trim(),"Institusi / Perusahaan: "+institution.value.trim(),"Jenis kerja sama: "+type.value,"Deskripsi rencana kerja sama: "+description.value.trim(),"Terima kasih."].join("\n\n");
+    document.getElementById("inquiry-whatsapp-text").value=message;
+    status.textContent="Silakan lanjutkan di WhatsApp dan tekan Kirim untuk mengirim pengajuan.";
+  });
+})();
+</script>
 <script>
 "use strict";
 const $ = (id)=>document.getElementById(id);
