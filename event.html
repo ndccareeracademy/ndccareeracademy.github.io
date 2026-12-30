@@ -20,6 +20,20 @@ footer{border-top:1px solid var(--line);background:#081827;padding:24px 0;color:
 @media(max-width:360px){.wrap{width:calc(100% - 20px)}.brand{gap:7px}.brand strong{font-size:.9rem}.brand small{font-size:.64rem}.demo-select select{max-width:120px}.cal-main{padding:9px}.day{min-height:44px;border-radius:5px}.cal-grid{gap:2px}.hero-copy{padding:15px}.hero{padding-top:145px}.hero-img{height:195px}.feature-info{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}} 
 html{scroll-padding-top:105px}.section{scroll-margin-top:12px}.hero{margin-top:24px}#ndc-intelligent-nav .in-brand small{line-height:1.2}#ndc-intelligent-nav .in-menu a{min-width:0}
+
+/* NDC-IQ-14B standby gateway; isolated scope */
+#ndc-iq-standby{margin-top:18px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);overflow:hidden;border:1px solid #315d77;border-radius:20px;background:linear-gradient(145deg,#102b40,#0b1d30)}
+#ndc-iq-standby .iq-art{position:relative;min-height:250px;isolation:isolate;display:flex;align-items:flex-end;padding:20px;overflow:hidden}
+#ndc-iq-standby .iq-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#ndc-iq-standby .iq-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071526d9,transparent 70%);z-index:-1}
+#ndc-iq-standby .iq-status{color:#f2cb74;font-weight:700;padding:5px 12px;border:1px solid #8b764d;border-radius:99px;background:#302919;font-size:.85rem;white-space:nowrap}
+#ndc-iq-standby .iq-body{padding:26px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+#ndc-iq-standby h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0;color:var(--text)}
+#ndc-iq-standby p{font-size:1rem;line-height:1.55;color:var(--muted);margin:0}#ndc-iq-standby .iq-note{font-size:.85rem}
+#ndc-iq-standby .iq-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border:1px solid #a1edfa;border-radius:9px;background:#72dff3;color:#071421;font-weight:700;text-align:center;max-width:100%}
+#ndc-iq-standby .iq-action:hover{background:#a8f0fc}
+@media(max-width:700px){#ndc-iq-standby{grid-template-columns:1fr}#ndc-iq-standby .iq-art{min-height:0;aspect-ratio:16/8.5}#ndc-iq-standby .iq-body{padding:18px}#ndc-iq-standby .iq-action{width:100%}}
+@media(prefers-reduced-motion:no-preference){#ndc-iq-standby .iq-art img{transition:transform .45s ease}#ndc-iq-standby:hover .iq-art img{transform:scale(1.025)}}
 </style>
 <link rel="stylesheet" href="./ndc-unified-navigation.css?v=20261230-03">
 <script defer src="./ndc-unified-navigation.js?v=20261230-evt01" data-unav-mode="standard" data-unav-page="event.html" data-unav-anchor="#ndc-intelligent-nav"></script>
@@ -30,7 +44,11 @@ html{scroll-padding-top:105px}.section{scroll-margin-top:12px}.hero{margin-top:2
 <main id="main" class="wrap">
 
 <section id="hero" class="hero" aria-labelledby="hero-title"><img class="hero-img" src="./ndc-event-hero.webp" width="1440" height="720" alt="" fetchpriority="high"><div class="hero-copy"><p class="eyebrow">NDC Career Academy</p><h1 id="hero-title">NDC <span>Event.</span></h1><p class="tagline">Discover Upcoming NDC Events.</p><p class="intro">Informasi kegiatan yang akan diselenggarakan oleh NDC Career Academy.</p><div class="actions"><a class="btn primary" href="#upcoming">Lihat Agenda&nbsp; ↗</a><a class="btn" href="#calendar">Kalender</a></div></div><span class="hero-credit">Ilustrasi NDC</span></section>
-<section id="featured" class="section" aria-labelledby="featured-title"><div class="section-heading"><div><h2 id="featured-title">Featured Event</h2><p>Kegiatan unggulan NDC</p></div></div><div id="featureContent" aria-live="polite"></div></section>
+<section id="featured" class="section" aria-labelledby="featured-title"><div class="section-heading"><div><h2 id="featured-title">Featured Event</h2><p>Kegiatan unggulan NDC</p></div></div><div id="featureContent" aria-live="polite"></div>
+<!-- NDC-IQ-14B BEGIN: permanent standby facility, not a calendar event -->
+<article id="ndc-iq-standby" aria-labelledby="iq-standby-title"><div class="iq-art"><img src="./ndc-industrial-quest/assets/industrial-immersive.webp" alt="Ilustrasi kawasan industri virtual NDC" loading="lazy" width="1280" height="720"><span class="iq-status">Event Closed</span></div><div class="iq-body"><h3 id="iq-standby-title">NDC Industrial Quest</h3><p>Jelajahi kawasan industri virtual dan kenali fasilitas kompetisi berbasis misi engineering, dari bahan baku hingga produk akhir.</p><p>Hadiah menarik dari NDC untuk juara 1, 2 dan 3.</p><a class="iq-action" href="./ndc-industrial-quest/">Jelajahi Industrial Quest</a><p class="iq-note">Belum ada event aktif. Pendaftaran dan permainan akan dibuka sesuai pengumuman resmi.</p></div></article>
+<!-- NDC-IQ-14B END -->
+</section>
 <section id="upcoming" class="section" aria-labelledby="upcoming-title"><div class="section-heading"><div><h2 id="upcoming-title">Upcoming Events</h2><p>Agenda kegiatan mendatang</p></div><div class="filters" id="filters"><label for="category">Jenis kegiatan</label><select id="category"><option value="all">Semua kegiatan</option></select></div></div><div id="eventGrid" class="grid" aria-live="polite"></div></section>
 <section id="calendar" class="section" aria-labelledby="calendar-title"><div class="section-heading"><div><h2 id="calendar-title">Event Calendar</h2><p>Pilih tanggal untuk melihat jadwal kegiatan.</p></div></div><div class="calendar panel"><div class="cal-main"><div class="calendar-head"><button class="arrow" id="prevMonth" aria-label="Bulan sebelumnya">‹</button><div class="month-title" id="monthTitle" aria-live="polite"></div><button class="arrow" id="nextMonth" aria-label="Bulan berikutnya">›</button></div><div class="calendar-tools"><span class="calendar-zone">Zona kalender: WITA (UTC+8)</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" id="todayBtn">Hari ini</button><button class="btn small" id="nextEventBtn">Agenda terdekat</button></div></div><div class="date-picker-line"><label for="datePicker">Pilih tanggal</label><input type="date" id="datePicker" aria-label="Pilih tanggal kalender melalui input tanggal"></div><div class="cal-grid" id="calGrid" aria-label="Tanggal kalender"></div><div class="legend"><span><b></b>Ada agenda (angka = jumlah)</span><span><b class="today"></b>Hari ini</span></div></div><div class="cal-side"><p class="side-heading">Agenda tanggal terpilih</p><h3 class="side-date" id="selectedDate"></h3><div class="day-list" id="dayList" aria-live="polite"></div></div></div></section>
 </main>
