@@ -67,6 +67,17 @@ form,.fld,fieldset{display:grid;gap:8px}form{gap:18px}label{font-weight:600}inpu
 .hybrid-empty{display:grid;place-items:center;color:#9bb4c9;font-size:.82rem;text-align:center}
 .hybrid-program{position:absolute;right:16px;top:110px;width:min(30vw,360px);z-index:5;border:1px solid #45c7f4;border-radius:10px;overflow:hidden;background:#08192d;box-shadow:0 8px 30px #0008}
 .hybrid-program:empty{display:none}.hybrid-remote-video{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#08192d}
-.hybrid-source{position:absolute;left:16px;top:72px;z-index:5;background:#08192de8;border:1px solid #345775;color:#d9f2ff;font-size:12px;padding:6px 10px;border-radius:20px;max-width:calc(100% - 32px)}
-@media(max-width:899px){.hybrid-grid{grid-template-columns:1fr}.hybrid-program{top:116px;right:8px;width:min(43vw,260px)}.hybrid-source{top:66px;left:8px;font-size:11px;max-width:calc(100% - 16px)}}
-.hybrid-program[hidden],.hybrid-source[hidden]{display:none!important}
+
+@media(max-width:899px){.hybrid-grid{grid-template-columns:1fr}.hybrid-program{top:116px;right:8px;width:min(43vw,260px)}}
+.hybrid-program[hidden]{display:none!important}
+
+/* V1-04A: Presenter source lives inside the existing top-bar mode badge, not over the viewport. */
+.mode:has(.mode-ai:not([hidden])){display:grid;gap:3px;padding-block:5px;line-height:1.1;flex:none}
+.mode-ai{display:block;font-size:10px;font-weight:650;color:#483600;white-space:nowrap}
+.mode-ai-short{display:none}
+@media(max-width:899px){
+ .mode-ai-full{display:none}
+ .mode-ai-short{display:inline}
+ .inlive .top .mode{padding-inline:7px;font-size:12px}
+}
+@media(max-width:375px){.inlive .top .brand span{display:none}}
