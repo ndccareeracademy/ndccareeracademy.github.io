@@ -1145,7 +1145,7 @@ body.home-v09 {
 #ndc-career-journey #lcj2-panel-prepare[hidden]{display:none!important}
 #lcj2-panel-prepare .ncr-heading{margin-bottom:16px;max-width:720px}
 #lcj2-panel-prepare .ncr-heading p{max-width:680px}
-#lcj2-panel-prepare .ncr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;--ncr-atlas:url("./hts-assets/readiness-atlas.webp")}
+#lcj2-panel-prepare .ncr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;--ncr-atlas:url("./hts-assets/readiness-atlas.webp")}
 #ndc-career-journey #lcj2-panel-prepare .ncr-card{
   --ncr-accent:#a1e3e0;--ncr-pos:0% 0%;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;
   border:1px solid #6686a45c;border-radius:12px;background:linear-gradient(145deg,#203950,#11273d 75%);
@@ -1286,7 +1286,7 @@ body.home-v09 {
 <button class="in-trigger" type="button" aria-controls="in-career-panel" aria-expanded="false">NDC Career Academy<span class="in-chevron" aria-hidden="true"></span></button>
 <div class="in-panel in-career-panel" id="in-career-panel" hidden>
 <div class="in-panel-head"><div><strong>NDC Career Academy</strong><small>Pengembangan karier · Gratis &amp; premium</small></div><button type="button" class="in-panel-close" aria-label="Tutup NDC Career Academy">×</button></div>
-<div class="in-career-grid"><a class="in-item" href="./interview.html"><span class="in-icon" aria-hidden="true">◎</span><span class="in-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./career-consultant.html"><span class="in-icon" aria-hidden="true">◈</span><span class="in-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./training-center.html"><span class="in-icon" aria-hidden="true">▤</span><span class="in-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">▧</span><span class="in-copy"><strong>NDC CV &amp; Resume Review</strong><small>Pengembangan CV dan resume</small><span class="in-status planned">Dalam pengembangan</span></span></div></div>
+<div class="in-career-grid"><a class="in-item" href="./interview.html"><span class="in-icon" aria-hidden="true">◎</span><span class="in-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./career-consultant.html"><span class="in-icon" aria-hidden="true">◈</span><span class="in-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./training-center.html" style="grid-column:1/-1"><span class="in-icon" aria-hidden="true">▤</span><span class="in-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true" hidden data-ndc-cv-state="standby" style="display:none!important"><span class="in-icon" aria-hidden="true">▧</span><span class="in-copy"><strong>NDC CV &amp; Resume Review</strong><small>Pengembangan CV dan resume</small><span class="in-status planned">Dalam pengembangan</span></span></div></div>
 </div>
 </div>
 <a class="in-top-link" href="./contact.html">Virtual Office</a>
@@ -1375,7 +1375,7 @@ body.home-v09 {
       <span class="ncr-art" aria-hidden="true"><span class="ncr-scene"></span></span>
       <span class="ncr-copy"><strong class="ncr-title">NDC Training Center</strong><span class="ncr-desc">Jelajahi program pelatihan dan pengembangan kompetensi.</span><span class="ncr-action">Jelajahi pelatihan <span aria-hidden="true">↗</span></span></span>
     </a>
-    <article class="ncr-card ncr-planned" data-readiness="resume" aria-label="NDC CV dan Resume Review: dalam pengembangan">
+    <article class="ncr-card ncr-planned" data-readiness="resume" hidden data-ndc-cv-state="standby" style="display:none!important" aria-label="NDC CV dan Resume Review: dalam pengembangan">
       <span class="ncr-art" aria-hidden="true"><span class="ncr-scene"></span></span>
       <div class="ncr-copy"><strong class="ncr-title">NDC CV &amp; Resume Review</strong><span class="ncr-desc">Persiapkan CV dan resume yang profesional dan relevan.</span><span class="ncr-action ncr-status"><span aria-hidden="true" class="ncr-dot"></span> Dalam pengembangan</span></div>
     </article>
