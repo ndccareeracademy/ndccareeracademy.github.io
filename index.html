@@ -881,37 +881,44 @@ gtag('js', new Date());
 #ndc-living-footer #ndc-vc .ndc-vc-meta{color:#a6bdcf;font-size:11px;text-align:center;line-height:1.5;margin:0;overflow-wrap:anywhere}
 @media(max-width:420px){#ndc-living-footer #ndc-vc .ndc-vc-label{font-size:11px;padding:8px 9px}#ndc-living-footer #ndc-vc .ndc-vc-number{min-width:54px;padding:5px 10px}}
 #ndc-living-footer #ndc-vc .ndc-vc-meta{max-width:100%}
-</style><style id="ndc-first-impression-css">/* NDC First Impression V1.0 — component scoped, no external dependencies. */
-#ndc-first-impression{--fi-ice:#b7def9;--fi-x:0px;--fi-y:0px;width:min(1200px,calc(100% - 64px));margin:22px auto 0;position:relative;min-height:218px;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);overflow:hidden;border:1px solid #7198bd55;border-radius:16px;background:linear-gradient(115deg,#11263d,#0a1b31 65%);box-shadow:0 12px 32px #020a1959,inset 0 1px 0 #d2e7fb0d;color:#eff7ff;line-height:1.5;}
-#ndc-first-impression *{box-sizing:border-box}
-#ndc-first-impression .fi-copy{position:relative;z-index:3;padding:26px 0 27px 30px;display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0;gap:10px}
+</style><style id="ndc-first-impression-css">/* NDC First Impression V1.1 — Cinematic Balance, scoped to hero only. */
+#ndc-first-impression{--fi-ice:#b7def9;width:min(1200px,calc(100% - 64px));margin:22px auto 0;position:relative;min-height:clamp(250px,22vw,280px);isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);overflow:hidden;border:1px solid #7198bd55;border-radius:16px;background:linear-gradient(115deg,#14273d,#091c33 65%);box-shadow:0 14px 34px #020a193e,inset 0 1px 0 #c7e6ff0c;color:#eff7ff;line-height:1.5}
+#ndc-first-impression .fi-copy{position:relative;z-index:3;padding:30px 0 30px clamp(26px,3.4vw,40px);display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0;gap:11px}
 #ndc-first-impression .fi-kicker{font-size:11px;font-weight:700;letter-spacing:.15em;color:#a8cee8;text-transform:uppercase;margin:0}
-#ndc-first-impression h1{font:500 clamp(30px,3.05vw,43px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.034em;margin:0;color:#f1f7ff;overflow-wrap:normal}
+#ndc-first-impression h1{font:500 clamp(29px,3.2vw,43px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:0;color:#f1f7ff;text-wrap:balance}
 #ndc-first-impression h1 em{font-style:normal;color:var(--fi-ice)}
-#ndc-first-impression .fi-desc{margin:0;font-size:14px;line-height:1.6;color:#c3d3e4;max-width:455px;text-wrap:pretty}
-#ndc-first-impression .fi-cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:44px;max-width:100%;padding:10px 15px;border:1px solid #c9e7fa;border-radius:8px;background:linear-gradient(125deg,#c3e5fd,#9ac6e9);color:#102a43;text-decoration:none;font-weight:750;font-size:13px;line-height:1.35;transition:background .2s,transform .2s,box-shadow .2s;margin-top:5px;}
+#ndc-first-impression .fi-desc{margin:0;font-size:14px;line-height:1.6;color:#c3d3e4;max-width:425px;text-wrap:pretty}
+#ndc-first-impression .fi-cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:44px;max-width:100%;padding:10px 15px;border:1px solid #c9e7fa;border-radius:8px;background:linear-gradient(125deg,#c3e5fd,#9ac6e9);color:#102a43;text-decoration:none;font-weight:750;font-size:13px;line-height:1.35;transition:background .2s,transform .2s,box-shadow .2s;margin-top:5px}
 #ndc-first-impression .fi-cta:hover{background:#e0f2ff;transform:translateY(-1px);box-shadow:0 8px 24px #84c5f128}
-#ndc-first-impression .fi-cta .fi-arrow{font-size:17px;line-height:1;font-weight:500}
-#ndc-first-impression .fi-visual{position:absolute;inset:0 0 0 auto;width:67%;overflow:hidden;pointer-events:none;z-index:0}
-#ndc-first-impression .fi-parallax{height:100%;width:100%;transform:translate3d(var(--fi-x),var(--fi-y),0) scale(1.025);transition:transform .55s cubic-bezier(.2,.65,.25,1)}
-#ndc-first-impression .fi-visual img{width:100%;height:100%;object-fit:cover;object-position:77% 10%;display:block;animation:ndcFiDrift 17s ease-in-out infinite alternate;filter:saturate(.93)}
-#ndc-first-impression .fi-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e2239 1%,#0c1c31ec 16%,#0c1b3185 31%,transparent 58%),linear-gradient(0deg,#09182d46,transparent 55%);pointer-events:none;}
-#ndc-first-impression .fi-bloom{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 77% 94%,#7ccaff23,transparent 45%);animation:ndcFiBloom 5s ease-in-out infinite alternate;mix-blend-mode:screen;}
-#ndc-first-impression .fi-control{position:absolute;z-index:5;right:12px;top:12px;width:44px;height:44px;border:1px solid #b8d7f088;border-radius:8px;background:#0b203adb;color:#e8f4ff;display:grid;place-items:center;font:700 17px/1 system-ui;cursor:pointer;transition:background .2s;}
+#ndc-first-impression .fi-arrow{font-size:17px;line-height:1;font-weight:500}
+#ndc-first-impression .fi-visual{position:absolute;inset:0 0 0 auto;width:66%;overflow:hidden;pointer-events:none;z-index:0}
+#ndc-first-impression .fi-parallax{height:100%;width:100%}
+#ndc-first-impression .fi-visual img{width:100%;height:100%;object-fit:contain;object-position:100% 50%;display:block;filter:saturate(.96)}
+#ndc-first-impression .fi-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14273d 0%,#14263b 8%,#102239b0 23%,#0b1d3524 40%,transparent 58%);pointer-events:none}
+#ndc-first-impression .fi-bloom{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 82% 84%,#7ccaff22,transparent 35%);animation:ndcFiBalanceGlow 9s ease-in-out infinite alternate;mix-blend-mode:screen}
+#ndc-first-impression .fi-control{position:absolute;z-index:5;right:12px;top:12px;width:44px;height:44px;border:1px solid #b8d7f088;border-radius:8px;background:#0b203adb;color:#e8f4ff;display:grid;place-items:center;font:700 17px/1 system-ui;cursor:pointer}
 #ndc-first-impression .fi-control:hover{background:#254a6b}
 #ndc-first-impression .fi-control:focus-visible,#ndc-first-impression .fi-cta:focus-visible{outline:2px solid #d6f0ff;outline-offset:3px}
-#ndc-first-impression.fi-paused .fi-visual img,#ndc-first-impression.fi-paused .fi-bloom{animation-play-state:paused}
-#ndc-first-impression.fi-paused .fi-parallax{transform:scale(1.025)}
-@keyframes ndcFiDrift{from{transform:scale(1.005)}to{transform:scale(1.055)}}
-@keyframes ndcFiBloom{from{opacity:.3}to{opacity:.85}}
-@media(max-width:900px){#ndc-first-impression{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);min-height:220px}#ndc-first-impression .fi-copy{padding-left:23px}#ndc-first-impression .fi-desc{font-size:13.5px}#ndc-first-impression .fi-visual{width:69%;}#ndc-first-impression .fi-visual img{object-position:79% 12%}}
-@media(max-width:650px){#ndc-first-impression{width:calc(100% - 30px);margin-top:14px;min-height:0;display:flex;flex-direction:column;border-radius:13px;}#ndc-first-impression .fi-visual{width:100%;height:clamp(98px,29vw,132px);aspect-ratio:auto;position:relative;inset:auto;order:0;}#ndc-first-impression .fi-visual img{object-position:75% 14%;}#ndc-first-impression .fi-visual::after{background:linear-gradient(0deg,#11263d 0%,#11263d4d 28%,transparent 65%);}#ndc-first-impression .fi-copy{order:1;padding:0 16px 14px;gap:5px;margin-top:-6px;}#ndc-first-impression .fi-kicker{font-size:10px;letter-spacing:.12em}#ndc-first-impression h1{font-size:clamp(24px,6.4vw,31px);line-height:1.14;}#ndc-first-impression .fi-desc{font-size:13px;line-height:1.45;}#ndc-first-impression .fi-cta{margin-top:3px;font-size:12.5px;padding:9px 13px;}#ndc-first-impression .fi-control{right:8px;top:8px;}#ndc-first-impression .fi-bloom{background:radial-gradient(ellipse at 80% 36%,#7ccaff17,transparent 35%);}}
-@media(max-width:350px){#ndc-first-impression{width:calc(100% - 24px)}#ndc-first-impression .fi-copy{padding-inline:13px}#ndc-first-impression h1{font-size:24px}}
+#ndc-first-impression.fi-paused .fi-bloom{animation-play-state:paused}
+@keyframes ndcFiBalanceGlow{from{opacity:.22}to{opacity:.8}}
+@media(max-width:950px){#ndc-first-impression{width:calc(100% - 40px)}#ndc-first-impression{min-height:256px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#ndc-first-impression .fi-copy{padding-left:24px}#ndc-first-impression .fi-visual{width:70%}#ndc-first-impression h1{font-size:clamp(27px,3.65vw,37px)}#ndc-first-impression .fi-desc{font-size:13.5px;max-width:330px}}
+@media(min-width:651px) and (max-width:760px){#ndc-first-impression .fi-copy{padding-right:12px}#ndc-first-impression .fi-visual{width:65%}#ndc-first-impression .fi-visual img{object-fit:contain}#ndc-first-impression .fi-visual::after{background:linear-gradient(90deg,#14273d 0%,#14273deb 14%,#10223970 35%,transparent 62%)}}
+@media(max-width:760px){#ndc-first-impression{width:calc(100% - 30px)}#ndc-first-impression{display:flex;flex-direction:column;min-height:0;border-radius:13px}#ndc-first-impression .fi-visual{width:100%;aspect-ratio:1.64;position:relative;inset:auto;order:0;background:#0d2036}#ndc-first-impression .fi-parallax{height:100%}#ndc-first-impression .fi-visual img{position:absolute;right:0;top:0;width:122%;height:100%;max-width:none;object-position:right center;object-fit:contain}#ndc-first-impression .fi-visual::after{background:linear-gradient(0deg,#14273d 0%,#14273d24 12%,transparent 31%)}#ndc-first-impression .fi-copy{order:1;padding:8px 20px 22px;gap:7px;margin-top:-3px}#ndc-first-impression .fi-kicker{font-size:10px;letter-spacing:.12em}#ndc-first-impression h1{font-size:clamp(26px,6.5vw,34px);line-height:1.14;text-wrap:normal}#ndc-first-impression .fi-desc{font-size:13px;line-height:1.55;max-width:100%}#ndc-first-impression .fi-cta{margin-top:5px;font-size:12.5px;padding:10px 13px}#ndc-first-impression .fi-control{top:9px;right:9px}#ndc-first-impression .fi-bloom{background:radial-gradient(ellipse at 82% 32%,#7ccaff17,transparent 38%)}}
+@media(max-width:360px){#ndc-first-impression{width:calc(100% - 24px)}#ndc-first-impression .fi-copy{padding-inline:16px}#ndc-first-impression h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){#ndc-first-impression *,#ndc-first-impression *::before,#ndc-first-impression *::after{animation:none!important;transition:none!important;transform:none!important}}
-/* Match existing Media Center margins at all responsive breakpoints. */
-@media(min-width:721px) and (max-width:950px){#ndc-first-impression{width:calc(100% - 40px)}}
-@media(min-width:651px) and (max-width:720px){#ndc-first-impression{width:calc(100% - 30px)}}
-@media(max-width:360px){#ndc-first-impression{width:calc(100% - 24px)}}
+
+/* Smooth blend on the image itself; its natural 2:1 frame is preserved. */
+@media(min-width:761px){
+#ndc-first-impression .fi-visual img{width:auto;height:100%;max-width:100%;margin-left:auto;mask-image:linear-gradient(90deg,transparent 0%,#000 28%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%)}
+#ndc-first-impression .fi-visual::after{background:none}
+}
+#ndc-first-impression .fi-arrow{display:block;position:relative;width:13px;height:13px;flex:none;font-size:0}
+#ndc-first-impression .fi-arrow::before{content:"";position:absolute;top:6px;left:0;width:13px;height:1.5px;background:currentColor;transform:rotate(-45deg);transform-origin:center}
+#ndc-first-impression .fi-arrow::after{content:"";position:absolute;top:1px;right:1px;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+#ndc-first-impression .fi-control{font-size:0}
+#ndc-first-impression .fi-control::before{content:"";width:14px;height:17px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+#ndc-first-impression .fi-control[aria-pressed="true"]::before{border:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;width:0;height:0;margin-left:3px}
+
 #ndc-first-impression [hidden]{display:none!important}
 </style><style id="ndc-seamless-v1-css">
 /* NDC Seamless Experience V1.0 — homepage-only harmony layer.
@@ -1026,25 +1033,7 @@ body.home-v09 {
 }
 </style>
 <style id="ndc-seamless-v1-rev01">
-/* NDC Seamless Experience V1.0 Rev.01 — First Impression mobile refinement.
-   Preserve the approved desktop layout, image, controls and animation. */
-@media(max-width:650px){
-  .home-v09 #ndc-first-impression .fi-control{
-    top:auto;bottom:14px;right:16px;
-  }
-}
-@media(max-width:480px){
-  .home-v09 #ndc-first-impression .fi-visual{
-    height:clamp(130px,34vw,160px);
-  }
-  .home-v09 #ndc-first-impression .fi-visual img{
-    width:132%;max-width:none;margin-left:-32%;
-    object-position:50% 13%;
-  }
-}
-@media(max-width:350px){
-  .home-v09 #ndc-first-impression .fi-control{right:13px}
-}
+/* NDC First Impression V1.1: supersedes the V1.0 mobile crop overrides. */
 </style>
 <style id="ndc-learning-showcase-v1-css">
 /* NDC Learning Showcase V1.0 Rev.01 — enhancement of the existing Learn tab only. */
@@ -1306,7 +1295,7 @@ body.home-v09 {
 
 </div>
 </header><main id="main" tabindex="-1">
-<section id="ndc-first-impression" data-fi-version="1.0" data-fi-revision="01" aria-labelledby="fi-title">
+<section id="ndc-first-impression" data-fi-version="1.1" data-fi-revision="01" aria-labelledby="fi-title">
 <div class="fi-copy">
 <p class="fi-kicker">NDC Career Academy</p>
 <h1 id="fi-title">Learn. Prepare. <em>Succeed.</em></h1>
@@ -1568,14 +1557,11 @@ select(0);sync();
 </script><script>(()=>{const q=document.querySelector('#home-products .product-grid');if(!q)return;const m=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');for(const c of q.querySelectorAll('.product-card')){let frame=0;const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;for(const k of ['--rx','--ry','--mx','--my'])c.style.removeProperty(k)};c.addEventListener('pointermove',e=>{if(!m.matches||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');frame=0})});c.addEventListener('pointerleave',reset);m.addEventListener?.('change',reset)}})();</script>
 <script id="ndc-first-impression-js">(()=>{"use strict";
 const root=document.getElementById("ndc-first-impression");if(!root)return;
-const control=root.querySelector(".fi-control"), motion=matchMedia("(prefers-reduced-motion: reduce)"), fine=matchMedia("(hover:hover) and (pointer:fine)");
+const control=root.querySelector(".fi-control"), motion=matchMedia("(prefers-reduced-motion: reduce)");
 let paused=motion.matches,visible=true;
 const stopped=()=>paused||motion.matches||!visible||document.hidden;
-function reset(){root.style.setProperty("--fi-x","0px");root.style.setProperty("--fi-y","0px")}
-function sync(){root.classList.toggle("fi-paused",stopped());control.hidden=motion.matches;control.setAttribute("aria-label",paused?"Lanjutkan animasi":"Jeda animasi");control.setAttribute("aria-pressed",String(paused));control.textContent=paused?"▶":"Ⅱ";if(stopped())reset();}
+function sync(){root.classList.toggle("fi-paused",stopped());control.hidden=motion.matches;control.setAttribute("aria-label",paused?"Lanjutkan animasi":"Jeda animasi");control.setAttribute("aria-pressed",String(paused));control.textContent=paused?"▶":"Ⅱ";}
 control.addEventListener("click",()=>{paused=!paused;sync()});
-root.addEventListener("pointermove",e=>{if(stopped()||!fine.matches||e.pointerType==="touch")return;const b=root.getBoundingClientRect();if(!b.width||!b.height)return;root.style.setProperty("--fi-x",((e.clientX-b.left)/b.width-.5)*8+"px");root.style.setProperty("--fi-y",((e.clientY-b.top)/b.height-.5)*6+"px")},{passive:true});
-root.addEventListener("pointerleave",reset);
 document.addEventListener("visibilitychange",sync);
 motion.addEventListener?.("change",e=>{paused=e.matches;sync()});
 if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync()},{threshold:.05}).observe(root);
