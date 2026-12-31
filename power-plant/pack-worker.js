@@ -50,7 +50,10 @@ async function serve(req,relative){
     let data=await extract(entry);
     if(compatText){
       const source=new TextDecoder().decode(data);
-      const corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      let corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      // NDC-OD-02H: verified equivalent reference destinations only; preserve original simulation and binary data.
+      const referenceCorrections=[["https://netl.doe.gov/projects/files/CostandPerformanceBaselineforFossilEnergyPlantsVol5NatGasElectricityGenUnitsFlexOperation_050523.pdf","https://www.netl.doe.gov/search-r-d-publications?search=BaselineStudiesVol5"]];
+      for(const [oldURL,newURL] of referenceCorrections)corrected=corrected.replaceAll(oldURL,newURL);
       if(corrected!==source){data=new TextEncoder().encode(corrected);total=data.length;}
     }
     if(req.method==='HEAD'){headers.set('Content-Length',String(total));return new Response(null,{headers});}

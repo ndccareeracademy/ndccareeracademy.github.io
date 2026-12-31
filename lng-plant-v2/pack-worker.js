@@ -50,7 +50,10 @@ async function serve(req,relative){
     let data=await extract(entry);
     if(compatText){
       const source=new TextDecoder().decode(data);
-      const corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      let corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      // NDC-OD-02H: verified equivalent reference destinations only; preserve original simulation and binary data.
+      const referenceCorrections=[["https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9211494","https://patents.google.com/patent/US9211494B2/en"],["https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7396388","https://patents.google.com/patent/US7396388B2/en"],["https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12181216","https://patents.justia.com/patent/12181216"],["https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11067226","https://patents.google.com/patent/US11067226B2/en"],["https://sigtto.org/media/3457/sigtto-2021-esd-systems.pdf","https://www.sigtto.org/publications/esd-systems/"]];
+      for(const [oldURL,newURL] of referenceCorrections)corrected=corrected.replaceAll(oldURL,newURL);
       if(corrected!==source){data=new TextEncoder().encode(corrected);total=data.length;}
     }
     if(req.method==='HEAD'){headers.set('Content-Length',String(total));return new Response(null,{headers});}

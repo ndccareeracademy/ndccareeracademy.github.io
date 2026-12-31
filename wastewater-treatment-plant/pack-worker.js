@@ -50,7 +50,10 @@ async function serve(req,relative){
     let data=await extract(entry);
     if(compatText){
       const source=new TextDecoder().decode(data);
-      const corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      let corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      // NDC-OD-02H: verified equivalent reference destinations only; preserve original simulation and binary data.
+      const referenceCorrections=[["https://www.epa.gov/sites/default/files/2019-02/documents/municipal-nutrient-removal-reference-document.pdf","https://www.epa.gov/sustainable-water-infrastructure/municipal-nutrient-removal-technologies-reference-document"],["https://webarchive.library.unt.edu/web/20090508051532/http:/epa.gov/owm/mtb/uv.pdf","https://www.epa.gov/sites/default/files/2015-06/documents/uv.pdf"]];
+      for(const [oldURL,newURL] of referenceCorrections)corrected=corrected.replaceAll(oldURL,newURL);
       if(corrected!==source){data=new TextEncoder().encode(corrected);total=data.length;}
     }
     if(req.method==='HEAD'){headers.set('Content-Length',String(total));return new Response(null,{headers});}

@@ -50,7 +50,10 @@ async function serve(req,relative){
     let data=await extract(entry);
     if(compatText){
       const source=new TextDecoder().decode(data);
-      const corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      let corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      // NDC-OD-02H: verified equivalent reference destinations only; preserve original simulation and binary data.
+      const referenceCorrections=[["https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11535586","https://patents.justia.com/patent/11535586"],["https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6852886","https://patents.google.com/patent/US6852886B2/en"],["https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6855846","https://patents.google.com/patent/US6855846B2/en"],["https://fao.org/4/a0443e/a0443e.pdf","https://www.fao.org/fileadmin/templates/soilbiodiversity/Downloadable_files/fpnb16.pdf"]];
+      for(const [oldURL,newURL] of referenceCorrections)corrected=corrected.replaceAll(oldURL,newURL);
       if(corrected!==source){data=new TextEncoder().encode(corrected);total=data.length;}
     }
     if(req.method==='HEAD'){headers.set('Content-Length',String(total));return new Response(null,{headers});}
