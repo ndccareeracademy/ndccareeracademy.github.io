@@ -42,9 +42,18 @@ async function serve(req,relative){
     const path=(relative===''||relative==='tour.html')?'index.html':relative;
     const entry=idx[path];
     if(!entry)return fetch(req);
-    const total=entry[2],headers=new Headers({'Content-Type':entry[4],'Accept-Ranges':'bytes','Cache-Control':'no-cache','X-NDC-Release':RELEASE});
+    // NDC-OD-02F: keep catalog navigation on the current host; preserve packed binary assets.
+    const compatText=path==='index.html'||/^js\/.+\.m?js$/i.test(path);
+    let total=entry[2];
+    const headers=new Headers({'Content-Type':entry[4],'Accept-Ranges':'bytes','Cache-Control':'no-cache','X-NDC-Release':RELEASE});
+    if(req.method==='HEAD'&&!compatText){headers.set('Content-Length',String(total));return new Response(null,{headers});}
+    let data=await extract(entry);
+    if(compatText){
+      const source=new TextDecoder().decode(data);
+      const corrected=source.replaceAll('https://ndccareeracademy.github.io/virtual-industrial-tour.html','/virtual-industrial-tour.html');
+      if(corrected!==source){data=new TextEncoder().encode(corrected);total=data.length;}
+    }
     if(req.method==='HEAD'){headers.set('Content-Length',String(total));return new Response(null,{headers});}
-    const data=await extract(entry);
     const range=req.headers.get('range');
     if(range){
       const m=/^bytes=(\d*)-(\d*)$/.exec(range);
