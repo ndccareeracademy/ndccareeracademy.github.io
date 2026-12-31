@@ -64,6 +64,21 @@ async function serve(req,relative){
       headers.set('Content-Range','bytes '+start+'-'+end+'/'+total);headers.set('Content-Length',String(end-start+1));
       return new Response(data.slice(start,end+1),{status:206,headers});
     }
+    // NDC Visitor Analytics: add only a deferred tag to rendered tour HTML.
+    // Preserve package bytes, binary assets, range handling and navigation behavior.
+    if(req.mode==='navigate' && path==='index.html' && /text\/html/i.test(entry[4])){
+      try{
+        const html=new TextDecoder('utf-8',{fatal:true}).decode(data);
+        if(!html.includes('/ndc-visitor-analytics.js')){
+          const patched=html.replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script defer src="/ndc-visitor-analytics.js?v=20261231"></script>');
+          if(patched!==html){
+            const encoded=new TextEncoder().encode(patched);
+            headers.set('Content-Length',String(encoded.length));
+            return new Response(encoded,{status:200,headers});
+          }
+        }
+      }catch(_){/* analytics must never block a tour */}
+    }
     headers.set('Content-Length',String(total));
     return new Response(data,{status:200,headers});
   }catch(e){
