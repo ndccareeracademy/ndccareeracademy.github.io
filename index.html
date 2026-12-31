@@ -866,6 +866,21 @@ gtag('js', new Date());
 
 /* Anchor clearance for existing sticky homepage navigation */
 #ndc-future-gateway,#ndc-future-gateway .fg-options,#ndc-future-gateway .fg-card{scroll-margin-top:86px}
+
+/* NDC-VC-06 — visitor statistics, footer only */
+#ndc-living-footer #ndc-vc{display:flex;flex-direction:column;align-items:center;gap:7px;border-top:1px solid #204058;position:relative;padding:17px 0 21px}
+#ndc-living-footer #ndc-vc::before{content:"";position:absolute;top:-1px;width:34%;height:1px;background:linear-gradient(90deg,transparent,#79dbef99,transparent)}
+#ndc-living-footer #ndc-vc .ndc-vc-badge{display:inline-flex;max-width:100%;align-items:stretch;border:1px solid #42637b;border-radius:8px;overflow:hidden;background:#11263a;box-shadow:0 4px 16px #0003}
+#ndc-living-footer #ndc-vc .ndc-vc-label{display:flex;align-items:center;gap:9px;color:#d5e6f6;font-size:12px;font-weight:650;padding:9px 12px;min-width:0;overflow-wrap:anywhere}
+#ndc-living-footer #ndc-vc .ndc-vc-bars{display:flex;align-items:end;gap:3px;height:17px;flex:none}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i{display:block;width:4px;border-radius:1px;background:#98dce9}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i:nth-child(1){height:8px}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i:nth-child(2){height:12px}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i:nth-child(3){height:17px}
+#ndc-living-footer #ndc-vc .ndc-vc-number{display:grid;place-items:center;min-width:60px;max-width:60%;min-height:40px;padding:5px 14px;border-left:1px solid #3f627b;background:linear-gradient(145deg,#17465c,#123346);font:700 clamp(15px,3vw,20px)/1.2 system-ui;font-variant-numeric:tabular-nums;color:#99f2ff;overflow-wrap:anywhere;text-align:center}
+#ndc-living-footer #ndc-vc .ndc-vc-meta{color:#a6bdcf;font-size:11px;text-align:center;line-height:1.5;margin:0;overflow-wrap:anywhere}
+@media(max-width:420px){#ndc-living-footer #ndc-vc .ndc-vc-label{font-size:11px;padding:8px 9px}#ndc-living-footer #ndc-vc .ndc-vc-number{min-width:54px;padding:5px 10px}}
+#ndc-living-footer #ndc-vc .ndc-vc-meta{max-width:100%}
 </style><style id="ndc-first-impression-css">/* NDC First Impression V1.0 — component scoped, no external dependencies. */
 #ndc-first-impression{--fi-ice:#b7def9;--fi-x:0px;--fi-y:0px;width:min(1200px,calc(100% - 64px));margin:22px auto 0;position:relative;min-height:218px;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);overflow:hidden;border:1px solid #7198bd55;border-radius:16px;background:linear-gradient(115deg,#11263d,#0a1b31 65%);box-shadow:0 12px 32px #020a1959,inset 0 1px 0 #d2e7fb0d;color:#eff7ff;line-height:1.5;}
 #ndc-first-impression *{box-sizing:border-box}
@@ -1460,8 +1475,31 @@ body.home-v09 {
       </nav>
     </div>
     <div class="lf-bottom"><p>© 2027 NDC Career Academy.</p><p class="ndc-vcr-transaction">Belum menerima transaksi.</p><p class="lf-tagline">Learn. Prepare. Succeed.</p></div>
+    <!-- NDC-VC-06: GA4 aggregate only; no credentials -->
+    <section id="ndc-vc" aria-label="Statistik kunjungan">
+      <div class="ndc-vc-badge" role="status" aria-live="polite" aria-atomic="true">
+        <span class="ndc-vc-label"><span class="ndc-vc-bars" aria-hidden="true"><i></i><i></i><i></i></span>Total Tampilan Halaman</span>
+        <strong class="ndc-vc-number">—</strong>
+      </div>
+      <p class="ndc-vc-meta">GA4 · Memuat data saat footer terlihat</p>
+    </section>
   </div>
-</footer><script id="ndc-living-footer-v2-js">
+</footer><script id="ndc-vc-06-js">
+(()=>{"use strict";
+const el=document.querySelector("#ndc-living-footer #ndc-vc");if(!el)return;
+const number=el.querySelector(".ndc-vc-number"),meta=el.querySelector(".ndc-vc-meta");
+const url="https://script.google.com/macros/s/AKfycbxvKnxi75diNjT_lmuWILLBf50WlntLGPhsjpliGcunNXb-BSYZL2F0GKzIFKg8j8l6/exec", DAY=86400000, INTERVAL=900000;
+let last=null,busy=false,seen=false,lastAttempt=0;
+const num=new Intl.NumberFormat("id-ID"),date=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}),stamp=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Makassar"});
+function dateValue(x){if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x))return NaN;const t=Date.parse(x+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===x?t:NaN;}
+function valid(d){if(!d||d.schema!==1||d.metric!=="screenPageViews"||d.scope!=="ndc-web"||d.startDate!=="2026-12-31"||!Number.isSafeInteger(d.value)||d.value<0||!["provisional","stale"].includes(d.status)||typeof d.updatedAt!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(d.updatedAt))return false;const a=dateValue(d.startDate),b=dateValue(d.endDate),u=Date.parse(d.updatedAt),n=Date.now();return [a,b,u].every(Number.isFinite)&&b>=a&&b<=n+DAY&&u>=b-DAY&&u<=n+300000&&n-u<=DAY;}
+function render(data,failed){if(!valid(data)){number.textContent="—";meta.textContent="GA4 · Data belum tersedia";return;}number.textContent=num.format(data.value);const delayed=failed||data.status==="stale"||Date.now()-Date.parse(data.updatedAt)>INTERVAL*2;meta.textContent="GA4 · "+date.format(new Date(data.startDate))+" – "+date.format(new Date(data.endDate))+" · "+(delayed?"Pembaruan tertunda":"Data sementara")+" · "+stamp.format(new Date(data.updatedAt))+" WITA";}
+async function refresh(){if(busy||!seen||document.hidden||Date.now()-lastAttempt<INTERVAL)return;busy=true;lastAttempt=Date.now();if(!last)meta.textContent="GA4 · Memuat data aktual…";const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
+try{const res=await fetch(url,{mode:"cors",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:ctl.signal});if(!res.ok)throw Error("unavailable");const data=await res.json();if(!valid(data))throw Error("invalid");last=data;render(last,false);}catch(e){render(last,true);}finally{clearTimeout(timeout);busy=false;}}
+if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{seen=entries.some(x=>x.isIntersecting);if(seen)refresh();});obs.observe(el);}else{seen=true;refresh();}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});setInterval(()=>{if(seen&&!document.hidden)refresh();},60000);
+})();
+</script><script id="ndc-living-footer-v2-js">
 (()=>{"use strict";const root=document.querySelector("#ndc-future-gateway");if(!root)return;const button=root.querySelector(".fg-motion"),symbol=root.querySelector(".fg-motion-symbol"),label=root.querySelector(".fg-motion-label"),motion=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover:hover) and (pointer:fine)"),visual=root.querySelector(".fg-visual");const footer=root.closest("#ndc-living-footer");let paused=motion.matches,visible=true,footerVisible=true;
 function reset(){root.style.setProperty("--fg-shift-x","0px");root.style.setProperty("--fg-shift-y","0px")}
 function sync(){const stop=paused||motion.matches,off=!visible||document.hidden;root.classList.toggle("fg-paused",stop);root.classList.toggle("fg-offscreen",off);if(footer){footer.classList.toggle("lf-paused",stop);footer.classList.toggle("lf-offscreen",!footerVisible||document.hidden)}if(stop||off)reset();button.disabled=motion.matches;button.setAttribute("aria-pressed",String(stop));button.setAttribute("aria-label",motion.matches?"Gerak dikurangi oleh pengaturan perangkat":paused?"Lanjutkan animasi":"Jeda animasi");symbol.textContent=stop?"▶":"Ⅱ";label.textContent=motion.matches?"Gerak dikurangi":paused?"Lanjutkan animasi":"Jeda animasi"}
