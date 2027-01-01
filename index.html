@@ -866,37 +866,59 @@ gtag('js', new Date());
 
 /* Anchor clearance for existing sticky homepage navigation */
 #ndc-future-gateway,#ndc-future-gateway .fg-options,#ndc-future-gateway .fg-card{scroll-margin-top:86px}
-</style><style id="ndc-first-impression-css">/* NDC First Impression V1.0 — component scoped, no external dependencies. */
-#ndc-first-impression{--fi-ice:#b7def9;--fi-x:0px;--fi-y:0px;width:min(1200px,calc(100% - 64px));margin:22px auto 0;position:relative;min-height:218px;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);overflow:hidden;border:1px solid #7198bd55;border-radius:16px;background:linear-gradient(115deg,#11263d,#0a1b31 65%);box-shadow:0 12px 32px #020a1959,inset 0 1px 0 #d2e7fb0d;color:#eff7ff;line-height:1.5;}
-#ndc-first-impression *{box-sizing:border-box}
-#ndc-first-impression .fi-copy{position:relative;z-index:3;padding:26px 0 27px 30px;display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0;gap:10px}
+
+/* NDC-VC-06 — visitor statistics, footer only */
+#ndc-living-footer #ndc-vc{display:flex;flex-direction:column;align-items:center;gap:7px;border-top:1px solid #204058;position:relative;padding:17px 0 21px}
+#ndc-living-footer #ndc-vc::before{content:"";position:absolute;top:-1px;width:34%;height:1px;background:linear-gradient(90deg,transparent,#79dbef99,transparent)}
+#ndc-living-footer #ndc-vc .ndc-vc-badge{display:inline-flex;max-width:100%;align-items:stretch;border:1px solid #42637b;border-radius:8px;overflow:hidden;background:#11263a;box-shadow:0 4px 16px #0003}
+#ndc-living-footer #ndc-vc .ndc-vc-label{display:flex;align-items:center;gap:9px;color:#d5e6f6;font-size:12px;font-weight:650;padding:9px 12px;min-width:0;overflow-wrap:anywhere}
+#ndc-living-footer #ndc-vc .ndc-vc-bars{display:flex;align-items:end;gap:3px;height:17px;flex:none}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i{display:block;width:4px;border-radius:1px;background:#98dce9}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i:nth-child(1){height:8px}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i:nth-child(2){height:12px}
+#ndc-living-footer #ndc-vc .ndc-vc-bars i:nth-child(3){height:17px}
+#ndc-living-footer #ndc-vc .ndc-vc-number{display:grid;place-items:center;min-width:60px;max-width:60%;min-height:40px;padding:5px 14px;border-left:1px solid #3f627b;background:linear-gradient(145deg,#17465c,#123346);font:700 clamp(15px,3vw,20px)/1.2 system-ui;font-variant-numeric:tabular-nums;color:#99f2ff;overflow-wrap:anywhere;text-align:center}
+#ndc-living-footer #ndc-vc .ndc-vc-meta{color:#a6bdcf;font-size:11px;text-align:center;line-height:1.5;margin:0;overflow-wrap:anywhere}
+@media(max-width:420px){#ndc-living-footer #ndc-vc .ndc-vc-label{font-size:11px;padding:8px 9px}#ndc-living-footer #ndc-vc .ndc-vc-number{min-width:54px;padding:5px 10px}}
+#ndc-living-footer #ndc-vc .ndc-vc-meta{max-width:100%}
+</style><style id="ndc-first-impression-css">/* NDC First Impression V1.1 — Cinematic Balance, scoped to hero only. */
+#ndc-first-impression{--fi-ice:#b7def9;width:min(1200px,calc(100% - 64px));margin:22px auto 0;position:relative;min-height:clamp(250px,22vw,280px);isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);overflow:hidden;border:1px solid #7198bd55;border-radius:16px;background:linear-gradient(115deg,#14273d,#091c33 65%);box-shadow:0 14px 34px #020a193e,inset 0 1px 0 #c7e6ff0c;color:#eff7ff;line-height:1.5}
+#ndc-first-impression .fi-copy{position:relative;z-index:3;padding:30px 0 30px clamp(26px,3.4vw,40px);display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0;gap:11px}
 #ndc-first-impression .fi-kicker{font-size:11px;font-weight:700;letter-spacing:.15em;color:#a8cee8;text-transform:uppercase;margin:0}
-#ndc-first-impression h1{font:500 clamp(30px,3.05vw,43px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.034em;margin:0;color:#f1f7ff;overflow-wrap:normal}
+#ndc-first-impression h1{font:500 clamp(29px,3.2vw,43px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:0;color:#f1f7ff;text-wrap:balance}
 #ndc-first-impression h1 em{font-style:normal;color:var(--fi-ice)}
-#ndc-first-impression .fi-desc{margin:0;font-size:14px;line-height:1.6;color:#c3d3e4;max-width:455px;text-wrap:pretty}
-#ndc-first-impression .fi-cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:44px;max-width:100%;padding:10px 15px;border:1px solid #c9e7fa;border-radius:8px;background:linear-gradient(125deg,#c3e5fd,#9ac6e9);color:#102a43;text-decoration:none;font-weight:750;font-size:13px;line-height:1.35;transition:background .2s,transform .2s,box-shadow .2s;margin-top:5px;}
+#ndc-first-impression .fi-desc{margin:0;font-size:14px;line-height:1.6;color:#c3d3e4;max-width:425px;text-wrap:pretty}
+#ndc-first-impression .fi-cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:44px;max-width:100%;padding:10px 15px;border:1px solid #c9e7fa;border-radius:8px;background:linear-gradient(125deg,#c3e5fd,#9ac6e9);color:#102a43;text-decoration:none;font-weight:750;font-size:13px;line-height:1.35;transition:background .2s,transform .2s,box-shadow .2s;margin-top:5px}
 #ndc-first-impression .fi-cta:hover{background:#e0f2ff;transform:translateY(-1px);box-shadow:0 8px 24px #84c5f128}
-#ndc-first-impression .fi-cta .fi-arrow{font-size:17px;line-height:1;font-weight:500}
-#ndc-first-impression .fi-visual{position:absolute;inset:0 0 0 auto;width:67%;overflow:hidden;pointer-events:none;z-index:0}
-#ndc-first-impression .fi-parallax{height:100%;width:100%;transform:translate3d(var(--fi-x),var(--fi-y),0) scale(1.025);transition:transform .55s cubic-bezier(.2,.65,.25,1)}
-#ndc-first-impression .fi-visual img{width:100%;height:100%;object-fit:cover;object-position:77% 10%;display:block;animation:ndcFiDrift 17s ease-in-out infinite alternate;filter:saturate(.93)}
-#ndc-first-impression .fi-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e2239 1%,#0c1c31ec 16%,#0c1b3185 31%,transparent 58%),linear-gradient(0deg,#09182d46,transparent 55%);pointer-events:none;}
-#ndc-first-impression .fi-bloom{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 77% 94%,#7ccaff23,transparent 45%);animation:ndcFiBloom 5s ease-in-out infinite alternate;mix-blend-mode:screen;}
-#ndc-first-impression .fi-control{position:absolute;z-index:5;right:12px;top:12px;width:44px;height:44px;border:1px solid #b8d7f088;border-radius:8px;background:#0b203adb;color:#e8f4ff;display:grid;place-items:center;font:700 17px/1 system-ui;cursor:pointer;transition:background .2s;}
+#ndc-first-impression .fi-arrow{font-size:17px;line-height:1;font-weight:500}
+#ndc-first-impression .fi-visual{position:absolute;inset:0 0 0 auto;width:66%;overflow:hidden;pointer-events:none;z-index:0}
+#ndc-first-impression .fi-parallax{height:100%;width:100%}
+#ndc-first-impression .fi-visual img{width:100%;height:100%;object-fit:contain;object-position:100% 50%;display:block;filter:saturate(.96)}
+#ndc-first-impression .fi-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14273d 0%,#14263b 8%,#102239b0 23%,#0b1d3524 40%,transparent 58%);pointer-events:none}
+#ndc-first-impression .fi-bloom{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 82% 84%,#7ccaff22,transparent 35%);animation:ndcFiBalanceGlow 9s ease-in-out infinite alternate;mix-blend-mode:screen}
+#ndc-first-impression .fi-control{position:absolute;z-index:5;right:12px;top:12px;width:44px;height:44px;border:1px solid #b8d7f088;border-radius:8px;background:#0b203adb;color:#e8f4ff;display:grid;place-items:center;font:700 17px/1 system-ui;cursor:pointer}
 #ndc-first-impression .fi-control:hover{background:#254a6b}
 #ndc-first-impression .fi-control:focus-visible,#ndc-first-impression .fi-cta:focus-visible{outline:2px solid #d6f0ff;outline-offset:3px}
-#ndc-first-impression.fi-paused .fi-visual img,#ndc-first-impression.fi-paused .fi-bloom{animation-play-state:paused}
-#ndc-first-impression.fi-paused .fi-parallax{transform:scale(1.025)}
-@keyframes ndcFiDrift{from{transform:scale(1.005)}to{transform:scale(1.055)}}
-@keyframes ndcFiBloom{from{opacity:.3}to{opacity:.85}}
-@media(max-width:900px){#ndc-first-impression{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);min-height:220px}#ndc-first-impression .fi-copy{padding-left:23px}#ndc-first-impression .fi-desc{font-size:13.5px}#ndc-first-impression .fi-visual{width:69%;}#ndc-first-impression .fi-visual img{object-position:79% 12%}}
-@media(max-width:650px){#ndc-first-impression{width:calc(100% - 30px);margin-top:14px;min-height:0;display:flex;flex-direction:column;border-radius:13px;}#ndc-first-impression .fi-visual{width:100%;height:clamp(98px,29vw,132px);aspect-ratio:auto;position:relative;inset:auto;order:0;}#ndc-first-impression .fi-visual img{object-position:75% 14%;}#ndc-first-impression .fi-visual::after{background:linear-gradient(0deg,#11263d 0%,#11263d4d 28%,transparent 65%);}#ndc-first-impression .fi-copy{order:1;padding:0 16px 14px;gap:5px;margin-top:-6px;}#ndc-first-impression .fi-kicker{font-size:10px;letter-spacing:.12em}#ndc-first-impression h1{font-size:clamp(24px,6.4vw,31px);line-height:1.14;}#ndc-first-impression .fi-desc{font-size:13px;line-height:1.45;}#ndc-first-impression .fi-cta{margin-top:3px;font-size:12.5px;padding:9px 13px;}#ndc-first-impression .fi-control{right:8px;top:8px;}#ndc-first-impression .fi-bloom{background:radial-gradient(ellipse at 80% 36%,#7ccaff17,transparent 35%);}}
-@media(max-width:350px){#ndc-first-impression{width:calc(100% - 24px)}#ndc-first-impression .fi-copy{padding-inline:13px}#ndc-first-impression h1{font-size:24px}}
+#ndc-first-impression.fi-paused .fi-bloom{animation-play-state:paused}
+@keyframes ndcFiBalanceGlow{from{opacity:.22}to{opacity:.8}}
+@media(max-width:950px){#ndc-first-impression{width:calc(100% - 40px)}#ndc-first-impression{min-height:256px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#ndc-first-impression .fi-copy{padding-left:24px}#ndc-first-impression .fi-visual{width:70%}#ndc-first-impression h1{font-size:clamp(27px,3.65vw,37px)}#ndc-first-impression .fi-desc{font-size:13.5px;max-width:330px}}
+@media(min-width:651px) and (max-width:760px){#ndc-first-impression .fi-copy{padding-right:12px}#ndc-first-impression .fi-visual{width:65%}#ndc-first-impression .fi-visual img{object-fit:contain}#ndc-first-impression .fi-visual::after{background:linear-gradient(90deg,#14273d 0%,#14273deb 14%,#10223970 35%,transparent 62%)}}
+@media(max-width:760px){#ndc-first-impression{width:calc(100% - 30px)}#ndc-first-impression{display:flex;flex-direction:column;min-height:0;border-radius:13px}#ndc-first-impression .fi-visual{width:100%;aspect-ratio:1.64;position:relative;inset:auto;order:0;background:#0d2036}#ndc-first-impression .fi-parallax{height:100%}#ndc-first-impression .fi-visual img{position:absolute;right:0;top:0;width:122%;height:100%;max-width:none;object-position:right center;object-fit:contain}#ndc-first-impression .fi-visual::after{background:linear-gradient(0deg,#14273d 0%,#14273d24 12%,transparent 31%)}#ndc-first-impression .fi-copy{order:1;padding:8px 20px 22px;gap:7px;margin-top:-3px}#ndc-first-impression .fi-kicker{font-size:10px;letter-spacing:.12em}#ndc-first-impression h1{font-size:clamp(26px,6.5vw,34px);line-height:1.14;text-wrap:normal}#ndc-first-impression .fi-desc{font-size:13px;line-height:1.55;max-width:100%}#ndc-first-impression .fi-cta{margin-top:5px;font-size:12.5px;padding:10px 13px}#ndc-first-impression .fi-control{top:9px;right:9px}#ndc-first-impression .fi-bloom{background:radial-gradient(ellipse at 82% 32%,#7ccaff17,transparent 38%)}}
+@media(max-width:360px){#ndc-first-impression{width:calc(100% - 24px)}#ndc-first-impression .fi-copy{padding-inline:16px}#ndc-first-impression h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){#ndc-first-impression *,#ndc-first-impression *::before,#ndc-first-impression *::after{animation:none!important;transition:none!important;transform:none!important}}
-/* Match existing Media Center margins at all responsive breakpoints. */
-@media(min-width:721px) and (max-width:950px){#ndc-first-impression{width:calc(100% - 40px)}}
-@media(min-width:651px) and (max-width:720px){#ndc-first-impression{width:calc(100% - 30px)}}
-@media(max-width:360px){#ndc-first-impression{width:calc(100% - 24px)}}
+
+/* Smooth blend on the image itself; its natural 2:1 frame is preserved. */
+@media(min-width:761px){
+#ndc-first-impression .fi-visual img{width:auto;height:100%;max-width:100%;margin-left:auto;mask-image:linear-gradient(90deg,transparent 0%,#000 28%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%)}
+#ndc-first-impression .fi-visual::after{background:none}
+}
+#ndc-first-impression .fi-arrow{display:block;position:relative;width:13px;height:13px;flex:none;font-size:0}
+#ndc-first-impression .fi-arrow::before{content:"";position:absolute;top:6px;left:0;width:13px;height:1.5px;background:currentColor;transform:rotate(-45deg);transform-origin:center}
+#ndc-first-impression .fi-arrow::after{content:"";position:absolute;top:1px;right:1px;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+#ndc-first-impression .fi-control{font-size:0}
+#ndc-first-impression .fi-control::before{content:"";width:14px;height:17px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+#ndc-first-impression .fi-control[aria-pressed="true"]::before{border:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;width:0;height:0;margin-left:3px}
+
 #ndc-first-impression [hidden]{display:none!important}
 </style><style id="ndc-seamless-v1-css">
 /* NDC Seamless Experience V1.0 — homepage-only harmony layer.
@@ -1011,25 +1033,7 @@ body.home-v09 {
 }
 </style>
 <style id="ndc-seamless-v1-rev01">
-/* NDC Seamless Experience V1.0 Rev.01 — First Impression mobile refinement.
-   Preserve the approved desktop layout, image, controls and animation. */
-@media(max-width:650px){
-  .home-v09 #ndc-first-impression .fi-control{
-    top:auto;bottom:14px;right:16px;
-  }
-}
-@media(max-width:480px){
-  .home-v09 #ndc-first-impression .fi-visual{
-    height:clamp(130px,34vw,160px);
-  }
-  .home-v09 #ndc-first-impression .fi-visual img{
-    width:132%;max-width:none;margin-left:-32%;
-    object-position:50% 13%;
-  }
-}
-@media(max-width:350px){
-  .home-v09 #ndc-first-impression .fi-control{right:13px}
-}
+/* NDC First Impression V1.1: supersedes the V1.0 mobile crop overrides. */
 </style>
 <style id="ndc-learning-showcase-v1-css">
 /* NDC Learning Showcase V1.0 Rev.01 — enhancement of the existing Learn tab only. */
@@ -1141,7 +1145,7 @@ body.home-v09 {
 #ndc-career-journey #lcj2-panel-prepare[hidden]{display:none!important}
 #lcj2-panel-prepare .ncr-heading{margin-bottom:16px;max-width:720px}
 #lcj2-panel-prepare .ncr-heading p{max-width:680px}
-#lcj2-panel-prepare .ncr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;--ncr-atlas:url("./hts-assets/readiness-atlas.webp")}
+#lcj2-panel-prepare .ncr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;--ncr-atlas:url("./hts-assets/readiness-atlas.webp")}
 #ndc-career-journey #lcj2-panel-prepare .ncr-card{
   --ncr-accent:#a1e3e0;--ncr-pos:0% 0%;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;
   border:1px solid #6686a45c;border-radius:12px;background:linear-gradient(145deg,#203950,#11273d 75%);
@@ -1282,7 +1286,7 @@ body.home-v09 {
 <button class="in-trigger" type="button" aria-controls="in-career-panel" aria-expanded="false">NDC Career Academy<span class="in-chevron" aria-hidden="true"></span></button>
 <div class="in-panel in-career-panel" id="in-career-panel" hidden>
 <div class="in-panel-head"><div><strong>NDC Career Academy</strong><small>Pengembangan karier · Gratis &amp; premium</small></div><button type="button" class="in-panel-close" aria-label="Tutup NDC Career Academy">×</button></div>
-<div class="in-career-grid"><a class="in-item" href="./interview.html"><span class="in-icon" aria-hidden="true">◎</span><span class="in-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./career-consultant.html"><span class="in-icon" aria-hidden="true">◈</span><span class="in-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./training-center.html"><span class="in-icon" aria-hidden="true">▤</span><span class="in-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true"><span class="in-icon" aria-hidden="true">▧</span><span class="in-copy"><strong>NDC CV &amp; Resume Review</strong><small>Pengembangan CV dan resume</small><span class="in-status planned">Dalam pengembangan</span></span></div></div>
+<div class="in-career-grid"><a class="in-item" href="./interview.html"><span class="in-icon" aria-hidden="true">◎</span><span class="in-copy"><strong>NDC Interview Simulator</strong><small>Latihan wawancara bersama Arka dan Naira</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./career-consultant.html"><span class="in-icon" aria-hidden="true">◈</span><span class="in-copy"><strong>NDC AI Consultant</strong><small>Konsultasi dan perencanaan karier</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><a class="in-item" href="./training-center.html" style="grid-column:1/-1"><span class="in-icon" aria-hidden="true">▤</span><span class="in-copy"><strong>NDC Training Center</strong><small>Pelatihan kompetensi profesional</small></span><span class="in-arrow" aria-hidden="true">↗</span></a><div class="in-item in-planned" aria-disabled="true" hidden data-ndc-cv-state="standby" style="display:none!important"><span class="in-icon" aria-hidden="true">▧</span><span class="in-copy"><strong>NDC CV &amp; Resume Review</strong><small>Pengembangan CV dan resume</small><span class="in-status planned">Dalam pengembangan</span></span></div></div>
 </div>
 </div>
 <a class="in-top-link" href="./contact.html">Virtual Office</a>
@@ -1291,7 +1295,7 @@ body.home-v09 {
 
 </div>
 </header><main id="main" tabindex="-1">
-<section id="ndc-first-impression" data-fi-version="1.0" data-fi-revision="01" aria-labelledby="fi-title">
+<section id="ndc-first-impression" data-fi-version="1.1" data-fi-revision="01" aria-labelledby="fi-title">
 <div class="fi-copy">
 <p class="fi-kicker">NDC Career Academy</p>
 <h1 id="fi-title">Learn. Prepare. <em>Succeed.</em></h1>
@@ -1371,7 +1375,7 @@ body.home-v09 {
       <span class="ncr-art" aria-hidden="true"><span class="ncr-scene"></span></span>
       <span class="ncr-copy"><strong class="ncr-title">NDC Training Center</strong><span class="ncr-desc">Jelajahi program pelatihan dan pengembangan kompetensi.</span><span class="ncr-action">Jelajahi pelatihan <span aria-hidden="true">↗</span></span></span>
     </a>
-    <article class="ncr-card ncr-planned" data-readiness="resume" aria-label="NDC CV dan Resume Review: dalam pengembangan">
+    <article class="ncr-card ncr-planned" data-readiness="resume" hidden data-ndc-cv-state="standby" style="display:none!important" aria-label="NDC CV dan Resume Review: dalam pengembangan">
       <span class="ncr-art" aria-hidden="true"><span class="ncr-scene"></span></span>
       <div class="ncr-copy"><strong class="ncr-title">NDC CV &amp; Resume Review</strong><span class="ncr-desc">Persiapkan CV dan resume yang profesional dan relevan.</span><span class="ncr-action ncr-status"><span aria-hidden="true" class="ncr-dot"></span> Dalam pengembangan</span></div>
     </article>
@@ -1460,8 +1464,31 @@ body.home-v09 {
       </nav>
     </div>
     <div class="lf-bottom"><p>© 2027 NDC Career Academy.</p><p class="ndc-vcr-transaction">Belum menerima transaksi.</p><p class="lf-tagline">Learn. Prepare. Succeed.</p></div>
+    <!-- NDC-VC-06: GA4 aggregate only; no credentials -->
+    <section id="ndc-vc" aria-label="Statistik kunjungan">
+      <div class="ndc-vc-badge" role="status" aria-live="polite" aria-atomic="true">
+        <span class="ndc-vc-label"><span class="ndc-vc-bars" aria-hidden="true"><i></i><i></i><i></i></span>Total Tampilan Halaman</span>
+        <strong class="ndc-vc-number">—</strong>
+      </div>
+      <p class="ndc-vc-meta">GA4 · Memuat data saat footer terlihat</p>
+    </section>
   </div>
-</footer><script id="ndc-living-footer-v2-js">
+</footer><script id="ndc-vc-06-js">
+(()=>{"use strict";
+const el=document.querySelector("#ndc-living-footer #ndc-vc");if(!el)return;
+const number=el.querySelector(".ndc-vc-number"),meta=el.querySelector(".ndc-vc-meta");
+const url="https://script.google.com/macros/s/AKfycbxvKnxi75diNjT_lmuWILLBf50WlntLGPhsjpliGcunNXb-BSYZL2F0GKzIFKg8j8l6/exec", DAY=86400000, INTERVAL=900000;
+let last=null,busy=false,seen=false,lastAttempt=0;
+const num=new Intl.NumberFormat("id-ID"),date=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}),stamp=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Makassar"});
+function dateValue(x){if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x))return NaN;const t=Date.parse(x+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===x?t:NaN;}
+function valid(d){if(!d||d.schema!==1||d.metric!=="screenPageViews"||d.scope!=="ndc-web"||d.startDate!=="2026-12-31"||!Number.isSafeInteger(d.value)||d.value<0||!["provisional","stale"].includes(d.status)||typeof d.updatedAt!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(d.updatedAt))return false;const a=dateValue(d.startDate),b=dateValue(d.endDate),u=Date.parse(d.updatedAt),n=Date.now();return [a,b,u].every(Number.isFinite)&&b>=a&&b<=n+DAY&&u>=b-DAY&&u<=n+300000&&n-u<=DAY;}
+function render(data,failed){if(!valid(data)){number.textContent="—";meta.textContent="GA4 · Data belum tersedia";return;}number.textContent=num.format(data.value);const delayed=failed||data.status==="stale"||Date.now()-Date.parse(data.updatedAt)>INTERVAL*2;meta.textContent="GA4 · "+date.format(new Date(data.startDate))+" – "+date.format(new Date(data.endDate))+" · "+(delayed?"Pembaruan tertunda":"Data sementara")+" · "+stamp.format(new Date(data.updatedAt))+" WITA";}
+async function refresh(){if(busy||!seen||document.hidden||Date.now()-lastAttempt<INTERVAL)return;busy=true;lastAttempt=Date.now();if(!last)meta.textContent="GA4 · Memuat data aktual…";const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
+try{const res=await fetch(url,{mode:"cors",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",signal:ctl.signal});if(!res.ok)throw Error("unavailable");const data=await res.json();if(!valid(data))throw Error("invalid");last=data;render(last,false);}catch(e){render(last,true);}finally{clearTimeout(timeout);busy=false;}}
+if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{seen=entries.some(x=>x.isIntersecting);if(seen)refresh();});obs.observe(el);}else{seen=true;refresh();}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});setInterval(()=>{if(seen&&!document.hidden)refresh();},60000);
+})();
+</script><script id="ndc-living-footer-v2-js">
 (()=>{"use strict";const root=document.querySelector("#ndc-future-gateway");if(!root)return;const button=root.querySelector(".fg-motion"),symbol=root.querySelector(".fg-motion-symbol"),label=root.querySelector(".fg-motion-label"),motion=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover:hover) and (pointer:fine)"),visual=root.querySelector(".fg-visual");const footer=root.closest("#ndc-living-footer");let paused=motion.matches,visible=true,footerVisible=true;
 function reset(){root.style.setProperty("--fg-shift-x","0px");root.style.setProperty("--fg-shift-y","0px")}
 function sync(){const stop=paused||motion.matches,off=!visible||document.hidden;root.classList.toggle("fg-paused",stop);root.classList.toggle("fg-offscreen",off);if(footer){footer.classList.toggle("lf-paused",stop);footer.classList.toggle("lf-offscreen",!footerVisible||document.hidden)}if(stop||off)reset();button.disabled=motion.matches;button.setAttribute("aria-pressed",String(stop));button.setAttribute("aria-label",motion.matches?"Gerak dikurangi oleh pengaturan perangkat":paused?"Lanjutkan animasi":"Jeda animasi");symbol.textContent=stop?"▶":"Ⅱ";label.textContent=motion.matches?"Gerak dikurangi":paused?"Lanjutkan animasi":"Jeda animasi"}
@@ -1530,14 +1557,11 @@ select(0);sync();
 </script><script>(()=>{const q=document.querySelector('#home-products .product-grid');if(!q)return;const m=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');for(const c of q.querySelectorAll('.product-card')){let frame=0;const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;for(const k of ['--rx','--ry','--mx','--my'])c.style.removeProperty(k)};c.addEventListener('pointermove',e=>{if(!m.matches||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');frame=0})});c.addEventListener('pointerleave',reset);m.addEventListener?.('change',reset)}})();</script>
 <script id="ndc-first-impression-js">(()=>{"use strict";
 const root=document.getElementById("ndc-first-impression");if(!root)return;
-const control=root.querySelector(".fi-control"), motion=matchMedia("(prefers-reduced-motion: reduce)"), fine=matchMedia("(hover:hover) and (pointer:fine)");
+const control=root.querySelector(".fi-control"), motion=matchMedia("(prefers-reduced-motion: reduce)");
 let paused=motion.matches,visible=true;
 const stopped=()=>paused||motion.matches||!visible||document.hidden;
-function reset(){root.style.setProperty("--fi-x","0px");root.style.setProperty("--fi-y","0px")}
-function sync(){root.classList.toggle("fi-paused",stopped());control.hidden=motion.matches;control.setAttribute("aria-label",paused?"Lanjutkan animasi":"Jeda animasi");control.setAttribute("aria-pressed",String(paused));control.textContent=paused?"▶":"Ⅱ";if(stopped())reset();}
+function sync(){root.classList.toggle("fi-paused",stopped());control.hidden=motion.matches;control.setAttribute("aria-label",paused?"Lanjutkan animasi":"Jeda animasi");control.setAttribute("aria-pressed",String(paused));control.textContent=paused?"▶":"Ⅱ";}
 control.addEventListener("click",()=>{paused=!paused;sync()});
-root.addEventListener("pointermove",e=>{if(stopped()||!fine.matches||e.pointerType==="touch")return;const b=root.getBoundingClientRect();if(!b.width||!b.height)return;root.style.setProperty("--fi-x",((e.clientX-b.left)/b.width-.5)*8+"px");root.style.setProperty("--fi-y",((e.clientY-b.top)/b.height-.5)*6+"px")},{passive:true});
-root.addEventListener("pointerleave",reset);
 document.addEventListener("visibilitychange",sync);
 motion.addEventListener?.("change",e=>{paused=e.matches;sync()});
 if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync()},{threshold:.05}).observe(root);
